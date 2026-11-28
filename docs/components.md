@@ -39,7 +39,7 @@ A component goes back a step by itself: a new contract export after the last rev
 
 | Column | Source |
 |---|---|
-| Audit, Contract exported | `readinessScore` and `exportedAt` in `docs/components/<Name>.contract.json` |
+| Audit, Contract exported | `readinessScore` (version 2) or `auditScore` (version 3), and `exportedAt` in `docs/components/<Name>.contract.json` |
 | Code Connect | A file in `src/figma/` whose `url=` header resolves to the node of the contract's `figmaUrl` |
 | React | The file named in the `source=` header of that Code Connect file |
 | Story | `src/stories/primitives/<Component>.stories.tsx` mentions the component named in the `component=` header |

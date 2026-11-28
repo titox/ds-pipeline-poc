@@ -5,6 +5,7 @@
 // so the status is calculated, never typed. Nobody edits docs/components.md by hand.
 import fs from "node:fs";
 import path from "node:path";
+import { contractVersion, scoreOf } from "./lib/contract.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const check = process.argv.includes("--check");
@@ -74,7 +75,7 @@ const rows = fs
     const built = code && story;
     const status = !cc ? "Audited" : !built ? "In build" : !passed ? "Built" : images.length && anatomy && page ? "Documented" : "Reviewed";
 
-    return { name: contract.component ?? name, status, audit: `${contract.readinessScore ?? "?"}%`, exported, code, codeConnect: Boolean(cc), story, review, illustrations, page: page ? "Yes" : "No", notes: notes.join(" ") };
+    return { name: contract.component ?? name, status, audit: `${scoreOf(contract).value ?? "?"}%${contractVersion(contract) === 3 ? " (v3)" : ""}`, exported, code, codeConnect: Boolean(cc), story, review, illustrations, page: page ? "Yes" : "No", notes: notes.join(" ") };
   });
 
 const yes = (v) => (v ? "Yes" : "No");
@@ -108,7 +109,7 @@ const out = [
   "",
   "| Column | Source |",
   "|---|---|",
-  "| Audit, Contract exported | `readinessScore` and `exportedAt` in `docs/components/<Name>.contract.json` |",
+  "| Audit, Contract exported | `readinessScore` (version 2) or `auditScore` (version 3), and `exportedAt` in `docs/components/<Name>.contract.json` |",
   "| Code Connect | A file in `src/figma/` whose `url=` header resolves to the node of the contract's `figmaUrl` |",
   "| React | The file named in the `source=` header of that Code Connect file |",
   "| Story | `src/stories/primitives/<Component>.stories.tsx` mentions the component named in the `component=` header |",
