@@ -74,19 +74,20 @@ If the Figma Desktop Bridge is not connected (`figma_get_status`), ask the desig
 
 The designer often has other Figma files open with the plugin running, and the active one may not be the design system. Take the file key from the link and pass it as `fileKey` on every Figma call, so nothing is read from (or written to) the wrong file. The screenshot tool has no `fileKey`: before taking screenshots, pin the design system file with `figma_navigate` (its URL, `lock: true`). That only changes which file the tools talk to, not what the designer sees.
 
-The bridge is the local copy. Variables and annotations need `figma_enable_toolsets` first. A Figma branch has its own file key (`/branch/<key>/` in the link): use that key on every call and pin it with `figma_navigate`.
+The bridge is the local copy. Variables and annotations need `figma_enable_toolsets` first. A pilot copy of the Figma file has its own file key (the part after `/design/` in its link): use that key on every call and pin it with `figma_navigate`. A Figma branch, where the plan has branches, also has its own key (`/branch/<key>/` in the link).
 
 ## Pilot mode
 
-Pilot mode is on when the designer says "pilot", or when the Figma link is a branch link. Say in the first progress note that the run is a pilot run.
+Pilot mode is on when the designer says "pilot", or when the Figma link is a link to the pilot copy of the file or to a branch. Say in the first progress note that the run is a pilot run.
 
 Until a pilot report exists in `docs/pilot/`, every run of this skill is a pilot run, whatever the wording of the request. If the designer asks for a full run before that, stop and ask.
 
 In pilot mode:
 
 - Check the git branch first. If it is `main`, stop and ask for the pilot branch. Never create a commit on `main`.
-- Steps 1 to 14 run as written. Figma changes still need a yes each, and they are made on the Figma branch only.
-- When the link is a branch link, run the illustration export (step 4a) with `FIGMA_FILE_KEY=<branch key>` in front of the command. Never edit `supernova.config.json` for this.
+- The pilot works in a copy of the Figma file that the designer makes (the Figma plan has no branches). Read the file key from the link and compare it with `figmaFileKey` in `docs/pages/supernova.config.json`. If they are the same, the link is the main file: stop and ask for the link to the copy.
+- Steps 1 to 14 run as written. Figma changes still need a yes each, and they are made in the pilot copy only. Nothing merges back: list every Figma change of the run in the pilot report, so the designer can repeat it in the main file.
+- Run the illustration export (step 4a) with `FIGMA_FILE_KEY=<key of the pilot copy>` in front of the command. Never edit `supernova.config.json` for this.
 - Step 15 (Supernova), step 15a (lead review), step 16 (Code Connect publish), the push and the deploy in step 17, and step 18 (run log) are skipped. Say so once, do not ask.
 - Step 17 commits locally, naming the files of the run.
 - Instead of the run log, write `docs/pilot/<yyyy-mm>-<name>.md` from the template in `docs/pilot/README.md`.
@@ -106,7 +107,7 @@ In pilot mode:
 
 4-syntax. **Code syntax of the variables.** Only when "Variables mapped to code" is not `pass`. Skip this step when `audit.aiHandoff` or the check "Variables mapped to code" is absent. Dump the file's local variables through the bridge to a scratch file. The dump is a JSON array with one object per local variable of the file, local variables only: `{ "name": "<variable name>", "collection": "<collection name>", "codeSyntax": { "WEB": "<value or absent>" } }`. Then run `npm run code-syntax -- <file> --prefix sds`. The exit code is the verdict:
 
-- Exit 0: safe. Tell the designer the Set code syntax button is safe with prefix `sds`. Exit 0 covers the whole-file scope. In pilot mode the button is pressed in the branch file. After the button, ask for a new export.
+- Exit 0: safe. Tell the designer the Set code syntax button is safe with prefix `sds`. Exit 0 covers the whole-file scope. In pilot mode the button is pressed in the pilot copy. After the button, ask for a new export.
 - Exit 1: names missing or ambiguous. List both: the names that do not exist in `theme.css`, and the names the plugin would rename because they clash. Say the button must not be pressed with these options, and ask one question about the naming. Never give both answers.
 - Exit 2: an error in the call or the dump (wrong arguments, an empty array, an entry without a string name). Fix it and run again. Never read it as a verdict.
 
