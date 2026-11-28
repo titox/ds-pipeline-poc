@@ -1,7 +1,8 @@
 // Code syntax names against src/theme.css. Run with:
 //   npm run code-syntax -- <variables.json> [--prefix sds] [--drop-top-group]
 // The JSON is an array of { name, collection?, codeSyntax? }.
-// Exit code 0: every name exists. 1: names missing. 2: wrong arguments or unreadable file.
+// Exit code 0: every name exists and is unique. 1: names missing or ambiguous.
+// 2: wrong arguments, unreadable file, empty array or a wrong-shaped entry.
 import fs from "node:fs";
 import path from "node:path";
 import { checkCodeSyntax } from "./lib/code-syntax.mjs";
@@ -35,10 +36,18 @@ try {
 } catch (error) {
   fail(`Cannot read input: ${error.message}`);
 }
+if (variables.length === 0) fail("The JSON array is empty: dump the local variables of the file.");
+variables.forEach((entry, index) => {
+  if (!entry || typeof entry !== "object" || typeof entry.name !== "string" || !entry.name) {
+    fail(`Entry ${index} has no string name.`);
+  }
+});
 
 const result = checkCodeSyntax({ variables, themeCss, prefix, dropTopGroup });
 console.log(`set: ${result.set}`);
 console.log(`matching: ${result.matching.length}`);
 console.log(`missing: ${result.missing.length}`);
 for (const m of result.missing) console.log(`  ${m.variable} -> ${m.name}`);
-process.exit(result.missing.length ? 1 : 0);
+console.log(`ambiguous: ${result.ambiguous.length}`);
+for (const a of result.ambiguous) console.log(`  ${a.variable} -> ${a.name}`);
+process.exit(result.missing.length || result.ambiguous.length ? 1 : 0);

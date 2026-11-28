@@ -24,19 +24,24 @@ export function customProperties(css) {
 }
 
 // Like the plugin when it applies names: the collection is not passed in.
+// A name that clashes with another computed name or with a WEB value already set
+// would be renamed by the plugin, so it is ambiguous, not matching or missing.
 export function checkCodeSyntax({ variables, themeCss, prefix, dropTopGroup }) {
   const declared = customProperties(themeCss);
-  let set = 0;
+  const set = variables.filter((variable) => variable.codeSyntax?.WEB).length;
+  const taken = new Set(variables.map((variable) => variable.codeSyntax?.WEB).filter(Boolean));
+  const unset = variables
+    .filter((variable) => !variable.codeSyntax?.WEB)
+    .map((variable) => ({ variable: variable.name, name: webNameFor(variable.name, prefix, dropTopGroup) }));
+  const counts = new Map();
+  for (const { name } of unset) counts.set(name, (counts.get(name) || 0) + 1);
   const matching = [];
   const missing = [];
-  for (const variable of variables) {
-    if (variable.codeSyntax?.WEB) {
-      set++;
-      continue;
-    }
-    const name = webNameFor(variable.name, prefix, dropTopGroup);
-    if (declared.has(name.slice(4, -1))) matching.push(variable.name);
-    else missing.push({ variable: variable.name, name });
+  const ambiguous = [];
+  for (const entry of unset) {
+    if (counts.get(entry.name) > 1 || taken.has(entry.name)) ambiguous.push(entry);
+    else if (declared.has(entry.name.slice(4, -1))) matching.push(entry.variable);
+    else missing.push(entry);
   }
-  return { set, matching, missing };
+  return { set, matching, missing, ambiguous };
 }

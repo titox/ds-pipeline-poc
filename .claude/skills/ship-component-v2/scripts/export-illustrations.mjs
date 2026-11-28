@@ -6,7 +6,8 @@
 // at 4x (frames are 640 by 400, so files are 2560 by 1600), and writes them to
 // docs/pages/img/<Name>/. docs/pages/img/index.json maps each node id to its file.
 // Needs FIGMA_ACCESS_TOKEN in the environment (set -a; . ./.env; set +a). The file
-// key comes from docs/pages/supernova.config.json, not from .env.
+// key comes from docs/pages/supernova.config.json, not from .env. FIGMA_FILE_KEY,
+// when set, is used in its place (a Figma branch in pilot mode).
 // It reads the file as saved in Figma's cloud: wait a few seconds after a change.
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +21,9 @@ if (!src || !token) {
 const scale = Math.min(4, Math.max(1, Number(scaleArg) || 4));
 const name = path.basename(src, ".md");
 const dir = path.dirname(src);
-const key = JSON.parse(fs.readFileSync(path.join(dir, "supernova.config.json"), "utf8")).figmaFileKey;
+const configKey = JSON.parse(fs.readFileSync(path.join(dir, "supernova.config.json"), "utf8")).figmaFileKey;
+const key = process.env.FIGMA_FILE_KEY || configKey;
+if (process.env.FIGMA_FILE_KEY) console.log(`File key from FIGMA_FILE_KEY (${key}), not from supernova.config.json`);
 const ids = [...new Set(fs.readFileSync(src, "utf8").match(/\b\d{3,5}:\d{3,6}\b/g) || [])].filter(
   (id) => id !== (fs.readFileSync(src, "utf8").match(/^figmaNode:\s*"?([\d:]+)/m) || [])[1],
 );

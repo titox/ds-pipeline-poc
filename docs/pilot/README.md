@@ -17,6 +17,11 @@ This folder holds the reports of pilot runs of the `ship-component-v2` skill, on
 | Minutes per phase | | |
 | Stops for the designer | | |
 
+Notes on the table:
+
+- RubyLint 3 handoff checks return `pass`, `warning` or `info`, never `fail`. Count the warnings as the problems.
+- For "Contract keys that differ", read the old version 2 contract with `git show main:docs/components/<Name>.contract.json`, because step 3 replaces the file on the pilot branch.
+
 ### Bridge tools
 
 | Tool | Worked on Radio Field | Against the manual method: same, better, worse | Keep in the skill |
