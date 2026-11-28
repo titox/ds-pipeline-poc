@@ -19,6 +19,7 @@
     "check:contracts": "node scripts/contract-check.mjs",
     "contrast": "node scripts/contrast.mjs",
     "status": "node scripts/component-status.mjs",
+    "code-syntax": "node scripts/code-syntax-check.mjs",
     "test:scripts": "node --test scripts/lib/",
     "rubylint": "node scripts/rubylint/run.mjs",
     "descriptions": "node scripts/rubylint/descriptions.mjs",
