@@ -8,7 +8,7 @@ export function isSafeAddress(address) {
   const a = String(address).replace(/[\u0000-\u001f\u007f-\u009f\s]/g, "");
   if (a === "") return false;
   if (/^(https?|mailto):/i.test(a)) return true;
-  if (a.startsWith("//") || a.startsWith("\\")) return false;
+  if (/^[\\/]{2}/.test(a) || a.startsWith("\\")) return false;
   // Any other "scheme:" before the first / ? # is rejected.
   return !/^[^/?#]*:/.test(a);
 }
