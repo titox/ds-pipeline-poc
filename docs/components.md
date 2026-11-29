@@ -21,6 +21,7 @@ A component goes back a step by itself: a new contract export after the last rev
 | Button | Documented | 94% | 2026-11-24 | Yes | Yes | Yes | Pass (round 3, 2026-11-24) | 7 | Yes | Documentation source is in the old folder. |
 | Checkbox Field | Documented | 97% | 2026-11-25 | Yes | Yes | Yes | Pass (round 4, 2026-11-25) | 7 | Yes |  |
 | Radio Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 1, 2026-11-29) | 7 | Yes |  |
+| Switch Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 2, 2026-11-29) | 7 | Yes |  |
 | Button Danger | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Button Group | Built | 86% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Icon Button | Built | 96% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
@@ -28,7 +29,6 @@ A component goes back a step by itself: a new contract export after the last rev
 | Search | Built | 88% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Select Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Slider Field | Built | 91% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
-| Switch Field | Built | 96% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Textarea Field | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Checkbox Group | Audited | 82% | 2026-11-24 | No | No | No | None | None | No |  |
 | Date Input Field | Audited | 96% | 2026-11-24 | No | No | No | None | None | No |  |

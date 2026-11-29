@@ -160,6 +160,41 @@
       "file": "img/Radio-Field/anatomy-radio-field.png",
       "frame": "Anatomy / Radio Field",
       "scale": 4
+    },
+    "3219:724": {
+      "file": "img/Switch-Field/do-settings-that-apply-straight-away.png",
+      "frame": "Do / Settings that apply straight away",
+      "scale": 4
+    },
+    "3219:743": {
+      "file": "img/Switch-Field/dont-switch-for-a-choice-sent-with-a-form.png",
+      "frame": "Don't / Switch for a choice sent with a form",
+      "scale": 4
+    },
+    "3219:762": {
+      "file": "img/Switch-Field/do-one-switch-for-each-separate-setting.png",
+      "frame": "Do / One switch for each separate setting",
+      "scale": 4
+    },
+    "3219:787": {
+      "file": "img/Switch-Field/dont-switches-for-one-choice-from-a-set.png",
+      "frame": "Don't / Switches for one choice from a set",
+      "scale": 4
+    },
+    "3219:817": {
+      "file": "img/Switch-Field/do-no-description-when-the-label-is-clear.png",
+      "frame": "Do / No description when the label is clear",
+      "scale": 4
+    },
+    "3219:836": {
+      "file": "img/Switch-Field/dont-description-that-adds-nothing.png",
+      "frame": "Don't / Description that adds nothing",
+      "scale": 4
+    },
+    "3219:855": {
+      "file": "img/Switch-Field/anatomy-switch-field.png",
+      "frame": "Anatomy / Switch Field",
+      "scale": 4
     }
   }
 }

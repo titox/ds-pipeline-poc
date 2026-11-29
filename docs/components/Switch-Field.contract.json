@@ -1,10 +1,11 @@
 {
+  "contractVersion": 3,
   "component": "Switch Field",
-  "description": "A labelled on/off switch with an optional description line. Eight variants cover four states (Default, Hover, Focus, Disabled) against two values (Checked, Unchecked), and the label and description can each be switched off.\n\nPURPOSE: Lets a person turn a single setting on or off. The switch sits in a row with its label, and a secondary description can sit below to explain what the setting does.\n\nBEHAVIOUR: The whole field is interactive. Hover gives a lighter brand treatment on the track and border. Focus adds a Stroke/Focus Ring around the control. Disabled swaps text, track, border and knob to the disabled colour set and blocks input. Toggling moves the knob and flips the track between Background/Brand/Default (checked) and Background/Default/Default (unchecked), so the change is immediate with no submit step.\n\nCOMPOSITION: No nested component instances were detected. Each variant is built from a \"Checkbox and Label\" frame holding a Label text layer and a \"Switch\" frame with one child knob layer, plus a Description text layer below. Before building this, AI code generators should check the development codebase for an existing Switch or Toggle primitive and a form field wrapper, and reuse them rather than rebuilding the track and knob.\n\nUSAGE: Use for settings that apply straight away, such as notifications or visibility. Use a Checkbox Field instead when the choice is part of a form that gets submitted, or when several options can be picked from a list. Use radio buttons for mutually exclusive choices. Turn off Has Description when the label is self-explanatory, and turn off Has Label only when an adjacent element already names the setting.\n\nCODE GENERATION NOTES: Render as input type=checkbox with role=\"switch\", or the platform switch control, not a styled div. Tie the Label to the input with a for/id pair and point aria-describedby at the Description so screen readers read both. Hover and Focus are CSS states, not props, so do not expose them as an API; only Disabled and the checked value should be real props. Focus must be reachable by keyboard and toggle with Space. The Disabled variant should set the disabled attribute rather than only changing colour. Keep the track pill shape with Radius/Full and the row gap with Space/300.",
-  "readinessScore": 96,
+  "description": "A labelled on/off switch with an optional description line, covering four states and two values in eight variants. PURPOSE: Lets a person turn a single setting on or off, with the switch sitting in a row next to its label and an optional description underneath. BEHAVIOUR: The whole field responds to interaction. Hover changes the track fill using Background/Brand/Hover when checked or Background/Default/Default Hover when unchecked. Focus adds a Stroke/Focus Ring around the control. Disabled swaps text, track, border and knob to the disabled colour set and blocks input. Toggling moves the knob and flips the track between Background/Brand/Default and Background/Default/Default immediately, with no submit step. COMPOSITION: No nested component instances were detected. Each variant is built from a Checkbox and Label frame holding a Label text layer and a Switch frame with one knob child, plus a Description text layer below. AI code generators should check the codebase for an existing Switch or Toggle primitive and a form field wrapper before rebuilding the track and knob. USAGE: Use for settings that apply straight away, such as notifications or visibility. Use a Checkbox Field when the choice is part of a submitted form or when several options can be selected from a list, and use radio buttons for mutually exclusive choices. Turn off Has Description when the label is self-explanatory, and turn off Has Label only when an adjacent element already names the setting. CODE GENERATION NOTES: Render as input type=checkbox with role=switch or the platform switch control, not a styled div. Tie the Label to the input with a for/id pair and point aria-describedby at the Description. Hover and Focus are CSS states, not props, so only Disabled and the checked value should be exposed as real props. Focus must be reachable by keyboard and toggle with Space. The Disabled variant should set the disabled attribute rather than only changing colour. Keep the track pill shape with Radius/Full and the row gap with Space/300.",
+  "auditScore": 97,
   "adoption": {
     "scores": {
-      "reuse": 3,
+      "reuse": 2,
       "patternStrength": 3,
       "systemFit": 3,
       "value": 3,
@@ -17,13 +18,12 @@
       "value": "manual",
       "evidence": "manual"
     },
-    "total": 15,
+    "total": 14,
     "decision": "Add to the design system"
   },
-  "mcpScore": 100,
   "metadata": {
     "component": "Switch Field",
-    "description": "A labelled on/off switch with an optional description line. Eight variants cover four states (Default, Hover, Focus, Disabled) against two values (Checked, Unchecked), and the label and description can each be switched off.\n\nPURPOSE: Lets a person turn a single setting on or off. The switch sits in a row with its label, and a secondary description can sit below to explain what the setting does.\n\nBEHAVIOUR: The whole field is interactive. Hover gives a lighter brand treatment on the track and border. Focus adds a Stroke/Focus Ring around the control. Disabled swaps text, track, border and knob to the disabled colour set and blocks input. Toggling moves the knob and flips the track between Background/Brand/Default (checked) and Background/Default/Default (unchecked), so the change is immediate with no submit step.\n\nCOMPOSITION: No nested component instances were detected. Each variant is built from a \"Checkbox and Label\" frame holding a Label text layer and a \"Switch\" frame with one child knob layer, plus a Description text layer below. Before building this, AI code generators should check the development codebase for an existing Switch or Toggle primitive and a form field wrapper, and reuse them rather than rebuilding the track and knob.\n\nUSAGE: Use for settings that apply straight away, such as notifications or visibility. Use a Checkbox Field instead when the choice is part of a form that gets submitted, or when several options can be picked from a list. Use radio buttons for mutually exclusive choices. Turn off Has Description when the label is self-explanatory, and turn off Has Label only when an adjacent element already names the setting.\n\nCODE GENERATION NOTES: Render as input type=checkbox with role=\"switch\", or the platform switch control, not a styled div. Tie the Label to the input with a for/id pair and point aria-describedby at the Description so screen readers read both. Hover and Focus are CSS states, not props, so do not expose them as an API; only Disabled and the checked value should be real props. Focus must be reachable by keyboard and toggle with Space. The Disabled variant should set the disabled attribute rather than only changing colour. Keep the track pill shape with Radius/Full and the row gap with Space/300.",
+    "description": "A labelled on/off switch with an optional description line, covering four states and two values in eight variants. PURPOSE: Lets a person turn a single setting on or off, with the switch sitting in a row next to its label and an optional description underneath. BEHAVIOUR: The whole field responds to interaction. Hover changes the track fill using Background/Brand/Hover when checked or Background/Default/Default Hover when unchecked. Focus adds a Stroke/Focus Ring around the control. Disabled swaps text, track, border and knob to the disabled colour set and blocks input. Toggling moves the knob and flips the track between Background/Brand/Default and Background/Default/Default immediately, with no submit step. COMPOSITION: No nested component instances were detected. Each variant is built from a Checkbox and Label frame holding a Label text layer and a Switch frame with one knob child, plus a Description text layer below. AI code generators should check the codebase for an existing Switch or Toggle primitive and a form field wrapper before rebuilding the track and knob. USAGE: Use for settings that apply straight away, such as notifications or visibility. Use a Checkbox Field when the choice is part of a submitted form or when several options can be selected from a list, and use radio buttons for mutually exclusive choices. Turn off Has Description when the label is self-explanatory, and turn off Has Label only when an adjacent element already names the setting. CODE GENERATION NOTES: Render as input type=checkbox with role=switch or the platform switch control, not a styled div. Tie the Label to the input with a for/id pair and point aria-describedby at the Description. Hover and Focus are CSS states, not props, so only Disabled and the checked value should be exposed as real props. Focus must be reachable by keyboard and toggle with Space. The Disabled variant should set the disabled attribute rather than only changing colour. Keep the track pill shape with Radius/Full and the row gap with Space/300.",
     "props": [
       {
         "name": "Description",
@@ -33,6 +33,7 @@
         ],
         "default": "Description",
         "defaultValue": "Description",
+        "description": "The text content of the Description layer",
         "required": false
       },
       {
@@ -44,6 +45,7 @@
         ],
         "default": "true",
         "defaultValue": "true",
+        "description": "Shows or hides the Label text layer",
         "required": false
       },
       {
@@ -54,6 +56,7 @@
         ],
         "default": "Label",
         "defaultValue": "Label",
+        "description": "The text content of the Label layer",
         "required": false
       },
       {
@@ -65,6 +68,7 @@
         ],
         "default": "true",
         "defaultValue": "true",
+        "description": "Shows or hides the Description text layer below the field",
         "required": false
       },
       {
@@ -78,6 +82,7 @@
         ],
         "default": "Default",
         "defaultValue": "Default",
+        "description": "Controls the interaction state of the field",
         "required": false
       },
       {
@@ -89,6 +94,7 @@
         ],
         "default": "Checked",
         "defaultValue": "Checked",
+        "description": "Controls whether the switch is on or off",
         "required": false
       }
     ],
@@ -125,6 +131,8 @@
         "Background/Disabled/Default",
         "Border/Disabled/default",
         "Icon/Disabled/Default",
+        "Background/Brand/Hover",
+        "Background/Default/Default Hover",
         "Border/Focus/Default"
       ],
       "spacing": [
@@ -290,6 +298,26 @@
         "recommendation": "Using Icon/Disabled/Default token"
       },
       {
+        "name": "Background/Brand/Hover",
+        "value": "#1e1e1e",
+        "unit": "hex",
+        "type": "fills-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Background/Brand/Hover token"
+      },
+      {
+        "name": "Background/Default/Default Hover",
+        "value": "#f5f5f5",
+        "unit": "hex",
+        "type": "fills-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Background/Default/Default Hover token"
+      },
+      {
         "name": "Border/Focus/Default",
         "value": "#ec221f",
         "unit": "hex",
@@ -385,14 +413,14 @@
       }
     ],
     "summary": {
-      "totalTokens": 21,
-      "actualTokens": 21,
+      "totalTokens": 23,
+      "actualTokens": 23,
       "hardCodedValues": 0,
       "aiSuggestions": 0,
       "byCategory": {
         "colors": {
-          "total": 13,
-          "tokens": 13,
+          "total": 15,
+          "tokens": 15,
           "hardCoded": 0,
           "suggestions": 0
         },
@@ -447,18 +475,13 @@
         "check": "Property configuration",
         "status": "pass",
         "suggestion": "Component has configurable properties"
-      },
-      {
-        "check": "Component description",
-        "status": "pass",
-        "suggestion": "Component has description for MCP/AI context"
       }
     ],
     "accessibility": [
       {
         "check": "Touch target size",
         "status": "pass",
-        "suggestion": "Target size 120×46px meets recommended 44px minimum (smallest variant: \"State=Default, Value Type=Checked\")"
+        "suggestion": "120×46px meets the 44×44 touch size as well as the WCAG minimum (smallest variant: \"State=Default, Value Type=Checked\")"
       },
       {
         "check": "Focus state",
@@ -472,11 +495,56 @@
       },
       {
         "check": "Color contrast",
-        "status": "warning",
-        "suggestion": "16 text layers not measurable: \"Label\" (no solid fill behind the text), \"Description\" (no solid fill behind the text), \"Label\" (no solid fill behind the text), …. Check manually"
+        "status": "info",
+        "value": "Not measured",
+        "suggestion": "Every text layer sits on a transparent background, so contrast depends on where the component is placed. Check it in context."
       }
     ],
     "detachedInstances": [],
+    "aiHandoff": [
+      {
+        "check": "Variables mapped to code",
+        "status": "pass",
+        "value": "23 of 23",
+        "suggestion": "Every variable has code syntax, so AI tools get your real token names"
+      },
+      {
+        "check": "Auto layout",
+        "status": "pass",
+        "value": "16 of 16",
+        "suggestion": "Every container uses auto layout, which AI tools turn into flexbox"
+      },
+      {
+        "check": "Property names",
+        "status": "pass",
+        "value": "Clean",
+        "suggestion": "Property and value names carry cleanly into the generated props"
+      },
+      {
+        "check": "Usage guidance",
+        "status": "pass",
+        "value": "2332 chars",
+        "suggestion": "The description says when and how to use it, and AI tools receive it as instructions"
+      },
+      {
+        "check": "Annotations",
+        "status": "pass",
+        "value": "1",
+        "suggestion": "1 layer has annotations explaining behaviour the visuals can't show"
+      },
+      {
+        "check": "Detached copies",
+        "status": "pass",
+        "value": "None",
+        "suggestion": "No detached copies on this page"
+      },
+      {
+        "check": "Code Connect",
+        "status": "info",
+        "value": "Not checked",
+        "suggestion": "Figma ranks linking components to your code first: it is what makes AI tools reuse your real component. Plugins can't see these links, so check it in Dev Mode."
+      }
+    ],
     "platformGuidelines": {
       "hig": {
         "platform": "hig",
@@ -489,7 +557,7 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "hig.contrast",
             "status": "warning",
-            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … — not measurable, check manually",
+            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … (not measurable, check manually)",
             "source": "local",
             "nodeId": "280:13860",
             "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
@@ -587,6 +655,34 @@
             "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/buttons",
             "status": "na",
             "suggestion": "Not a button, nav bar or tab bar"
+          },
+          {
+            "check": "Clear visual hierarchy",
+            "ruleId": "hig.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "Label and switch sit at equal weight in the row, which reads clearly as one control.",
+            "source": "ai"
+          },
+          {
+            "check": "Uses iOS patterns",
+            "ruleId": "hig.ai.native-patterns",
+            "status": "pass",
+            "suggestion": "The pill-shaped track and sliding knob match the standard iOS switch idiom.",
+            "source": "ai"
+          },
+          {
+            "check": "Content-first, minimal chrome",
+            "ruleId": "hig.ai.deference",
+            "status": "pass",
+            "suggestion": "Styling is limited to track, knob and text colour, keeping decoration minimal.",
+            "source": "ai"
+          },
+          {
+            "check": "Right control for the job",
+            "ruleId": "hig.ai.control-choice",
+            "status": "pass",
+            "suggestion": "A switch is correct here since the setting applies immediately with no submit step.",
+            "source": "ai"
           }
         ]
       },
@@ -610,7 +706,7 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "m3.contrast",
             "status": "warning",
-            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … — not measurable, check manually",
+            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … (not measurable, check manually)",
             "source": "local",
             "nodeId": "280:13860",
             "guidelineUrl": "https://m3.material.io/foundations/designing/color-contrast"
@@ -699,6 +795,34 @@
             "suggestion": "Corner radii follow the M3 shape scale",
             "source": "local",
             "guidelineUrl": "https://m3.material.io/styles/shape/corner-radius-scale"
+          },
+          {
+            "check": "Uses Android/M3 patterns",
+            "ruleId": "m3.ai.native-patterns",
+            "status": "warning",
+            "suggestion": "Add an optional icon in the knob to match M3's checked-state thumb icon convention.",
+            "source": "ai"
+          },
+          {
+            "check": "Button emphasis hierarchy",
+            "ruleId": "m3.ai.emphasis",
+            "status": "pass",
+            "suggestion": "Brand fill for checked and neutral fill for unchecked gives clear emphasis without extra variants.",
+            "source": "ai"
+          },
+          {
+            "check": "Colour roles used correctly",
+            "ruleId": "m3.ai.color-roles",
+            "status": "pass",
+            "suggestion": "Brand and Default background roles are applied consistently to checked and unchecked states.",
+            "source": "ai"
+          },
+          {
+            "check": "Clear visual hierarchy",
+            "ruleId": "m3.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "The switch remains the clear focal action within the label row.",
+            "source": "ai"
           }
         ]
       },
@@ -713,7 +837,7 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "web.contrast",
             "status": "warning",
-            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … — not measurable, check manually",
+            "suggestion": "16 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … (not measurable, check manually)",
             "source": "local",
             "nodeId": "280:13860",
             "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
@@ -824,6 +948,34 @@
             "suggestion": "Visible text can be the accessible name",
             "source": "local",
             "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+          },
+          {
+            "check": "Clear headings and structure",
+            "ruleId": "web.ai.structure",
+            "status": "pass",
+            "suggestion": "Linking Label via for/id and Description via aria-describedby gives a logical reading order for screen readers.",
+            "source": "ai"
+          },
+          {
+            "check": "Links vs buttons",
+            "ruleId": "web.ai.link-vs-button",
+            "status": "pass",
+            "suggestion": "The control is styled and behaves as a switch input, not as a link, so its action is unambiguous.",
+            "source": "ai"
+          },
+          {
+            "check": "Works at narrow widths",
+            "ruleId": "web.ai.responsive",
+            "status": "pass",
+            "suggestion": "The row layout with Space/300 gap should reflow label, switch and description at 320px width without clipping.",
+            "source": "ai"
+          },
+          {
+            "check": "Not colour alone",
+            "ruleId": "web.ai.color-only",
+            "status": "pass",
+            "suggestion": "Checked state is shown by both track colour and knob position, so meaning does not rely on colour alone.",
+            "source": "ai"
           }
         ]
       }
@@ -853,11 +1005,11 @@
         "missing": [
           {
             "state": "Pressed",
-            "why": "While tapped or clicked — immediate feedback that the press registered (HIG Pressed, M3 Pressed)."
+            "why": "While tapped or clicked: immediate feedback that the press registered (HIG Pressed, M3 Pressed)."
           },
           {
             "state": "Selected",
-            "why": "On / checked / current — must differ from unselected by more than colour (WCAG 1.4.1)."
+            "why": "On, checked or current: must differ from unselected by more than colour (WCAG 1.4.1)."
           }
         ],
         "aria": {
@@ -940,11 +1092,10 @@
     }
   ],
   "namingIssues": null,
-  "existingDescription": "Keywords: toggle",
+  "existingDescription": "A labelled on/off switch with an optional description line. Eight variants cover four states (Default, Hover, Focus, Disabled) against two values (Checked, Unchecked), and the label and description can each be switched off.\n\nPURPOSE: Lets a person turn a single setting on or off. The switch sits in a row with its label, and a secondary description can sit below to explain what the setting does.\n\nBEHAVIOUR: The whole field is interactive. Hover changes the fill of the track: Background/Brand/Hover when checked, Background/Default/Default Hover when unchecked. Focus adds a Stroke/Focus Ring around the control. Disabled swaps text, track, border and knob to the disabled colour set and blocks input. Toggling moves the knob and flips the track between Background/Brand/Default (checked) and Background/Default/Default (unchecked), so the change is immediate with no submit step.\n\nCOMPOSITION: No nested component instances were detected. Each variant is built from a \"Checkbox and Label\" frame holding a Label text layer and a \"Switch\" frame with one child knob layer, plus a Description text layer below. Before building this, AI code generators should check the development codebase for an existing Switch or Toggle primitive and a form field wrapper, and reuse them rather than rebuilding the track and knob.\n\nUSAGE: Use for settings that apply straight away, such as notifications or visibility. Use a Checkbox Field instead when the choice is part of a form that gets submitted, or when several options can be picked from a list. Use radio buttons for mutually exclusive choices. Turn off Has Description when the label is self-explanatory, and turn off Has Label only when an adjacent element already names the setting.\n\nCODE GENERATION NOTES: Render as input type=checkbox with role=\"switch\", or the platform switch control, not a styled div. Tie the Label to the input with a for/id pair and point aria-describedby at the Description so screen readers read both. Hover and Focus are CSS states, not props, so do not expose them as an API; only Disabled and the checked value should be real props. Focus must be reachable by keyboard and toggle with Space. The Disabled variant should set the disabled attribute rather than only changing colour. Keep the track pill shape with Radius/Full and the row gap with Space/300.",
   "aiOpinions": {
-    "available": false,
-    "reason": "the AI response had no platform opinions"
+    "available": true
   },
   "figmaUrl": "https://www.figma.com/design/huu1as0pMzvGdqqDpQ5JyE/?node-id=9762-1902",
-  "exportedAt": "2026-11-24T20:30:01.093Z"
+  "exportedAt": "2026-11-29T10:23:36.433Z"
 }

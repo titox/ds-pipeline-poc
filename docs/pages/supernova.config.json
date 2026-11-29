@@ -64,6 +64,16 @@
         "Design": "0cd3c203-3504-49d8-b77d-1f958b958732",
         "Code and accessibility": "1f7e3f62-30c4-4719-bb63-6f5295492964"
       }
+    },
+    "Switch-Field": {
+      "componentId": "1426563c-c037-416a-9ad7-6eb011027880",
+      "storybookEntityId": "1201382",
+      "tabGroupId": "47857932-899d-465e-9f71-859ae1717989",
+      "tabPageIds": {
+        "Usage": "144cfbdc-bba9-446c-a9bc-d13deff60f05",
+        "Design": "3ee932e7-a29a-44b6-8754-b34cebd4f969",
+        "Code and accessibility": "ba0ab83a-ffac-4466-bdc8-fc5d0363e126"
+      }
     }
   },
   "pageLimit": 20

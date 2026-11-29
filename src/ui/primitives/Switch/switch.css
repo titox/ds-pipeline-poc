@@ -1,23 +1,33 @@
 .switch {
-  --switch-background: var(--sds-color-background-default-secondary);
-  --switch-border: var(--sds-color-border-default-default);
-  --switch-icon: var(--sds-color-icon-default-secondary);
-  --switch-padding: var(--sds-size-space-100);
+  /* Unchecked track, as in the Figma "Value Type=Unchecked" variants. */
+  --switch-background: var(--sds-color-background-default-default);
+  --switch-border: var(--sds-color-border-brand-tertiary);
+  --switch-border-width: var(--sds-size-stroke-border);
+  --switch-icon: var(--sds-color-icon-brand-tertiary);
+  --switch-height: var(--sds-size-space-600);
+  /* The Figma track is 40px wide and has no size variable. */
   --switch-width: calc(var(--sds-size-space-400) + var(--sds-size-space-600));
-  --switch-icon-diameter: var(--sds-size-space-400);
-  --switch-icon-x: calc(var(--switch-padding));
-  --switch-border-radius: var(--sds-size-space-600);
+  /* The Figma knob is 18px and has no size variable. */
+  --switch-icon-diameter: calc(
+    var(--sds-size-space-600) - var(--sds-size-space-150)
+  );
+  /* The knob sits 3px from the edge of the track on every side. */
+  --switch-padding: calc(
+    (var(--switch-height) - var(--switch-icon-diameter)) / 2
+  );
+  --switch-icon-x: var(--switch-padding);
   background: var(--switch-background);
-  box-shadow: inset 0 0 0 var(--sds-size-stroke-border) var(--switch-border);
-  border-radius: var(--switch-border-radius);
-  height: var(--sds-size-space-600);
-  padding: var(--switch-padding);
+  /* The Figma stroke sits inside the track in every state. */
+  box-shadow: inset 0 0 0 var(--switch-border-width) var(--switch-border);
+  border-radius: var(--sds-size-radius-full);
+  flex-shrink: 0;
+  height: var(--switch-height);
   position: relative;
   width: var(--switch-width);
 
   > .switch-icon {
     background: var(--switch-icon);
-    border-radius: var(--switch-icon-diameter);
+    border-radius: var(--sds-size-radius-full);
     display: block;
     left: 0;
     position: absolute;
@@ -34,25 +44,29 @@
   gap: var(--sds-size-space-300);
 }
 
+/* Checked, as in the Figma "Value Type=Checked" variants. */
 .switch-field[data-selected] .switch {
   --switch-background: var(--sds-color-background-brand-default);
-  --switch-border: var(--switch-background);
+  --switch-border: var(--sds-color-border-brand-default);
   --switch-icon: var(--sds-color-icon-brand-on-brand);
   --switch-icon-x: calc(
     var(--switch-width) - var(--switch-padding) - var(--switch-icon-diameter)
   );
 }
 
-.switch-field[data-focus-visible] .switch::before {
-  --offset: calc(var(--sds-size-stroke-border) * 2);
-  content: "";
-  border-radius: calc(var(--switch-border-radius) + var(--offset));
-  bottom: calc(-1 * var(--offset));
-  box-shadow: 0 0 0 var(--global-focus-ring-size) var(--global-focus-ring-color);
-  left: calc(-1 * var(--offset));
-  position: absolute;
-  right: calc(-1 * var(--offset));
-  top: calc(-1 * var(--offset));
+/* Hover: only the fill of the track changes, as in the Figma Hover variants. */
+.switch-field[data-hovered] .switch {
+  --switch-background: var(--sds-color-background-default-default-hover);
+}
+.switch-field[data-selected][data-hovered] .switch {
+  --switch-background: var(--sds-color-background-brand-hover);
+}
+
+/* Focus: the border of the track becomes the focus ring (Stroke/Focus Ring,
+   Border/Focus/Default), inside the track as in the Figma Focus variants. */
+.switch-field[data-focus-visible] .switch {
+  --switch-border: var(--sds-color-border-focus-default);
+  --switch-border-width: var(--sds-size-stroke-focus-ring);
 }
 
 .switch-field {
@@ -63,7 +77,6 @@
   column-gap: var(--sds-size-space-300);
   display: grid;
   grid-template-columns: 1fr auto;
-  row-gap: var(--sds-size-space-100);
 
   > .switch {
     grid-row-start: 1;
@@ -76,22 +89,20 @@
     grid-column-start: 1;
   }
 
+  /* The Figma description spans the whole width, under the label and the track. */
   > .description {
     color: var(--switch-field-description-color);
     grid-row-start: 2;
-    grid-column-start: 1;
+    grid-column: 1 / -1;
   }
 }
 
-.switch-field[data-disabled] > .label {
-  --switch-field-label-color: var(--sds-color-text-disabled-default);
-}
-
-.switch-field[data-disabled] > .description {
-  --switch-field-description-color: var(--sds-color-text-disabled-default);
-}
-
+/* Disabled: label and description use the disabled text colour, and the track
+   its disabled fill, border and knob, as in the Figma Disabled variants. */
 .switch-field[data-disabled] {
+  --switch-field-label-color: var(--sds-color-text-disabled-default);
+  --switch-field-description-color: var(--sds-color-text-disabled-default);
+
   .switch,
   &[data-selected] .switch {
     --switch-background: var(--sds-color-background-disabled-default);

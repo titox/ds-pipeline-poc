@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
-import { Description, FieldError, Label, SharedFieldProps } from "primitives";
+import { Description, SharedFieldProps } from "primitives";
 import type React from "react";
+import { useId } from "react";
 import {
   Switch as RACSwitch,
   type SwitchProps as RACSwitchProps,
@@ -13,25 +14,39 @@ export function SwitchGroup({ className, ...props }: SwitchGroupProps) {
   return <div {...props} className={classNames} />;
 }
 
-export type SwitchFieldProps = RACSwitchProps & SharedFieldProps;
+export type SwitchFieldProps = RACSwitchProps &
+  Pick<SharedFieldProps, "label" | "description">;
 export function SwitchField({
   children,
   className,
   label,
   description,
-  errorMessage,
   ...props
 }: SwitchFieldProps) {
   const classNames = clsx(className, "switch-field");
   const labelText: string | undefined =
     label || (typeof children === "string" ? children : undefined);
+  const id = useId();
+  const labelId = `${id}-label`;
+  const descriptionId = `${id}-description`;
   return (
-    <RACSwitch className={classNames} {...props}>
+    <RACSwitch
+      aria-labelledby={labelText ? labelId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
+      className={classNames}
+      {...props}
+    >
       <>
-        <Label>{labelText}</Label>
+        {/* A span, not a label: RACSwitch already renders the label element. */}
+        {labelText && (
+          <span className="label" id={labelId}>
+            {labelText}
+          </span>
+        )}
         <Switch />
-        {description && <Description>{description}</Description>}
-        <FieldError>{errorMessage}</FieldError>
+        {description && (
+          <Description id={descriptionId}>{description}</Description>
+        )}
         {labelText !== children && children}
       </>
     </RACSwitch>
