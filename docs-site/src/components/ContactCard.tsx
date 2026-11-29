@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 import InlineMarkdown from "./InlineMarkdown";
+import { isSafeAddress } from "./safeAddress";
 
 // A source may still hold a placeholder instead of an address ("placeholder link").
-// Only a real address becomes a link; anything else shows the card without one.
-const isAddress = (href: string) => /^(https?:\/\/|mailto:|\/)/.test(href.trim());
+// Only a safe address becomes a link; anything else shows the card without one.
+const isAddress = (href: string) => isSafeAddress(href) && /^(https?:|mailto:|\/|#)/i.test(href.trim());
 
 export default function ContactCard({ title, subtitle, href }: { title: string; subtitle: string; href: string }): JSX.Element {
   const body = (

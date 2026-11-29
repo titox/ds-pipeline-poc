@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 import InlineMarkdown from "./InlineMarkdown";
+import { isSafeAddress } from "./safeAddress";
 
 type Card = { logo: string; title: string; subtitle: string; href: string };
 
@@ -21,17 +22,31 @@ export default function LinkCards({ cards }: { cards: Card[] }): JSX.Element {
     <ul className="sds-cards">
       {cards.map((c) => (
         <li key={c.href + c.title} className="sds-cards__item">
-          <Link className="sds-card" to={c.href}>
-            <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-              {glyphFor(c.logo)}
-            </svg>
-            <span className="sds-card__title">
-              <InlineMarkdown text={c.title} />
-            </span>
-            <span className="sds-card__subtitle">
-              <InlineMarkdown text={c.subtitle} />
-            </span>
-          </Link>
+          {isSafeAddress(c.href) ? (
+            <Link className="sds-card" to={c.href}>
+              <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                {glyphFor(c.logo)}
+              </svg>
+              <span className="sds-card__title">
+                <InlineMarkdown text={c.title} />
+              </span>
+              <span className="sds-card__subtitle">
+                <InlineMarkdown text={c.subtitle} />
+              </span>
+            </Link>
+          ) : (
+            <div className="sds-card">
+              <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                {glyphFor(c.logo)}
+              </svg>
+              <span className="sds-card__title">
+                <InlineMarkdown text={c.title} />
+              </span>
+              <span className="sds-card__subtitle">
+                <InlineMarkdown text={c.subtitle} />
+              </span>
+            </div>
+          )}
         </li>
       ))}
     </ul>
