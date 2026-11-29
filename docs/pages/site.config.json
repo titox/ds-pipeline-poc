@@ -1,0 +1,7 @@
+{
+  "note": "Settings every documentation destination shares. Read by the ship-component-v2 scripts. Not secrets.",
+  "figmaFileKey": "huu1as0pMzvGdqqDpQ5JyE",
+  "storybookBase": "https://titox.github.io/ds-pipeline-poc/storybook",
+  "repoBase": "https://github.com/titox/ds-pipeline-poc/blob/main/",
+  "destinations": ["supernova", "docusaurus"]
+}

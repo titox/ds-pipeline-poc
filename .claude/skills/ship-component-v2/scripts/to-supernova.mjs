@@ -6,6 +6,7 @@
 // It writes nothing to Supernova: the caller does, after stating the credit cost.
 import fs from "node:fs";
 import path from "node:path";
+import { readSiteConfig } from "../../../../scripts/lib/site-config.mjs";
 
 const [src, configPath, outPath] = process.argv.slice(2);
 if (!src || !configPath) {
@@ -13,7 +14,7 @@ if (!src || !configPath) {
   process.exit(1);
 }
 const name = path.basename(src, ".md");
-const cfg = JSON.parse(fs.readFileSync(configPath, "utf8"));
+const cfg = { ...JSON.parse(fs.readFileSync(configPath, "utf8")), ...readSiteConfig(path.dirname(configPath)) };
 const comp = cfg.components?.[name];
 if (!comp) {
   console.error(`No entry for "${name}" under "components" in ${configPath}. Add its componentId and storybookEntityId.`);
