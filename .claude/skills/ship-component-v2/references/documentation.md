@@ -43,7 +43,7 @@ Keep the section order. Leave a section out only if there is nothing true to say
 4. When to use it: "Use it for" and "Not for this" lists, from the Figma description's PURPOSE and USAGE parts
 5. Comparison with the nearest component, as a table, if the description supports one
 6. Do and don't (`do-dont`), illustrated with Figma frames
-7. Related components (`cards`)
+7. Related components (`cards` with a `Preview` column): each row names a Figma frame `Preview / <Related component>` (240 by 160, the related component centred on the surface fill) on the page "Docs / <Component name>"; the outputs show it as the image on top of the card
 8. Related reading: only links a person has verified; otherwise leave the section out and tell the designer
 9. Need help? (`callout` and `contact`)
 
@@ -84,7 +84,7 @@ How to build them (model: the pages `Docs / Checkbox Field` and `Docs / Radio Fi
 | Marker | Content that follows | Meaning |
 |---|---|---|
 | `status` | Table: Area, Status, Detail | Health of the component. Statuses use the fixed values in section 7. |
-| `cards` | Table: Logo, Title, Subtitle, Target | Link cards with a logo, shown in a row. |
+| `cards` | Table: Logo, Title, Subtitle, Target, and an optional Preview (`Node <frame id>`) | Link cards shown in a row, with a logo, or with the preview image on top when the row has one. |
 | `do-dont` | Table: Do, Don't, plus a `Figma frame` column with node ids | Paired guidance with illustrations. |
 | `image` | One line: alt text, Figma node id, optional exported file path | An illustration that lives in Figma. |
 | `tabs-in-page` | `#### <tab title>` subsections | Tabs inside a section. |

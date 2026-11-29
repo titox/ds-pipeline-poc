@@ -79,11 +79,11 @@ Not for this
 ### Related components
 
 <!-- block: cards -->
-| Logo | Title | Subtitle | Target |
-|---|---|---|---|
-| Figma preview | Radio Group | Holds the Radio Fields of one set. | Story `sds-primitives-inputs--story-radio-group` |
-| Figma preview | Checkbox Field | For choices where more than one answer can be picked. | Story `sds-primitives-inputs--story-checkbox-field` |
-| Figma preview | Select Field | For a long list of options. | Story `sds-primitives-inputs--story-select-field` |
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Radio Group | Holds the Radio Fields of one set. | Story `sds-primitives-inputs--story-radio-group` | Node 3228:14156 |
+| Figma preview | Checkbox Field | For choices where more than one answer can be picked. | Story `sds-primitives-inputs--story-checkbox-field` | Node 3228:14213 |
+| Figma preview | Select Field | For a long list of options. | Story `sds-primitives-inputs--story-select-field` | Node 3228:14226 |
 
 ### Need help?
 

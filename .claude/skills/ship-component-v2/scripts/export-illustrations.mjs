@@ -2,8 +2,10 @@
 // Exports the Figma illustration frames of one documentation page as PNG files.
 //   node export-illustrations.mjs docs/pages/<Name>.md [scale]
 // Reads the frame ids from the source file (the "## Images" table, the do-dont
-// table and the anatomy image block), asks the Figma REST API for a PNG of each
-// at 4x (frames are 640 by 400, so files are 2560 by 1600), and writes them to
+// table, the anatomy image block and the Preview column of the related
+// components cards), asks the Figma REST API for a PNG of each
+// at 4x (illustration frames are 640 by 400, so files are 2560 by 1600; preview
+// frames are 240 by 160, so files are 960 by 640), and writes them to
 // docs/pages/img/<Name>/. docs/pages/img/index.json maps each node id to its file.
 // Needs FIGMA_ACCESS_TOKEN in the environment (set -a; . ./.env; set +a). The file
 // key comes from docs/pages/site.config.json, not from .env. FIGMA_FILE_KEY,
@@ -40,7 +42,7 @@ const api = async (url) => {
 const slug = (s) => s.toLowerCase().replace(/don't/g, "dont").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const q = encodeURIComponent(ids.join(","));
 const nodes = (await api(`https://api.figma.com/v1/files/${key}/nodes?ids=${q}&depth=1`)).nodes;
-const frames = ids.filter((id) => /^(Do|Don't|Anatomy) \//.test(nodes[id]?.document?.name || ""));
+const frames = ids.filter((id) => /^(Do|Don't|Anatomy|Preview) \//.test(nodes[id]?.document?.name || ""));
 const skipped = ids.filter((id) => !frames.includes(id));
 if (skipped.length) console.log(`skipped (not an illustration frame): ${skipped.join(", ")}`);
 const images = (await api(`https://api.figma.com/v1/images/${key}?ids=${encodeURIComponent(frames.join(","))}&scale=${scale}&format=png`)).images;
@@ -48,7 +50,7 @@ const outDir = path.join(dir, "img", name);
 fs.mkdirSync(outDir, { recursive: true });
 const indexPath = path.join(dir, "img", "index.json");
 const index = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, "utf8")) : { note: "", images: {} };
-index.note = "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600). Regenerate with export-illustrations.mjs after a design change.";
+index.note = "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600; preview frames are 240 by 160, files 960 by 640). Regenerate with export-illustrations.mjs after a design change.";
 for (const id of frames) {
   if (!images[id]) throw new Error(`Figma returned no image for ${id}`);
   const title = nodes[id].document.name;
