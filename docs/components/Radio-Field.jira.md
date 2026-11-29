@@ -1,32 +1,32 @@
 # Radio Field hand-off
 
-Open in Figma: https://www.figma.com/design/Y8vpSlzBDDoanBrUT2r2rd/?node-id=9762-1412
+Open in Figma: https://www.figma.com/design/huu1as0pMzvGdqqDpQ5JyE/?node-id=9762-1412
 
 **Audit score:** 97%
 
 ## Summary
 
-A single radio choice with a label, an optional description line and an optional error line, drawn as ten variants across five states and two value types.
+A single radio option with a label, an optional description line and an optional error line, shown across five states and two value types. It is used inside a group of mutually exclusive choices.
 
 ### Purpose
 
-Lets a person pick one option from a set of mutually exclusive choices, with each instance representing one option in that set and supporting text available when the label alone is not enough.
+Lets a person pick one option from a set where every choice stays visible on screen. Each instance represents one option, with description text available when the label alone does not explain the choice.
 
 ### Behaviour
 
-Default, Hover, Focus, Disabled and Error states are drawn. Hover changes the radio fill, using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring built from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to their disabled tokens. Error recolours the radio border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component does not toggle its own selection.
+Default, Hover, Focus, Disabled and Error are all drawn. Hover swaps the radio fill using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to the Disabled token set. Error recolours the border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component itself does not handle selection logic.
 
 ### Composition
 
-No nested component instances were detected. Each variant is built from plain frames and text, a Checkbox and Label row holding the Radio frame and Label text, a Description Row holding a Space spacer and Description text, and an Error Row, hidden by default, holding a Space spacer and Error text. AI code generators should still check the development codebase for an existing radio input, label and helper text primitive before writing new ones.
+No nested component instances were found. Each variant is built from plain frames and text layers, a Checkbox and Label row holding the Radio frame and Label text, a Description Row with a Space spacer and Description text, and a hidden-by-default Error Row with a Space spacer and Error text. AI code generators should check the codebase for an existing radio input, label and helper text primitive before building new ones.
 
 ### Usage
 
-Use for one-of-many selection where every option stays visible on screen. Use a checkbox field when more than one answer can be picked, and a select when the list runs long. Turn Has Description off when the label is clear on its own, so the spacer row does not leave dead space.
+Use for one-of-many selection where all options should stay visible at once. Use a checkbox field instead when more than one answer can be chosen, and a select when the option list gets long. Turn Has Description off when the label alone is clear, so the spacer row doesn't leave dead space.
 
 ### Code Generation Notes
 
-Render a native input of type radio with a shared name attribute per group, and bind the label with a for attribute or a wrapping label. Attach the description with aria-describedby. Do not model Checked as a prop on the field, derive it from the group value. Hover and Focus should come from CSS pseudo-classes, with :focus-visible so the ring only appears for keyboard users. Disabled must set the disabled attribute, not only the disabled colour tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus inside the group is standard radio behaviour and is not drawn in the file.
+Render a native input of type radio with a shared name attribute per group, bind the label with a for attribute or wrap it, and attach the description with aria-describedby. Checked should be derived from group state, not set as a prop. Hover and Focus should rely on CSS pseudo-classes, with :focus-visible so the ring only shows for keyboard users. Disabled must set the disabled attribute as well as the disabled tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus within the group is standard radio behaviour and isn't shown in the file.
 
 ## Acceptance criteria
 
@@ -114,6 +114,4 @@ Patterns: [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/pattern
 | Web · WCAG 2.2 + Ruby DS | Text contrast ≥ 4.5:1 (3:1 large) | Warning | 20 text layers with unmeasurable contrast: 'Label' (no solid fill behind the text), 'Description' (no solid fill behind the text), 'Label' (no solid fill behind the text), … (not measurable, check manually) |
 | Web · WCAG 2.2 + Ruby DS | Ruby font (Fira Sans) | Warning | 20 text layers not using Fira Sans: 'Label' Inter, 'Description' Inter, 'Label' Inter, … |
 | Web · WCAG 2.2 + Ruby DS | Real copy, not placeholders | Warning | 10 text layers use placeholder copy ('Label'). Use real words such as "Save profile" so examples read like the product |
-| Web · WCAG 2.2 + Ruby DS | Clear headings and structure (AI opinion) | Warning | Group related radio fields under a fieldset with a legend so the set reads as one logical question. |
-| Web · WCAG 2.2 + Ruby DS | Not colour alone (AI opinion) | Warning | Error state relies mainly on border colour, add the error text as the primary signal rather than colour alone. |
-
+| Web · WCAG 2.2 + Ruby DS | Clear headings and structure (AI opinion) | Warning | The component covers one option only, confirm the surrounding group uses a fieldset and legend so the whole set reads as one question. |

@@ -1,7 +1,7 @@
 {
   "contractVersion": 3,
   "component": "Radio Field",
-  "description": "A single radio choice with a label, an optional description line and an optional error line, drawn as ten variants across five states and two value types. PURPOSE: Lets a person pick one option from a set of mutually exclusive choices, with each instance representing one option in that set and supporting text available when the label alone is not enough. BEHAVIOUR: Default, Hover, Focus, Disabled and Error states are drawn. Hover changes the radio fill, using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring built from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to their disabled tokens. Error recolours the radio border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component does not toggle its own selection. COMPOSITION: No nested component instances were detected. Each variant is built from plain frames and text, a Checkbox and Label row holding the Radio frame and Label text, a Description Row holding a Space spacer and Description text, and an Error Row, hidden by default, holding a Space spacer and Error text. AI code generators should still check the development codebase for an existing radio input, label and helper text primitive before writing new ones. USAGE: Use for one-of-many selection where every option stays visible on screen. Use a checkbox field when more than one answer can be picked, and a select when the list runs long. Turn Has Description off when the label is clear on its own, so the spacer row does not leave dead space. CODE GENERATION NOTES: Render a native input of type radio with a shared name attribute per group, and bind the label with a for attribute or a wrapping label. Attach the description with aria-describedby. Do not model Checked as a prop on the field, derive it from the group value. Hover and Focus should come from CSS pseudo-classes, with :focus-visible so the ring only appears for keyboard users. Disabled must set the disabled attribute, not only the disabled colour tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus inside the group is standard radio behaviour and is not drawn in the file.",
+  "description": "A single radio option with a label, an optional description line and an optional error line, shown across five states and two value types. It is used inside a group of mutually exclusive choices. PURPOSE: Lets a person pick one option from a set where every choice stays visible on screen. Each instance represents one option, with description text available when the label alone does not explain the choice. BEHAVIOUR: Default, Hover, Focus, Disabled and Error are all drawn. Hover swaps the radio fill using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to the Disabled token set. Error recolours the border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component itself does not handle selection logic. COMPOSITION: No nested component instances were found. Each variant is built from plain frames and text layers, a Checkbox and Label row holding the Radio frame and Label text, a Description Row with a Space spacer and Description text, and a hidden-by-default Error Row with a Space spacer and Error text. AI code generators should check the codebase for an existing radio input, label and helper text primitive before building new ones. USAGE: Use for one-of-many selection where all options should stay visible at once. Use a checkbox field instead when more than one answer can be chosen, and a select when the option list gets long. Turn Has Description off when the label alone is clear, so the spacer row doesn't leave dead space. CODE GENERATION NOTES: Render a native input of type radio with a shared name attribute per group, bind the label with a for attribute or wrap it, and attach the description with aria-describedby. Checked should be derived from group state, not set as a prop. Hover and Focus should rely on CSS pseudo-classes, with :focus-visible so the ring only shows for keyboard users. Disabled must set the disabled attribute as well as the disabled tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus within the group is standard radio behaviour and isn't shown in the file.",
   "auditScore": 97,
   "adoption": {
     "scores": {
@@ -19,7 +19,7 @@
   },
   "metadata": {
     "component": "Radio Field",
-    "description": "A single radio choice with a label, an optional description line and an optional error line, drawn as ten variants across five states and two value types. PURPOSE: Lets a person pick one option from a set of mutually exclusive choices, with each instance representing one option in that set and supporting text available when the label alone is not enough. BEHAVIOUR: Default, Hover, Focus, Disabled and Error states are drawn. Hover changes the radio fill, using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring built from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to their disabled tokens. Error recolours the radio border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component does not toggle its own selection. COMPOSITION: No nested component instances were detected. Each variant is built from plain frames and text, a Checkbox and Label row holding the Radio frame and Label text, a Description Row holding a Space spacer and Description text, and an Error Row, hidden by default, holding a Space spacer and Error text. AI code generators should still check the development codebase for an existing radio input, label and helper text primitive before writing new ones. USAGE: Use for one-of-many selection where every option stays visible on screen. Use a checkbox field when more than one answer can be picked, and a select when the list runs long. Turn Has Description off when the label is clear on its own, so the spacer row does not leave dead space. CODE GENERATION NOTES: Render a native input of type radio with a shared name attribute per group, and bind the label with a for attribute or a wrapping label. Attach the description with aria-describedby. Do not model Checked as a prop on the field, derive it from the group value. Hover and Focus should come from CSS pseudo-classes, with :focus-visible so the ring only appears for keyboard users. Disabled must set the disabled attribute, not only the disabled colour tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus inside the group is standard radio behaviour and is not drawn in the file.",
+    "description": "A single radio option with a label, an optional description line and an optional error line, shown across five states and two value types. It is used inside a group of mutually exclusive choices. PURPOSE: Lets a person pick one option from a set where every choice stays visible on screen. Each instance represents one option, with description text available when the label alone does not explain the choice. BEHAVIOUR: Default, Hover, Focus, Disabled and Error are all drawn. Hover swaps the radio fill using Background/Brand/Secondary Hover when checked and Background/Default/Default Hover when unchecked. Focus adds a ring from Stroke/Focus Ring and Border/Focus/Default. Disabled swaps fill, border, icon and text to the Disabled token set. Error recolours the border with Border/Danger/Default and shows the error line in Text/Danger/Default. Checked and Unchecked are a design-file property only, the component itself does not handle selection logic. COMPOSITION: No nested component instances were found. Each variant is built from plain frames and text layers, a Checkbox and Label row holding the Radio frame and Label text, a Description Row with a Space spacer and Description text, and a hidden-by-default Error Row with a Space spacer and Error text. AI code generators should check the codebase for an existing radio input, label and helper text primitive before building new ones. USAGE: Use for one-of-many selection where all options should stay visible at once. Use a checkbox field instead when more than one answer can be chosen, and a select when the option list gets long. Turn Has Description off when the label alone is clear, so the spacer row doesn't leave dead space. CODE GENERATION NOTES: Render a native input of type radio with a shared name attribute per group, bind the label with a for attribute or wrap it, and attach the description with aria-describedby. Checked should be derived from group state, not set as a prop. Hover and Focus should rely on CSS pseudo-classes, with :focus-visible so the ring only shows for keyboard users. Disabled must set the disabled attribute as well as the disabled tokens. Error sets aria-invalid and reveals the Error text when Has Error is on. Arrow key roving focus within the group is standard radio behaviour and isn't shown in the file.",
     "props": [
       {
         "name": "Has Description",
@@ -41,7 +41,7 @@
         ],
         "default": "Description",
         "defaultValue": "Description",
-        "description": "Supporting text shown under the label when needed",
+        "description": "Supporting text shown under the label",
         "required": false
       },
       {
@@ -52,7 +52,7 @@
         ],
         "default": "Label",
         "defaultValue": "Label",
-        "description": "The main text naming the radio option",
+        "description": "The main text identifying the option",
         "required": false
       },
       {
@@ -64,7 +64,7 @@
         ],
         "default": "false",
         "defaultValue": "false",
-        "description": "Shows or hides the error row and triggers error colouring",
+        "description": "Shows or hides the error row under the description",
         "required": false
       },
       {
@@ -75,7 +75,7 @@
         ],
         "default": "Error",
         "defaultValue": "Error",
-        "description": "Error message shown under the description when Has Error is on",
+        "description": "Error message shown when Has Error is on",
         "required": false
       },
       {
@@ -102,7 +102,7 @@
         ],
         "default": "Checked",
         "defaultValue": "Checked",
-        "description": "Design-file representation of checked or unchecked, not bound to real selection logic",
+        "description": "Whether the radio is checked or unchecked, a design-file only property",
         "required": false
       }
     ],
@@ -693,31 +693,31 @@
             "suggestion": "Not a button, nav bar or tab bar"
           },
           {
-            "check": "Clear visual hierarchy",
-            "ruleId": "hig.ai.hierarchy",
-            "status": "pass",
-            "suggestion": "Label stays the dominant element with the radio mark as a clear secondary cue.",
+            "check": "Uses iOS patterns",
+            "ruleId": "hig.ai.native-patterns",
+            "status": "warning",
+            "suggestion": "On iOS, single-select lists usually show a checkmark against the chosen row rather than a radio circle, consider that pattern for native screens.",
             "source": "ai"
           },
           {
-            "check": "Uses iOS patterns",
-            "ruleId": "hig.ai.native-patterns",
+            "check": "Right control for the job",
+            "ruleId": "hig.ai.control-choice",
+            "status": "warning",
+            "suggestion": "Confirm a radio circle is the right iOS control here rather than a selectable list row with a checkmark.",
+            "source": "ai"
+          },
+          {
+            "check": "Clear visual hierarchy",
+            "ruleId": "hig.ai.hierarchy",
             "status": "pass",
-            "suggestion": "Radio marks with a filled centre dot match standard iOS single-choice list patterns.",
+            "suggestion": "Label text sits clearly next to the radio with description and error as secondary support, which reads well on iOS.",
             "source": "ai"
           },
           {
             "check": "Content-first, minimal chrome",
             "ruleId": "hig.ai.deference",
             "status": "pass",
-            "suggestion": "The field uses plain text and a simple mark with no extra decoration competing with content.",
-            "source": "ai"
-          },
-          {
-            "check": "Right control for the job",
-            "ruleId": "hig.ai.control-choice",
-            "status": "pass",
-            "suggestion": "Radio is the right control for mutually exclusive, always-visible choices rather than a switch or segmented control.",
+            "suggestion": "Decoration stays limited to the radio fill and focus ring, keeping focus on the label text.",
             "source": "ai"
           }
         ]
@@ -835,28 +835,28 @@
             "check": "Button emphasis hierarchy",
             "ruleId": "m3.ai.emphasis",
             "status": "pass",
-            "suggestion": "Checked state uses a filled brand colour while unchecked stays outlined, matching M3 emphasis conventions.",
+            "suggestion": "Checked state uses a filled brand colour against an outlined unchecked state, matching M3 emphasis conventions.",
             "source": "ai"
           },
           {
             "check": "Colour roles used correctly",
             "ruleId": "m3.ai.color-roles",
             "status": "pass",
-            "suggestion": "Brand colour is reserved for the selected state and danger colour for errors, keeping roles distinct.",
+            "suggestion": "Brand tokens mark selection and danger tokens mark error, keeping colour roles distinct and correct.",
             "source": "ai"
           },
           {
             "check": "Uses Android/M3 patterns",
             "ruleId": "m3.ai.native-patterns",
             "status": "pass",
-            "suggestion": "No iOS-only styling is present, the radio shape and ring focus match M3 conventions.",
+            "suggestion": "The radio, label, description and error structure matches standard M3 radio field composition.",
             "source": "ai"
           },
           {
             "check": "Clear visual hierarchy",
             "ruleId": "m3.ai.hierarchy",
             "status": "pass",
-            "suggestion": "Label text remains the most prominent element over the smaller radio mark.",
+            "suggestion": "Label text remains the dominant element, with description and error as smaller supporting lines.",
             "source": "ai"
           }
         ]
@@ -987,28 +987,28 @@
             "check": "Clear headings and structure",
             "ruleId": "web.ai.structure",
             "status": "warning",
-            "suggestion": "Group related radio fields under a fieldset with a legend so the set reads as one logical question.",
-            "source": "ai"
-          },
-          {
-            "check": "Not colour alone",
-            "ruleId": "web.ai.color-only",
-            "status": "warning",
-            "suggestion": "Error state relies mainly on border colour, add the error text as the primary signal rather than colour alone.",
+            "suggestion": "The component covers one option only, confirm the surrounding group uses a fieldset and legend so the whole set reads as one question.",
             "source": "ai"
           },
           {
             "check": "Links vs buttons",
             "ruleId": "web.ai.link-vs-button",
             "status": "pass",
-            "suggestion": "The component renders as a form input, not a navigational element, so no link-versus-button conflict exists.",
+            "suggestion": "This is a form input, not a link or button, so no labelling conflict applies here.",
             "source": "ai"
           },
           {
             "check": "Works at narrow widths",
             "ruleId": "web.ai.responsive",
             "status": "pass",
-            "suggestion": "Label, description and error text can wrap, so the row should reflow cleanly on narrow viewports.",
+            "suggestion": "Label, description and error text sit in a single column and should wrap fine at 320px width.",
+            "source": "ai"
+          },
+          {
+            "check": "Not colour alone",
+            "ruleId": "web.ai.color-only",
+            "status": "pass",
+            "suggestion": "Error state pairs a border colour change with visible error text, so meaning isn't carried by colour alone.",
             "source": "ai"
           }
         ]
@@ -1140,6 +1140,6 @@
   "aiOpinions": {
     "available": true
   },
-  "figmaUrl": "https://www.figma.com/design/Y8vpSlzBDDoanBrUT2r2rd/?node-id=9762-1412",
-  "exportedAt": "2026-11-29T09:17:22.743Z"
+  "figmaUrl": "https://www.figma.com/design/huu1as0pMzvGdqqDpQ5JyE/?node-id=9762-1412",
+  "exportedAt": "2026-11-29T12:00:09.459Z"
 }
