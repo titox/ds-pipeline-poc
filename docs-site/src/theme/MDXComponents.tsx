@@ -10,6 +10,9 @@ import StoryEmbed from "@site/src/components/StoryEmbed";
 import Callout from "@site/src/components/Callout";
 import ContactCard from "@site/src/components/ContactCard";
 import Changelog from "@site/src/components/Changelog";
+import TokenSwatches from "@site/src/components/TokenSwatches";
+import ColourRamps from "@site/src/components/ColourRamps";
+import TokenTable from "@site/src/components/TokenTable";
 
 // The generated MDX has no import lines: every component is registered here.
 export default {
@@ -27,4 +30,7 @@ export default {
   Callout,
   ContactCard,
   Changelog,
+  TokenSwatches,
+  ColourRamps,
+  TokenTable,
 };
