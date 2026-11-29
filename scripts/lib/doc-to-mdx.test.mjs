@@ -36,7 +36,7 @@ test("slugOf", () => {
 });
 
 test("front matter and tabs", () => {
-  assert.ok(mdx.startsWith('---\ntitle: "Sample Field"\ndescription: "Sample Field is a small field used to test the parser."\nslug: "sample-field"\n---\n'));
+  assert.ok(mdx.startsWith('---\ntitle: "Sample Field"\ndescription: "Sample Field is a small field used to test the parser."\nslug: "/sample-field"\n---\n'));
   assert.match(mdx, /<DocTabs>\n\n<DocTab title="Usage">\n\n/);
   assert.match(mdx, /<\/DocTab>\n\n<DocTab title="Design">/);
   assert.match(mdx, /<\/DocTab>\n\n<\/DocTabs>\n$/);

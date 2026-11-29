@@ -144,7 +144,7 @@ export function toMdx(doc, ctx) {
   }
   const blocks = (list) => list.map(block).join("\n\n");
 
-  const front = ["---", `title: ${JSON.stringify(component)}`, `description: ${JSON.stringify(doc.meta.summary)}`, `slug: ${JSON.stringify(slug)}`, "---"].join("\n");
+  const front = ["---", `title: ${JSON.stringify(component)}`, `description: ${JSON.stringify(doc.meta.summary)}`, `slug: ${JSON.stringify("/" + slug)}`, "---"].join("\n");
   const tabs = doc.tabs.map((t) => `<DocTab title=${attr(t.title)}>\n\n${blocks(t.blocks)}\n\n</DocTab>`).join("\n\n");
   return `${front}\n\n<DocTabs>\n\n${tabs}\n\n</DocTabs>\n`;
 }
