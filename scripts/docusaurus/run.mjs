@@ -23,4 +23,5 @@ const run = (cmd, args) => {
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 run("node", ["scripts/docusaurus/build-pages.mjs"]);
+run("node", ["scripts/docusaurus/build-versions.mjs"]);
 run("npm", mode === "dev" ? ["--prefix", "docs-site", "run", "start", "--", "--port", "3000", "--no-open"] : ["--prefix", "docs-site", "run", "build"]);

@@ -51,6 +51,9 @@ docs-site/docs/components/*.mdx
 !docs-site/docs/components/index.mdx
 docs-site/static/img/
 docs-site/.docusaurus/
+docs-site/versioned_docs/
+docs-site/versioned_sidebars/
+docs-site/versions.json
 docs-site/node_modules/
 
 # Status board data written by npm run docs:pages
