@@ -20,7 +20,7 @@ A component goes back a step by itself: a new contract export after the last rev
 |---|---|---|---|---|---|---|---|---|---|---|
 | Button | Documented | 94% | 2026-11-24 | Yes | Yes | Yes | Pass (round 3, 2026-11-24) | 7 | Yes | Documentation source is in the old folder. |
 | Checkbox Field | Documented | 97% | 2026-11-25 | Yes | Yes | Yes | Pass (round 4, 2026-11-25) | 7 | Yes |  |
-| Radio Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 2, 2026-11-25) | 7 | Yes | Contract exported after the last review: review again. |
+| Radio Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 1, 2026-11-29) | 7 | Yes |  |
 | Button Danger | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Button Group | Built | 86% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Icon Button | Built | 96% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |

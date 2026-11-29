@@ -4,7 +4,7 @@ figmaNode: "9762:1412"
 storybook: sds-primitives-inputs--story-radio-field
 source: src/ui/primitives/Radio/Radio.tsx
 summary: Radio Field is one option in a set where only one can be picked.
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 <!--
@@ -34,9 +34,9 @@ Alternative text for the illustrations. They are frames on the Figma page "Docs 
 <!-- block: status -->
 | Area | Status | Detail |
 |---|---|---|
-| Design | Ready | 10 variants in Figma. Readiness audit: 97%. |
+| Design | Ready | 10 variants in Figma. Audit score: 97% (RubyLint 3, 29 November 2026). |
 | React | Ready | Matches the 10 Figma variants in light and dark. |
-| Review | Passed | All six criteria pass, 25 November 2026, round 2. |
+| Review | Passed | All six criteria pass, 29 November 2026, round 1. |
 | Code Connect | Ready | Published on 25 November 2026. |
 | Screen reader | Not tested | See Code and accessibility. |
 
@@ -238,7 +238,7 @@ You must do
 
 ### Accessibility test results
 
-Tested on 25 November 2026, in light and dark.
+Tested on 29 November 2026, in light and dark.
 
 | Check | Result |
 |---|---|
@@ -270,6 +270,7 @@ Tested on 25 November 2026, in light and dark.
 <!-- block: changelog -->
 | Date | Version | Notes |
 |---|---|---|
+| 29 November 2026 | Unreleased | Audited again with RubyLint 3 (audit score 97%, the six AI handoff checks pass) and reviewed again: all six criteria pass in round 1. No change to the design or the code. |
 | 25 November 2026 | Unreleased | Illustrations added: six do and don't frames and an anatomy frame on the Figma page "Docs / Radio Field". |
 | 25 November 2026 | Unreleased | Code Connect published. |
 | 25 November 2026 | Unreleased | Documentation page written: usage, design, code and accessibility. |

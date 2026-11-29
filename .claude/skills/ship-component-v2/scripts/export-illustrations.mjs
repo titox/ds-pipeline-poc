@@ -19,7 +19,7 @@ if (!src || !token) {
   process.exit(1);
 }
 const scale = Math.min(4, Math.max(1, Number(scaleArg) || 4));
-const name = path.basename(src, ".md");
+const name = path.basename(src, ".md").replace(/\.illustrations$/, "");
 const dir = path.dirname(src);
 const configKey = JSON.parse(fs.readFileSync(path.join(dir, "supernova.config.json"), "utf8")).figmaFileKey;
 const key = process.env.FIGMA_FILE_KEY || configKey;
