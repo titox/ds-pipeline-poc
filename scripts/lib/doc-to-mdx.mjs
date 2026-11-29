@@ -8,7 +8,7 @@
 //   slug   the page slug
 //
 // The reading rules it shares with the Supernova converter live in doc-rules.mjs.
-import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf } from "./doc-rules.mjs";
+import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf, withLinkRule } from "./doc-rules.mjs";
 
 export const slugOf = (component) =>
   component
@@ -59,7 +59,8 @@ function findClosing(text, fence, from) {
 const attr = (v) => (/^[^"{}<>&\\\n]*$/.test(v) ? `"${v}"` : `{${JSON.stringify(v)}}`);
 const json = (v) => `{${JSON.stringify(v)}}`;
 
-export function toMdx(doc, ctx) {
+export function toMdx(source, ctx) {
+  const doc = withLinkRule(source);
   const { site, images, slug } = ctx;
   const component = doc.meta.component;
 
@@ -81,7 +82,7 @@ export function toMdx(doc, ctx) {
       case "paragraph":
         return LABEL_LINES.test(b.text) ? `### ${b.text}` : escapeInline(b.text);
       case "list":
-        return b.items.map((it, n) => `${b.ordered ? `${n + 1}.` : "-"} ${escapeInline(it)}`).join("\n");
+        return b.items.map((it, n) => `${b.ordered ? `${b.start + n}.` : "-"} ${escapeInline(it)}`).join("\n");
       case "table":
         return [b.head, b.head.map(() => "---"), ...b.rows].map((r) => `| ${r.map(escapeInline).join(" | ")} |`).join("\n");
       case "code": {
@@ -94,6 +95,7 @@ export function toMdx(doc, ctx) {
         return `<LinkCards cards=${json(
           b.rows.map((r) => {
             const { preview, ...card } = cardOf(site, b.head, r);
+            if (!card.href) delete card.href;
             if (preview) card.image = imageOf(preview);
             return card;
           }),

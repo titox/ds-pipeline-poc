@@ -3,7 +3,7 @@
 // don't row, the status rows and the changelog rows become data. doc-to-mdx.mjs
 // (Docusaurus) and doc-to-supernova.mjs (Supernova) both import these, so the
 // two sites cannot drift apart: only how each platform draws the data differs.
-import { isSafeAddress } from "./safe-address.mjs";
+import { isRealAddress } from "./safe-address.mjs";
 
 // Lines that are written as plain text in the source but shown as headings.
 export const LABEL_LINES = /^(Use it for|Not for this|The component handles|You must do)$/;
@@ -28,29 +28,32 @@ export function cardTarget(site, logo, raw) {
   return t;
 }
 
-// One card: logo (lower case), title, subtitle, link, and the Figma frame of
-// its Preview cell (null when the row has none). Every destination shows the
+// One card: logo (lower case), title, subtitle, link (null when the target is
+// not a real address, so no destination links it), and the Figma frame of its
+// Preview cell (null when the row has none). Every destination shows the
 // preview wherever the source has one.
 export function cardOf(site, head, row) {
   const logo = col(head, row, "logo", 0).toLowerCase();
+  const href = cardTarget(site, logo, col(head, row, "target", 3));
   const preview = col(head, row, "preview", 4).match(/\d+:\d+/);
   return {
     logo,
     title: col(head, row, "title", 1),
     subtitle: col(head, row, "subtitle", 2),
-    href: cardTarget(site, logo, col(head, row, "target", 3)),
+    href: isRealAddress(href) ? href : null,
     preview: preview ? preview[0] : null,
   };
 }
 
 // The contact line. A link containing "placeholder" is not an address: the
-// subtitle says so and the card links to the shared contactHref. A link that
-// passes the site's address rule (safe-address.mjs) is used as written; any
-// other text also falls back to contactHref. href is null when there is none.
+// subtitle says so and the card links to the shared contactHref. A real
+// address (isRealAddress in safe-address.mjs) is used as written; any other
+// text ("n/a", a bare relative path) also falls back to contactHref. href is
+// null when there is none.
 export function contactOf(site, block) {
   const placeholder = /placeholder/i.test(block.href);
   const subtitle = placeholder ? `${block.subtitle} (placeholder link)` : block.subtitle;
-  const href = !placeholder && isSafeAddress(block.href) ? block.href.trim() : site.contactHref || null;
+  const href = !placeholder && isRealAddress(block.href) ? block.href.trim() : site.contactHref || null;
   return { title: block.title, subtitle, href };
 }
 
@@ -70,3 +73,27 @@ export const statusRowsOf = (block) =>
 // The rows of a changelog block: date, version and notes.
 export const changelogRowsOf = (block) =>
   block.rows.map((r) => ({ date: col(block.head, r, "date", 0), version: col(block.head, r, "version", 1), notes: col(block.head, r, "notes", 2) }));
+
+// Inline links in the text: a [label](target) whose target is not a real
+// address is shown as its label alone, on every destination (the site's
+// InlineMarkdown applies the same predicate). Code spans are left as written.
+export const plainLinks = (text) =>
+  text
+    .split(/(`+[^`]*`+)/)
+    .map((part, k) => (k % 2 ? part : part.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => (isRealAddress(url) ? m : label))))
+    .join("");
+
+// The parsed source with the link rule applied to every piece of text a reader
+// sees (code, story ids, image nodes and the contact link are not text).
+// Both converters start from this, so they make the same link decisions.
+export function withLinkRule(doc) {
+  const text = (v) => (typeof v === "string" ? plainLinks(v) : Array.isArray(v) ? v.map(text) : v);
+  const block = (b) => {
+    if (b.type === "code" || b.type === "storybook" || b.type === "image") return b;
+    if (b.type === "tabs-in-page") return { ...b, tabs: b.tabs.map((t) => ({ title: plainLinks(t.title), blocks: t.blocks.map(block) })) };
+    const out = { ...b };
+    for (const key of ["text", "items", "head", "rows", "title", "subtitle"]) if (key in out) out[key] = text(out[key]);
+    return out;
+  };
+  return { ...doc, tabs: doc.tabs.map((t) => ({ ...t, blocks: t.blocks.map(block) })) };
+}

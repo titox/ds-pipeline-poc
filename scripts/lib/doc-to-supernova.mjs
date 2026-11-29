@@ -9,11 +9,12 @@
 //   images the "images" object of docs/pages/img/index.json
 //
 // Returns { title, description, tabs: [{ title, mdx }] }.
-import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, figmaUrl, statusRowsOf } from "./doc-rules.mjs";
+import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, figmaUrl, statusRowsOf, withLinkRule } from "./doc-rules.mjs";
 
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-export function toSupernova(doc, ctx) {
+export function toSupernova(source, ctx) {
+  const doc = withLinkRule(source);
   const { cfg, comp, images = {} } = ctx;
   const component = doc.meta.component;
   const frameUrl = (node) => figmaUrl(cfg, node);
@@ -46,7 +47,7 @@ export function toSupernova(doc, ctx) {
       return `<SNShortcuts variant="imageOnTop" columns={3}>\n${items.join("\n\n")}\n</SNShortcuts>`;
     }
     // Related components without preview frames: a plain list, as before the image cards.
-    if (section === "Related components") return list.map((c) => `- [**${c.title}**](${c.href}): ${c.subtitle}`).join("\n");
+    if (section === "Related components") return list.map((c) => `- ${c.href ? `[**${c.title}**](${c.href})` : `**${c.title}**`}: ${c.subtitle}`).join("\n");
     const items = list.map((c) => shortcut(c.title, c.subtitle, c.href, c.logo));
     return `<SNShortcuts variant="iconOnTop" columns={${Math.min(items.length, 3)}}>\n${items.join("\n\n")}\n</SNShortcuts>`;
   }
@@ -62,7 +63,7 @@ export function toSupernova(doc, ctx) {
       case "paragraph":
         return LABEL_LINES.test(b.text) ? `### ${b.text}` : b.text;
       case "list":
-        return b.items.map((it, n) => `${b.ordered ? `${n + 1}.` : "-"} ${it}`).join("\n");
+        return b.items.map((it, n) => `${b.ordered ? `${b.start + n}.` : "-"} ${it}`).join("\n");
       case "table":
         return inTabs ? table(b.head, b.rows, "      ", b.head[0] === "Part" && b.head.length > 2) : pipeTable(b.head, b.rows);
       case "code":

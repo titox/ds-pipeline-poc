@@ -1,6 +1,6 @@
 import React, { type ReactNode } from "react";
 import Link from "@docusaurus/Link";
-import { isSafeAddress } from "./safeAddress";
+import { isRealAddress } from "./safeAddress";
 
 // Renders the inline Markdown that documentation text props may contain:
 // **bold**, *italics* (or _italics_), `code` and [links](url). Everything else
@@ -17,8 +17,9 @@ export function parseInline(text: string): ReactNode[] {
     if (m[2] !== undefined) out.push(<code key={key++}>{m[2].trim()}</code>);
     else if (m[3] !== undefined) out.push(<strong key={key++}>{parseInline(m[3])}</strong>);
     else if (m[4] !== undefined) {
-      // An unsafe address (javascript:, data: ...) leaves the label as plain text.
-      if (isSafeAddress(m[5])) out.push(<Link key={key++} to={m[5]}>{parseInline(m[4])}</Link>);
+      // Anything but a real address (javascript:, data:, "n/a" ...) leaves the label as
+      // plain text, the same rule the converters apply (doc-rules.mjs, linkRule).
+      if (isRealAddress(m[5])) out.push(<Link key={key++} to={m[5]}>{parseInline(m[4])}</Link>);
       else out.push(...parseInline(m[4]));
     }
     else out.push(<em key={key++}>{parseInline(m[6] ?? m[7])}</em>);

@@ -2,9 +2,10 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import InlineMarkdown from "./InlineMarkdown";
-import { isSafeAddress } from "./safeAddress";
+import { isRealAddress } from "./safeAddress";
 
-type Card = { logo: string; title: string; subtitle: string; href: string; image?: string };
+// href is left out when the target is not a real address (see doc-rules.mjs, cardOf).
+type Card = { logo: string; title: string; subtitle: string; href?: string; image?: string };
 
 // Small inline glyphs (Feather-style, stroke only): no logo file is added to the repository.
 const GLYPHS: Record<string, JSX.Element> = {
@@ -49,8 +50,8 @@ export default function LinkCards({ cards }: { cards: Card[] }): JSX.Element {
       {cards.map((c) => {
         const className = c.image ? "sds-card sds-card--image" : "sds-card";
         return (
-          <li key={c.href + c.title} className="sds-cards__item">
-            {isSafeAddress(c.href) ? (
+          <li key={(c.href ?? "") + c.title} className="sds-cards__item">
+            {c.href && isRealAddress(c.href) ? (
               <Link className={className} to={c.href}>
                 <CardBody card={c} />
               </Link>

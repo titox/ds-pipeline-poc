@@ -150,9 +150,11 @@ export function parseDocSource(text, file) {
       target.push(imageBlock(t));
       i++;
     } else if (type === "contact") {
-      const parts = t.split(",").map((s) => s.trim());
-      if (parts.length < 3) fail(at, 'contact needs "title, subtitle, link"');
-      target.push({ type, title: parts[0], subtitle: parts[1], href: parts.slice(2).join(", ") });
+      // The link is the original text after the second comma: commas inside it are kept.
+      const first = t.indexOf(",");
+      const second = first < 0 ? -1 : t.indexOf(",", first + 1);
+      if (second < 0) fail(at, 'contact needs "title, subtitle, link"');
+      target.push({ type, title: t.slice(0, first).trim(), subtitle: t.slice(first + 1, second).trim(), href: t.slice(second + 1).trim() });
       i++;
     } else if (type === "callout") {
       target.push({ type, text: readParagraph() });
@@ -204,7 +206,8 @@ export function parseDocSource(text, file) {
   }
 
   function readList() {
-    const ordered = Boolean(lines[i].trim().match(LIST_ITEM)[1]);
+    const first = lines[i].trim().match(LIST_ITEM)[1];
+    const ordered = Boolean(first);
     const items = [];
     while (i < lines.length) {
       const m = lines[i].trim().match(LIST_ITEM);
@@ -216,7 +219,8 @@ export function parseDocSource(text, file) {
         i++;
       } else break;
     }
-    return { type: "list", ordered, items };
+    // An ordered list keeps the number it starts at; Markdown numbers the rest.
+    return ordered ? { type: "list", ordered, start: Number(first), items } : { type: "list", ordered, items };
   }
 
   function readParagraph() {

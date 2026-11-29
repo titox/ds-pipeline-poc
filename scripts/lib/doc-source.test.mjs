@@ -71,7 +71,7 @@ test("cards", () => {
 test("unordered and ordered lists", () => {
   const lists = tab(0).blocks.filter((b) => b.type === "list");
   assert.deepEqual(lists[0], { type: "list", ordered: false, items: ["One thing.", "Another thing with `code`."] });
-  assert.deepEqual(lists[1], { type: "list", ordered: true, items: ["First step.", "Second step."] });
+  assert.deepEqual(lists[1], { type: "list", ordered: true, start: 1, items: ["First step.", "Second step."] });
 });
 
 test("do-dont, with a source note between marker and table", () => {
@@ -157,4 +157,15 @@ test("a table marker without a table throws", () => {
 
 test("missing front matter throws", () => {
   assert.throws(() => parseDocSource("## Tab: A\n", "A.md"), { message: "A.md:1: front matter is missing" });
+});
+
+test("an ordered list keeps the number it starts at", () => {
+  const d = parseDocSource(`${FRONT}\n## Tab: A\n\n3. Third.\n4. Fourth.\n`, "A.md");
+  assert.deepEqual(d.tabs[0].blocks[0], { type: "list", ordered: true, start: 3, items: ["Third.", "Fourth."] });
+});
+
+test("contact: the link is the original text after the second comma", () => {
+  const d = parseDocSource(`${FRONT}\n## Tab: A\n\n<!-- block: contact -->\nContact us, Teams, https://chat.example.test/a,b?x=1,2\n`, "A.md");
+  assert.deepEqual(d.tabs[0].blocks[0], { type: "contact", title: "Contact us", subtitle: "Teams", href: "https://chat.example.test/a,b?x=1,2" });
+  assert.throws(() => parseDocSource(`${FRONT}\n## Tab: A\n\n<!-- block: contact -->\nOnly, two\n`, "B.md"), /B\.md:\d+: contact needs/);
 });

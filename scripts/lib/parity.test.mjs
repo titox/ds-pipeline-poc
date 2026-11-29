@@ -12,6 +12,7 @@ import { parseDocSource } from "./doc-source.mjs";
 import { toMdx, slugOf } from "./doc-to-mdx.mjs";
 import { toSupernova } from "./doc-to-supernova.mjs";
 import { readSiteConfig } from "./site-config.mjs";
+import { isRealAddress } from "./safe-address.mjs";
 
 const SEP = " ¦ ";
 const pagesDir = fileURLToPath(new URL("../../docs/pages/", import.meta.url));
@@ -67,9 +68,10 @@ function paragraph(lines, i, out, stop) {
   return k;
 }
 
+// Ordered items keep their number: a list that starts at 3 must start at 3 on both.
 const listItemTo = (out) => (t) => {
-  const m = t.match(/^(- |\d+\. )(.*)$/);
-  out.push(`${m[1] === "- " ? "li" : "oli"}:${norm(m[2])}`);
+  const m = t.match(/^(- |(\d+)\. )(.*)$/);
+  out.push(m[2] ? `oli:${m[2]}:${norm(m[3])}` : `li:${norm(m[3])}`);
 };
 
 // ---- Supernova MDX-lite -------------------------------------------------------
@@ -78,6 +80,7 @@ function supernovaData(mdx, storyIds) {
   const lines = mdx.split("\n");
   const out = [];
   let statusTable = false;
+  let section = "";
   const until = (i, close) => {
     let k = i;
     while (!lines[k].trim().startsWith(close)) k++;
@@ -85,8 +88,8 @@ function supernovaData(mdx, storyIds) {
   };
   const listItem = (t) => {
     // The related-components list is Supernova's drawing of cards without a preview.
-    const card = t.match(/^- \[\*\*(.*?)\*\*\]\((.*?)\): (.*)$/);
-    if (card) out.push(`card:${[card[1], card[3], card[2], "-"].map(norm).join(SEP)}`);
+    const card = section === "Related components" && t.match(/^- (?:\[\*\*(.*?)\*\*\]\((.*?)\)|\*\*(.*?)\*\*): (.*)$/);
+    if (card) out.push(`card:${[card[1] ?? card[3], card[4], card[2] ?? "", "-"].map(norm).join(SEP)}`);
     else listItemTo(out)(t);
   };
   for (let i = 0; i < lines.length; ) {
@@ -109,7 +112,10 @@ function supernovaData(mdx, storyIds) {
         .split("<SNTableRow>")
         .slice(1)
         .map((r) => [...r.matchAll(/<SNTableCell>([\s\S]*?)<\/SNTableCell>/g)].map((c) => norm(c[1])));
-      if (statusTable) for (const r of rows.slice(1)) out.push(`status:${r.join(SEP)}`);
+      if (statusTable) {
+        assert.deepEqual(rows[0], ["Area", "Status", "Detail"], "the status table's header row");
+        for (const r of rows.slice(1)) out.push(`status:${r.join(SEP)}`);
+      }
       else for (const r of rows) out.push(`row:${r.join(SEP)}`);
       statusTable = false;
       i = end + 1;
@@ -165,6 +171,8 @@ function supernovaData(mdx, storyIds) {
       continue;
     }
     assert.ok(!t.startsWith("<SN"), `Supernova tag the parity test does not know: ${t}`);
+    const h2 = t.match(/^## (.*)$/);
+    if (h2) section = h2[1];
     const next = markdown(lines, i, out, listItem);
     i = next >= 0 ? next : paragraph(lines, i, out, (s) => /^<\/?SN/.test(s) || /^(#{1,6} |\||```|- |\d+\. )/.test(s));
   }
@@ -199,6 +207,18 @@ function attrs(tag) {
   return found;
 }
 
+// What the site components do at render time, written here from their code
+// (ContactCard, LinkCards, InlineMarkdown all use isRealAddress): a link whose
+// target is not a real address is not drawn as a link. The Supernova output is
+// read raw, so equality proves the Supernova converter made the same decision.
+const shownHref = (href) => (href && isRealAddress(href) ? href : "");
+const inlineShown = (text) =>
+  String(text ?? "")
+    .split(/(`+[^`]*`+)/)
+    .map((part, k) => (k % 2 ? part : part.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => (isRealAddress(url) ? m : label))))
+    .join("");
+const prop = (v) => norm(inlineShown(v));
+
 function docusaurusData(mdx, imageNodes) {
   const lines = mdx.split("\n");
   const tabs = [];
@@ -210,7 +230,12 @@ function docusaurusData(mdx, imageNodes) {
     return m ? `${m[1]}:${m[2]}` : src;
   };
   let i = 0;
-  if (lines[0] === "---") i = lines.indexOf("---", 1) + 1;
+  let description = "";
+  if (lines[0] === "---") {
+    i = lines.indexOf("---", 1) + 1;
+    const d = lines.slice(1, i - 1).find((l) => l.startsWith("description: "));
+    if (d) description = JSON.parse(d.slice("description: ".length));
+  }
   for (; i < lines.length; ) {
     const t = lines[i].trim();
     if (!t || /^<\/?(DocTabs|InPageTabs)>$|^<\/(DocTab|InPageTab)>$/.test(t)) {
@@ -227,21 +252,21 @@ function docusaurusData(mdx, imageNodes) {
     if (t.startsWith("<InPageTab ")) out.push(`subtab:${norm(a.title)}`);
     else if (t.startsWith("<StatusChips ")) {
       out.push("chips");
-      for (const r of a.rows) out.push(`status:${[r.area, r.status, r.detail].map(norm).join(SEP)}`);
+      for (const r of a.rows) out.push(`status:${[r.area, r.status, r.detail].map(prop).join(SEP)}`);
     } else if (t.startsWith("<LinkCards ")) {
-      for (const c of a.cards) out.push(`card:${[c.title, c.subtitle, c.href].map(norm).join(SEP)}${SEP}${nodeOfImage(c.image)}`);
+      for (const c of a.cards) out.push(`card:${[prop(c.title), prop(c.subtitle), norm(shownHref(c.href))].join(SEP)}${SEP}${nodeOfImage(c.image)}`);
     } else if (t.startsWith("<DoDont ")) {
       for (const p of a.pairs) {
-        out.push(`do:${[norm(p.doText), nodeOfImage(p.doImage), norm(p.doAlt)].join(SEP)}`);
-        out.push(`dont:${[norm(p.dontText), nodeOfImage(p.dontImage), norm(p.dontAlt)].join(SEP)}`);
+        out.push(`do:${[prop(p.doText), nodeOfImage(p.doImage), norm(p.doAlt)].join(SEP)}`);
+        out.push(`dont:${[prop(p.dontText), nodeOfImage(p.dontImage), norm(p.dontAlt)].join(SEP)}`);
       }
     } else if (t.startsWith("<Changelog ")) {
       // The component draws this header row itself.
       out.push(`row:Date${SEP}Version${SEP}Notes`);
-      for (const r of a.rows) out.push(`row:${[r.date, r.version, r.notes].map(norm).join(SEP)}`);
+      for (const r of a.rows) out.push(`row:${[r.date, r.version, r.notes].map(prop).join(SEP)}`);
     } else if (t.startsWith("<Illustration ")) out.push(`img:${nodeOfImage(a.src)}${SEP}${norm(a.alt)}`);
     else if (t.startsWith("<StoryEmbed ")) out.push(`story:${a.id}`);
-    else if (t.startsWith("<ContactCard ")) out.push(`contact:${[a.title, a.subtitle, a.href ?? ""].map(norm).join(SEP)}`);
+    else if (t.startsWith("<ContactCard ")) out.push(`contact:${[prop(a.title), prop(a.subtitle), norm(shownHref(a.href))].join(SEP)}`);
     else if (t === "<Callout>") {
       const end = lines.indexOf("</Callout>", i);
       out.push(`callout:${norm(lines.slice(i + 1, end).join(" "))}`);
@@ -255,7 +280,7 @@ function docusaurusData(mdx, imageNodes) {
     }
     i++;
   }
-  return tabs;
+  return { description, tabs };
 }
 
 // ---- Both converters on one source --------------------------------------------
@@ -265,7 +290,8 @@ function compare(text, file, { site, cfg, comp, images }) {
   const sn = toSupernova(doc, { cfg, comp, images });
   const mdx = toMdx(doc, { site, images, slug: slugOf(doc.meta.component) });
   const imageNodes = Object.fromEntries(Object.entries(images).map(([node, v]) => ["/img/" + v.file.replace(/^img\//, ""), node]));
-  const docusaurus = docusaurusData(mdx, imageNodes);
+  const { description, tabs: docusaurus } = docusaurusData(mdx, imageNodes);
+  assert.equal(sn.description, description, `${file}: page description`);
   const storyIds = { [comp.storybookEntityId]: doc.meta.storybook };
   assert.deepEqual(
     sn.tabs.map((t) => t.title),
@@ -343,6 +369,7 @@ test("parity: the divergences found in task 5a", () => {
 |---|---|---|---|---|
 | Figma | With preview | Outside related components. | Node 1:2 | Node 9:9 |
 | Code | No preview | A path. | \`src/a.tsx\` | |
+| Figma | Not a link | Target n/a. | n/a | |
 
 ### Related components
 
@@ -350,11 +377,17 @@ test("parity: the divergences found in task 5a", () => {
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Storybook | Other Field | No preview column. | Story \`sds-x--y\` |
+| Storybook | Plain Field | Target is text. | none yet |
 
 ### Text
 
 A paragraph written
 on two lines, with a pipe \\| in it.
+
+See [the notes](n/a) and [the site](https://example.test/x).
+
+3. Third step.
+4. Fourth step.
 
 | A | B |
 |---|---|
@@ -378,9 +411,14 @@ Contact the team, Teams, javascript:alert(1)
   assert.ok(usage.includes("- [**Other Field**]("), "related components without previews keep the list form");
   assert.ok(usage.includes("A paragraph written on two lines, with a pipe \\| in it."));
   assert.ok(usage.includes("| one \\| two | three |"));
-  assert.ok(usage.includes('href="https://chat.example.test/a, b"'), "everything after the second comma is the link");
-  assert.ok(usage.includes('href="n/a"'), "a relative address passes the safe-address rule on both");
-  assert.equal((usage.match(/href="https:\/\/teams\.example\.test\/"/g) || []).length, 1, "an unsafe link falls back to contactHref");
+  assert.ok(usage.includes('href="https://chat.example.test/a,b"'), "the link after the second comma is kept whole");
+  assert.ok(!usage.includes('href="n/a"') && !mdx.includes('"n/a"'), "text that is not a real address is never a link");
+  assert.equal((usage.match(/href="https:\/\/teams\.example\.test\/"/g) || []).length, 2, "n/a and an unsafe link fall back to contactHref");
+  assert.ok(usage.includes('<SNShortcut title="Not a link" description="Target n/a." href="" openInNewTab'), "a card whose target is not an address has no link");
+  assert.ok(usage.includes("- **Plain Field**: Target is text."), "nor does a related component in the list form");
+  assert.ok(usage.includes("See the notes and [the site](https://example.test/x)."), "inline links: only real addresses stay links");
+  assert.ok(usage.includes("3. Third step.\n4. Fourth step."), "an ordered list keeps its start number");
+  assert.ok(mdx.includes("3. Third step.\n4. Fourth step."));
 });
 
 test("an image without a Figma frame is refused by the parser both destinations use", () => {

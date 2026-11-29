@@ -12,3 +12,11 @@ export function isSafeAddress(address) {
   // Any other "scheme:" before the first / ? # is rejected.
   return !/^[^/?#]*:/.test(a);
 }
+
+// What counts as a link target on every destination: a safe address that is
+// clearly an address (http, https, mailto, a site-absolute path or a #fragment).
+// Text such as "n/a", "placeholder link" or a bare relative path is not a link:
+// the converters and the site components show it without one.
+export function isRealAddress(address) {
+  return isSafeAddress(address) && /^(https?:|mailto:|\/|#)/i.test(String(address).trim());
+}
