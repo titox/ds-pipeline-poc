@@ -26,7 +26,9 @@ const isPageSource = (text) => {
   return !!m && /^component:/m.test(m[1]);
 };
 
-const site = readSiteConfig(pagesDir);
+// DOCS_STORYBOOK_BASE (set by run.mjs dev when the local Storybook runs) overrides the public address.
+const site = { ...readSiteConfig(pagesDir) };
+if (process.env.DOCS_STORYBOOK_BASE) site.storybookBase = process.env.DOCS_STORYBOOK_BASE;
 const images = JSON.parse(fs.readFileSync(path.join(imgSrc, "index.json"), "utf8")).images;
 
 fs.mkdirSync(outDir, { recursive: true });
