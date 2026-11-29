@@ -277,6 +277,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px sol
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 16px}
 .card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:14px;height:100%}
 .logo{flex:none;width:36px;height:36px;border-radius:8px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:13px}
+.cards:has(.card-image){grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){.cards:has(.card-image){grid-template-columns:1fr}}
 .card-image{display:block;padding:0;overflow:hidden}.card-image img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-bottom:1px solid var(--rule)}.card-image>span{display:block;padding:12px 14px 14px}
 .card-title,.card-sub,.card-target{display:block}.card-sub{color:var(--muted);font-size:14px}.card-target{color:var(--muted);font-size:12px;margin-top:4px}
 .dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.dodont>div{border:1px solid var(--rule);border-top-width:4px;border-radius:8px;padding:14px}
