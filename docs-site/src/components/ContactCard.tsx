@@ -7,7 +7,7 @@ import { isSafeAddress } from "./safeAddress";
 // Only a safe address becomes a link; anything else shows the card without one.
 const isAddress = (href: string) => isSafeAddress(href) && /^(https?:|mailto:|\/|#)/i.test(href.trim());
 
-export default function ContactCard({ title, subtitle, href }: { title: string; subtitle: string; href: string }): JSX.Element {
+export default function ContactCard({ title, subtitle, href }: { title: string; subtitle: string; href?: string }): JSX.Element {
   const body = (
     <>
       <span className="sds-contact__title">
@@ -18,7 +18,7 @@ export default function ContactCard({ title, subtitle, href }: { title: string; 
       </span>
     </>
   );
-  return isAddress(href) ? (
+  return href && isAddress(href) ? (
     <Link className="sds-contact" to={href}>
       {body}
     </Link>

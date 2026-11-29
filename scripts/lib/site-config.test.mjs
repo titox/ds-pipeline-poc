@@ -34,3 +34,13 @@ test("an unknown destination throws", () => {
     message: 'site.config.json: unknown destination "wiki"',
   });
 });
+
+test("contactHref is returned when present", () => {
+  const cfg = readSiteConfig(folderWith({ ...base, destinations: ["docusaurus"], contactHref: "https://teams.example.test/" }));
+  assert.equal(cfg.contactHref, "https://teams.example.test/");
+});
+
+test("contactHref is left out when absent", () => {
+  const cfg = readSiteConfig(folderWith({ ...base, destinations: ["docusaurus"] }));
+  assert.equal("contactHref" in cfg, false);
+});

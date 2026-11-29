@@ -127,7 +127,26 @@ test("do-dont with a node missing from the index throws", () => {
 
 test("callout and contact", () => {
   assert.match(mdx, /<Callout>\n\nAsk the team\.\n\n<\/Callout>/);
-  assert.ok(mdx.includes('<ContactCard title="Contact the team" subtitle="Microsoft Teams channel" href="placeholder link" />'));
+  assert.ok(mdx.includes('<ContactCard title="Contact the team" subtitle="Microsoft Teams channel (placeholder link)" />'));
+});
+
+const contactMdx = (link, siteExtra = {}) => {
+  const src = `${FRONT}\n## Tab: Usage\n\n<!-- block: contact -->\nContact the team, Microsoft Teams channel, ${link}\n`;
+  return toMdx(parseDocSource(src, "S.md"), { ...ctx, site: { ...site, ...siteExtra } });
+};
+
+test("contact: a real source address wins over contactHref", () => {
+  const out = contactMdx("https://chat.example.test/team", { contactHref: "https://teams.example.test/" });
+  assert.ok(out.includes('<ContactCard title="Contact the team" subtitle="Microsoft Teams channel" href="https://chat.example.test/team" />'));
+});
+
+test("contact: a placeholder with contactHref gets the configured link and the Supernova subtitle", () => {
+  const out = contactMdx("placeholder link", { contactHref: "https://teams.example.test/" });
+  assert.ok(out.includes('<ContactCard title="Contact the team" subtitle="Microsoft Teams channel (placeholder link)" href="https://teams.example.test/" />'));
+});
+
+test("contact: neither an address nor contactHref gives no link", () => {
+  assert.ok(contactMdx("placeholder link").includes('subtitle="Microsoft Teams channel (placeholder link)" />'));
 });
 
 test("image block: index and own file", () => {

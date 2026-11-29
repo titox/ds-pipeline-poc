@@ -7,6 +7,7 @@
 //   images the "images" object of docs/pages/img/index.json
 //   slug   the page slug
 
+const REAL_ADDRESS = /^(https?:|mailto:|\/|#)/i;
 const LABEL_LINES = /^(Use it for|Not for this|The component handles|You must do)$/;
 
 export const slugOf = (component) =>
@@ -137,8 +138,14 @@ export function toMdx(doc, ctx) {
         return `<StoryEmbed id=${attr(b.id)} base=${attr(site.storybookBase)} />`;
       case "callout":
         return `<Callout>\n\n${escapeInline(b.text)}\n\n</Callout>`;
-      case "contact":
-        return `<ContactCard title=${attr(b.title)} subtitle=${attr(b.subtitle)} href=${attr(b.href)} />`;
+      case "contact": {
+        // Same rule as to-supernova.mjs: a link containing "placeholder" is not an
+        // address, so the subtitle says so and the card links to the shared contactHref.
+        const placeholder = /placeholder/i.test(b.href);
+        const subtitle = placeholder ? `${b.subtitle} (placeholder link)` : b.subtitle;
+        const href = placeholder || !REAL_ADDRESS.test(b.href.trim()) ? site.contactHref : b.href;
+        return `<ContactCard title=${attr(b.title)} subtitle=${attr(subtitle)}${href ? ` href=${attr(href)}` : ""} />`;
+      }
       case "tabs-in-page":
         return `<InPageTabs>\n\n${b.tabs.map((t) => `<InPageTab title=${attr(t.title)}>\n\n${blocks(t.blocks)}\n\n</InPageTab>`).join("\n\n")}\n\n</InPageTabs>`;
       default:

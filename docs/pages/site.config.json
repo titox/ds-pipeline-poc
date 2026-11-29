@@ -3,5 +3,6 @@
   "figmaFileKey": "huu1as0pMzvGdqqDpQ5JyE",
   "storybookBase": "https://titox.github.io/ds-pipeline-poc/storybook",
   "repoBase": "https://github.com/titox/ds-pipeline-poc/blob/main/",
+  "contactHref": "https://teams.microsoft.com/",
   "destinations": ["supernova", "docusaurus"]
 }
