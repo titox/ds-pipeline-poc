@@ -25,14 +25,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Full history and tags: the documentation versions are built from git tags named docs-v<major>.<minor>
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs-site/package-lock.json
       - run: npm ci
       - run: npm run app:lint
       - run: npm run lint:tokens
       - run: npm run check:contracts
       - run: npm run status -- --check
+      - run: npm run test:scripts
+      # The app build empties dist/, so Storybook and the documentation site are built after it
       - run: npm run build
+      # Read whether Docusaurus is an active destination, so a Supernova-only repository skips the install
+      - name: Check the documentation destinations
+        id: docs
+        run: node -e "const c=require('./docs/pages/site.config.json');console.log('active='+(c.destinations||[]).includes('docusaurus'))" >> "$GITHUB_OUTPUT"
+      - name: Install the documentation site packages
+        if: steps.docs.outputs.active == 'true'
+        run: npm ci --prefix docs-site
+      # Skips by itself when Docusaurus is not an active destination
+      - run: npm run docs:build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
