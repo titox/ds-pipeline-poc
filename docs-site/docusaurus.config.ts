@@ -11,6 +11,22 @@ const config: Config = {
   baseUrl: "/ds-pipeline-poc/docs/",
   onBrokenLinks: "throw",
   i18n: { defaultLocale: "en", locales: ["en"] },
+  // Local search: the index is built with the site and no external service is called.
+  themes: [
+    [
+      require.resolve("@easyops-cn/docusaurus-search-local"),
+      {
+        hashed: true,
+        language: ["en"],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: "/",
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      },
+    ],
+  ],
   presets: [
     [
       "classic",
