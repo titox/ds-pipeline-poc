@@ -6,9 +6,9 @@
 //   site   the object readSiteConfig returns
 //   images the "images" object of docs/pages/img/index.json
 //   slug   the page slug
-
-const REAL_ADDRESS = /^(https?:|mailto:|\/|#)/i;
-const LABEL_LINES = /^(Use it for|Not for this|The component handles|You must do)$/;
+//
+// The reading rules it shares with the Supernova converter live in doc-rules.mjs.
+import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf } from "./doc-rules.mjs";
 
 export const slugOf = (component) =>
   component
@@ -63,27 +63,12 @@ export function toMdx(doc, ctx) {
   const { site, images, slug } = ctx;
   const component = doc.meta.component;
 
-  const figmaUrl = (node) => `https://www.figma.com/design/${site.figmaFileKey}/?node-id=${node.trim().replace(":", "-")}`;
-  const storyUrl = (id) => `${site.storybookBase}/?path=/story/${id}`;
-  function target(logo, raw) {
-    const t = raw.replace(/`/g, "");
-    let m;
-    if ((m = t.match(/Node (\d+:\d+)/))) return figmaUrl(m[1]);
-    if ((m = t.match(/Story (\S+)/))) return storyUrl(m[1]);
-    if (logo === "code") return site.repoBase + t;
-    return t;
-  }
   const imagePath = (file) => "/img/" + file.replace(/^img\//, "");
   function imageOf(node, own) {
     const file = own || images[node]?.file;
     if (!file) throw new Error(`${component}: no exported image for node ${node}`);
     return imagePath(file);
   }
-  const col = (head, row, name, fallback) => {
-    const k = head.findIndex((h) => h.toLowerCase() === name);
-    return row[k >= 0 ? k : fallback] ?? "";
-  };
-
   const fence = (text) => {
     const longest = Math.max(0, ...(text.match(/`{3,}/g) || []).map((s) => s.length));
     return "`".repeat(Math.max(3, longest + 1));
@@ -104,34 +89,31 @@ export function toMdx(doc, ctx) {
         return `${f}${b.lang}\n${b.text}\n${f}`;
       }
       case "status":
-        return `<StatusChips rows=${json(b.rows.map((r) => ({ area: col(b.head, r, "area", 0), status: col(b.head, r, "status", 1), detail: col(b.head, r, "detail", 2) })))} />`;
+        return `<StatusChips rows=${json(statusRowsOf(b))} />`;
       case "cards":
         return `<LinkCards cards=${json(
           b.rows.map((r) => {
-            const logo = col(b.head, r, "logo", 0).toLowerCase();
-            const card = { logo, title: col(b.head, r, "title", 1), subtitle: col(b.head, r, "subtitle", 2), href: target(logo, col(b.head, r, "target", 3)) };
-            const preview = col(b.head, r, "preview", 4).match(/\d+:\d+/);
-            if (preview) card.image = imageOf(preview[0]);
+            const { preview, ...card } = cardOf(site, b.head, r);
+            if (preview) card.image = imageOf(preview);
             return card;
           }),
         )} />`;
       case "do-dont":
         return `<DoDont pairs=${json(
           b.rows.map((r) => {
-            const nodes = (col(b.head, r, "figma frame", 2).match(/\d+:\d+/g) || []);
-            const [doNode, dontNode] = nodes;
+            const [d, dont] = doDontOf(doc.alts, b.head, r);
             return {
-              doText: r[0],
-              dontText: r[1],
-              doImage: doNode ? imageOf(doNode) : null,
-              dontImage: dontNode ? imageOf(dontNode) : null,
-              doAlt: doNode ? (doc.alts[doNode] ?? "") : "",
-              dontAlt: dontNode ? (doc.alts[dontNode] ?? "") : "",
+              doText: d.text,
+              dontText: dont.text,
+              doImage: d.node ? imageOf(d.node) : null,
+              dontImage: dont.node ? imageOf(dont.node) : null,
+              doAlt: d.alt,
+              dontAlt: dont.alt,
             };
           }),
         )} />`;
       case "changelog":
-        return `<Changelog rows=${json(b.rows.map((r) => ({ date: col(b.head, r, "date", 0), version: col(b.head, r, "version", 1), notes: col(b.head, r, "notes", 2) })))} />`;
+        return `<Changelog rows=${json(changelogRowsOf(b))} />`;
       case "image":
         return `<Illustration src=${attr(imageOf(b.node, b.file))} alt=${attr(b.alt)} />`;
       case "storybook":
@@ -139,12 +121,8 @@ export function toMdx(doc, ctx) {
       case "callout":
         return `<Callout>\n\n${escapeInline(b.text)}\n\n</Callout>`;
       case "contact": {
-        // Same rule as to-supernova.mjs: a link containing "placeholder" is not an
-        // address, so the subtitle says so and the card links to the shared contactHref.
-        const placeholder = /placeholder/i.test(b.href);
-        const subtitle = placeholder ? `${b.subtitle} (placeholder link)` : b.subtitle;
-        const href = placeholder || !REAL_ADDRESS.test(b.href.trim()) ? site.contactHref : b.href;
-        return `<ContactCard title=${attr(b.title)} subtitle=${attr(subtitle)}${href ? ` href=${attr(href)}` : ""} />`;
+        const { title, subtitle, href } = contactOf(site, b);
+        return `<ContactCard title=${attr(title)} subtitle=${attr(subtitle)}${href ? ` href=${attr(href)}` : ""} />`;
       }
       case "tabs-in-page":
         return `<InPageTabs>\n\n${b.tabs.map((t) => `<InPageTab title=${attr(t.title)}>\n\n${blocks(t.blocks)}\n\n</InPageTab>`).join("\n\n")}\n\n</InPageTabs>`;

@@ -1,0 +1,72 @@
+// The rules every documentation destination shares when it reads a parsed
+// source (see doc-source.mjs): how a card's columns, a contact line, a do and
+// don't row, the status rows and the changelog rows become data. doc-to-mdx.mjs
+// (Docusaurus) and doc-to-supernova.mjs (Supernova) both import these, so the
+// two sites cannot drift apart: only how each platform draws the data differs.
+import { isSafeAddress } from "./safe-address.mjs";
+
+// Lines that are written as plain text in the source but shown as headings.
+export const LABEL_LINES = /^(Use it for|Not for this|The component handles|You must do)$/;
+
+export const figmaUrl = (site, node) => `https://www.figma.com/design/${site.figmaFileKey}/?node-id=${node.trim().replace(":", "-")}`;
+export const storyUrl = (site, id) => `${site.storybookBase}/?path=/story/${id}`;
+
+// A cell by its column name, or by its position when the header is renamed.
+export const col = (head, row, name, fallback) => {
+  const k = head.findIndex((h) => h.trim().toLowerCase() === name);
+  return row[k >= 0 ? k : fallback] ?? "";
+};
+
+// Target cell of a card: "Node <id>" links to Figma, "Story <id>" to Storybook,
+// a path on a "code" card to the repository; anything else is used as written.
+export function cardTarget(site, logo, raw) {
+  const t = raw.replace(/`/g, "");
+  let m;
+  if ((m = t.match(/Node (\d+:\d+)/))) return figmaUrl(site, m[1]);
+  if ((m = t.match(/Story (\S+)/))) return storyUrl(site, m[1]);
+  if (logo === "code") return site.repoBase + t;
+  return t;
+}
+
+// One card: logo (lower case), title, subtitle, link, and the Figma frame of
+// its Preview cell (null when the row has none). Every destination shows the
+// preview wherever the source has one.
+export function cardOf(site, head, row) {
+  const logo = col(head, row, "logo", 0).toLowerCase();
+  const preview = col(head, row, "preview", 4).match(/\d+:\d+/);
+  return {
+    logo,
+    title: col(head, row, "title", 1),
+    subtitle: col(head, row, "subtitle", 2),
+    href: cardTarget(site, logo, col(head, row, "target", 3)),
+    preview: preview ? preview[0] : null,
+  };
+}
+
+// The contact line. A link containing "placeholder" is not an address: the
+// subtitle says so and the card links to the shared contactHref. A link that
+// passes the site's address rule (safe-address.mjs) is used as written; any
+// other text also falls back to contactHref. href is null when there is none.
+export function contactOf(site, block) {
+  const placeholder = /placeholder/i.test(block.href);
+  const subtitle = placeholder ? `${block.subtitle} (placeholder link)` : block.subtitle;
+  const href = !placeholder && isSafeAddress(block.href) ? block.href.trim() : site.contactHref || null;
+  return { title: block.title, subtitle, href };
+}
+
+// One do and don't row: the do and the don't, each with its Figma frame (the
+// first and second node id of the "Figma frame" cell) and the alternative text
+// from the "## Images" table.
+export function doDontOf(alts, head, row) {
+  const [doNode, dontNode] = col(head, row, "figma frame", 2).match(/\d+:\d+/g) || [];
+  const side = (type, text, node) => ({ type, text, node: node || null, alt: node ? (alts[node] ?? "") : "" });
+  return [side("do", col(head, row, "do", 0), doNode), side("dont", col(head, row, "don't", 1), dontNode)];
+}
+
+// The rows of a status block: area, status value and detail text.
+export const statusRowsOf = (block) =>
+  block.rows.map((r) => ({ area: col(block.head, r, "area", 0), status: col(block.head, r, "status", 1), detail: col(block.head, r, "detail", 2) }));
+
+// The rows of a changelog block: date, version and notes.
+export const changelogRowsOf = (block) =>
+  block.rows.map((r) => ({ date: col(block.head, r, "date", 0), version: col(block.head, r, "version", 1), notes: col(block.head, r, "notes", 2) }));
