@@ -1,12 +1,16 @@
 // Builds the Docusaurus pages from the neutral documentation sources:
 //   docs/pages/<Name>.md           ->  docs-site/docs/components/<slug>.mdx
 //   docs/pages/img/<Name>/         ->  docs-site/static/img/<Name>/
+//   component status rows          ->  docs-site/src/data/board.json
 // Generated files are git-ignored; index.mdx is hand-written and never touched.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import os from "node:os";
+import { spawnSync } from "node:child_process";
 import { parseDocSource } from "../lib/doc-source.mjs";
 import { slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
+import { boardRow } from "../lib/board.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -28,6 +32,7 @@ for (const f of fs.readdirSync(outDir)) {
   if (f.endsWith(".mdx") && f !== "index.mdx") fs.rmSync(path.join(outDir, f));
 }
 
+const docs = new Map(); // component name -> parsed doc
 const written = [];
 const sources = fs
   .readdirSync(pagesDir)
@@ -37,10 +42,25 @@ for (const file of sources) {
   const text = fs.readFileSync(path.join(pagesDir, file), "utf8");
   if (!isPageSource(text)) continue;
   const doc = parseDocSource(text, file);
+  docs.set(doc.meta.component, doc);
   const slug = slugOf(doc.meta.component);
   fs.writeFileSync(path.join(outDir, `${slug}.mdx`), toMdx(doc, { site, images, slug }));
   written.push(`${slug}.mdx`);
 }
+
+// The status board: the rows of `npm run status`, read without touching docs/components.md.
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sds-board-"));
+const rowsFile = path.join(tmp, "rows.json");
+const status = spawnSync("node", [path.join(root, "scripts/component-status.mjs"), "--json", rowsFile], { cwd: root, stdio: "inherit" });
+if (status.status !== 0) {
+  console.error("docs: could not read the component status");
+  process.exit(status.status ?? 1);
+}
+const board = JSON.parse(fs.readFileSync(rowsFile, "utf8")).map((row) => boardRow(row, docs.get(row.name) ?? null));
+fs.rmSync(tmp, { recursive: true, force: true });
+const dataDir = path.join(root, "docs-site/src/data");
+fs.mkdirSync(dataDir, { recursive: true });
+fs.writeFileSync(path.join(dataDir, "board.json"), JSON.stringify(board, null, 2) + "\n");
 
 fs.rmSync(imgOut, { recursive: true, force: true });
 let folders = 0;
@@ -52,4 +72,4 @@ if (fs.existsSync(imgSrc)) {
   }
 }
 
-console.log(`docs: wrote ${written.length} page(s) (${written.join(", ")}) and copied ${folders} image folder(s)`);
+console.log(`docs: wrote ${written.length} page(s) (${written.join(", ")}) and copied ${folders} image folder(s), board of ${board.length} row(s)`);

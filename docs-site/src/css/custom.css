@@ -37,6 +37,9 @@ a:focus-visible, button:focus-visible, iframe:focus-visible, [role="tab"]:focus-
 .sds-chip--amber { background: var(--sds-amber-bg); color: var(--sds-amber-fg); }
 .sds-chip--grey { background: var(--sds-grey-bg); color: var(--sds-grey-fg); }
 .sds-chip--red { background: var(--sds-red-bg); color: var(--sds-red-fg); }
+/* Status board */
+.sds-board { display: table; width: 100%; }
+.sds-board th[scope="row"] { font-weight: 600; text-align: left; }
 @media (max-width: 700px) { .sds-status__row { grid-template-columns: 1fr; gap: 0.15rem; } }
 
 /* Link cards */

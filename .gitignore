@@ -52,3 +52,6 @@ docs-site/docs/components/*.mdx
 docs-site/static/img/
 docs-site/.docusaurus/
 docs-site/node_modules/
+
+# Status board data written by npm run docs:pages
+/docs-site/src/data/board.json

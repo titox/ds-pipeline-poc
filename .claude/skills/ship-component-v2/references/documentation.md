@@ -158,4 +158,4 @@ Note for the comparison in `docs/ship-log.md`: anything a platform needs done by
 
 ## 7. Status values
 
-Use only these, so chips have the same colour everywhere: Ready and Passed (green), Pending (amber), Not tested (grey), Missing (red), Known issues (amber, for the health bar when the page lists open accessibility issues).
+Use only these, so chips have the same colour everywhere: Ready and Passed (green), Pending (amber), Not tested (grey), Missing (red), Failed (red), Known issues (amber, for the health bar when the page lists open accessibility issues).

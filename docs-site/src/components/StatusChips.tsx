@@ -13,7 +13,7 @@ const TONE: Record<string, string> = {
   failed: "red",
 };
 
-const tone = (status: string) => TONE[status.trim().toLowerCase()] ?? "grey";
+export const tone = (status: string) => TONE[status.trim().toLowerCase()] ?? "grey";
 
 export default function StatusChips({ rows }: { rows: Row[] }): JSX.Element {
   return (
