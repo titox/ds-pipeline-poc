@@ -77,6 +77,36 @@ test("cards: the three kinds of target", () => {
   );
 });
 
+test("cards: a row with a preview gets the exported image", () => {
+  const out = convert(
+    `### Related components
+
+<!-- block: cards -->
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Other Field | For other things. | Story \`sds-x--y\` | Node 9:9 |
+| Figma preview | Plain Field | No picture. | Story \`sds-x--z\` | |
+`,
+    { ...ctx, images: { "9:9": { file: "img/Sample-Field/preview-other-field.png" } } },
+  );
+  assert.ok(out.includes('"href":"https://example.test/storybook/?path=/story/sds-x--y","image":"/img/Sample-Field/preview-other-field.png"}'));
+  assert.ok(out.includes('"href":"https://example.test/storybook/?path=/story/sds-x--z"}'));
+});
+
+test("cards: a preview that was not exported stops the build", () => {
+  assert.throws(
+    () =>
+      convert(`### Related components
+
+<!-- block: cards -->
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Other Field | For other things. | Story \`sds-x--y\` | Node 8:8 |
+`),
+    /no exported image for node 8:8/,
+  );
+});
+
 test("label lines become headings and lists stay lists", () => {
   assert.match(mdx, /\n### Use it for\n\n- One thing\.\n- Another thing with `code`\.\n/);
   assert.match(mdx, /\n### Not for this\n\n1\. First step\.\n2\. Second step\.\n/);

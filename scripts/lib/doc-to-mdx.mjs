@@ -108,7 +108,10 @@ export function toMdx(doc, ctx) {
         return `<LinkCards cards=${json(
           b.rows.map((r) => {
             const logo = col(b.head, r, "logo", 0).toLowerCase();
-            return { logo, title: col(b.head, r, "title", 1), subtitle: col(b.head, r, "subtitle", 2), href: target(logo, col(b.head, r, "target", 3)) };
+            const card = { logo, title: col(b.head, r, "title", 1), subtitle: col(b.head, r, "subtitle", 2), href: target(logo, col(b.head, r, "target", 3)) };
+            const preview = col(b.head, r, "preview", 4).match(/\d+:\d+/);
+            if (preview) card.image = imageOf(preview[0]);
+            return card;
           }),
         )} />`;
       case "do-dont":
