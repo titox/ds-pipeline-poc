@@ -47,7 +47,7 @@ These exist because each one was a decision the designer made. Breaking one cost
 - **No preview seen, no publishing.** Nothing is written to any destination, and no pull request is opened, until the designer has had the editable HTML preview open in front of them and has said the text is right, for the version of the source that is about to be written. The designer decided this on 25 November 2026. The preview is the only place where the text is approved; the local Docusaurus page of step 15 only checks that the approved text renders. See steps 13 to 15.
 - **No design check, no documentation.** After the scorecard passes, the designer looks at the built component in Storybook next to Figma and says it is right (step 11a). The automated review does not replace this. In the real process this is the designer's approval on the library pull request.
 - **No lead review, no publishing.** A documentation draft is published only after the design system lead has reviewed it (step 15a). Writing an unpublished draft or opening the pull request does not need the lead; publishing does.
-- **No push to `main`.** Every commit of a run goes to the run's branch `ship/<slug>` (step 0), and the run's work ends in one pull request (step 17); only the records written after the merge (run log, `PROCESS.md`) go in a short closing one (step 19a). The merge is the review and the deploy, so it stays with the designer, standing in for the design system lead.
+- **No push to `main`.** Every commit of a run goes to the run's branch `ship/<slug>` (step 0), and the whole run ends in one pull request (step 17). Everything that writes to the repository happens before it is opened; after the merge nothing is written. The merge is the review and the deploy, so it stays with the designer, standing in for the design system lead.
 - **Anonymous repository.** Commit with `git -c user.name="DS PoC" -c user.email="noreply@users.noreply.github.com"` and no co-author line. No personal or client names anywhere.
 - **Unknowns stop the run.** If a fact is missing or two sources disagree, ask one question instead of choosing.
 - **A bridge tool that fails does not stop the run.** Fall back to the manual method written in the step, and record the tool and the error for the pilot report.
@@ -93,7 +93,7 @@ In pilot mode:
 - The pilot works in a copy of the Figma file that the designer makes (the Figma plan has no branches). Read the file key from the link and compare it with `figmaFileKey` in `docs/pages/site.config.json`. If they are the same, the link is the main file: stop and ask for the link to the copy.
 - Steps 1 to 14 run as written. Figma changes still need a yes each, and they are made in the pilot copy only. Nothing merges back: list every Figma change of the run in the pilot report, so the designer can repeat it in the main file.
 - Run the illustration export (step 4a) with `FIGMA_FILE_KEY=<key of the pilot copy>` in front of the command. Never edit `site.config.json` for this.
-- Step 15 (every destination), step 15a (lead review), the pull request in step 17, and Phase 6 except steps 19 and 20 (deploy, Code Connect publish, status values, run log, closing pull request) are skipped. Say so once, do not ask.
+- Step 11b and step 16 (Code Connect publish), step 15 (every destination), step 15a (lead review), step 18 (run log), the pull request in step 17, and Phase 6 except step 20 (deploy, dev resources, status values) are skipped. Say so once, do not ask.
 - Step 17 commits locally, naming the files of the run.
 - Instead of the run log, write `docs/pilot/<yyyy-mm>-<name>.md` from the template in `docs/pilot/README.md`.
 - The final summary gives the path of that file and no published links.
@@ -181,6 +181,8 @@ The reviewer is separate on purpose: whoever built the component should not mark
 
 11a. **Design check by the designer.** Once the verdict is Pass, open the component's states story in the app's browser pane and bring it into view, give the Figma link of the component beside it, and ask the designer to compare the two. Ask one question, "Does the built component match your design?", with no reply button that approves it. If they report a difference, sort it as in step 11 (code error, disagreement, design problem), fix it and show it again; a change to the code after a Pass needs a new review round. The run waits here. Record the date of the check in the run log, without a name.
 
+11b. **Code Connect publish, decided before the page is written.** After the design check, and only with a Pass. The page's `status` block has a Code Connect row, so the answer is needed before step 12: then the page is written with the true value and previewed once. Ask first, because publishing changes what developers see in Figma Dev Mode. Publish only this component's file, never the whole project: load the token from `.env` without printing it (`set -a; . ./.env; set +a`), run `npx --no-install figma connect publish --dry-run -f <file>` and check that the list names only this component, then run it again without `--dry-run`. It is published from the run's branch: the snippet's source link points at `main`, so it works from the merge on. If the designer says no, the Code Connect row says "Pending" with the reason, and the final summary lists the publish as open. Skipped in pilot mode.
+
 ## Phase 4: Documentation
 
 Read `references/documentation.md` before this phase. It defines the neutral source file, the page template, the editable preview and how each block is written to each destination.
@@ -202,9 +204,20 @@ Before any step of this phase, read the verdict line of `eval/scorecards/<Name>.
     - **Docusaurus only.** The review is the pull request of step 17: the reviewer reads the page on the local site and the merge publishes it. Nothing else is set.
     - **Supernova only.** Set the component's Documentation status to "Ready for review" on the status board (the approval workflow of Supernova itself needs a plan the PoC does not have, so the status board stands in for it; if the board has no such value, use "Draft" and say so). Give the designer the link to the draft (`sn_admin_get_entity_url`) to pass to the lead. The Supernova site is published only after the lead's yes, by the designer, and in the real process together with the library release. List "Supernova draft waiting for the design system lead" as open in the final summary.
 
-## Phase 5: Pull request
+## Phase 5: Records and pull request
 
-17. **Commit and open the pull request.** Commit with the neutral identity, to the run's branch `ship/<slug>` (step 0), never to `main`. Before any commit of a run, this one or an earlier one, run `npm run status` and include `docs/components.md`: it is calculated from the contract, the Code Connect file, the story, the scorecard, the illustrations and the documentation source, and the deploy fails if it is out of date. Read the component's row and its Notes column: the status there is what the final summary reports. Then run `npm run docs:build`, as the deploy will: a build that fails there stops the Storybook deploy too. With Docusaurus off it prints one line saying it was skipped, which is the expected result. Commit only the files of this run (code, stories, Code Connect, the documentation source, the illustrations and their list, `docs/components.md`); leave unrelated changes alone. Push the branch (`git push -u origin ship/<slug>`) and open one pull request with `gh pr create -R titox/ds-pipeline-poc --base main --head ship/<slug>`. Its body lists:
+Everything still to be written to the repository is written in this phase, so the one pull request holds the whole run and nothing is written after the merge. The steps keep the numbers of earlier versions of the skill; run them in the order written: 16, 18, 19, then 17.
+
+16. **Code Connect, last check.** The publish was decided in step 11b. If the Code Connect file changed after that (a fix from the review or the design check), publish it again, asked first, as in step 11b. If the Code Connect row of `docs/pages/<Name>.md` then changes, the agreed text no longer covers the source: show the preview again (step 14) before going on. If the designer said no in step 11b, do not ask again; the row already says "Pending".
+18. **Run log.** Add one row to `docs/ship-log.md` (create it with the header below if missing). The PoC compares documentation platforms on time, effort, automation and maintenance, and this is where those numbers come from. Each destination has its own minutes and its own "done by hand" (anything a person had to do on that platform: a click in the app, a refresh, a status set by hand). A destination that is off gets a dash in its columns. The row covers the run up to the pull request: the minutes after the merge are not logged, because nothing is written to the repository then.
+
+    ```markdown
+    | Date | Component | Phase minutes (1/2/3/4/5) | Review rounds | Supernova minutes | Supernova credits | Supernova done by hand | Docusaurus minutes | Docusaurus done by hand | Stops (designer actions) | Done by hand (other) |
+    ```
+
+    If the file still has the older header (one "Done by hand" column), replace it with this one, add the new columns to the older rows with a dash, and say so in the summary. That is the only change made to older rows.
+19. **Update `docs/PROCESS.md`**: anything new under "Next session". The status of the component is not typed there: it is in `docs/components.md` (step 17).
+17. **Commit and open the pull request.** Commit with the neutral identity, to the run's branch `ship/<slug>` (step 0), never to `main`. Before any commit of a run, this one or an earlier one, run `npm run status` and include `docs/components.md`: it is calculated from the contract, the Code Connect file, the story, the scorecard, the illustrations and the documentation source, and the deploy fails if it is out of date. Read the component's row and its Notes column: the status there is what the final summary reports. Then run `npm run docs:build`, as the deploy will: a build that fails there stops the Storybook deploy too. With Docusaurus off it prints one line saying it was skipped, which is the expected result. Commit only the files of this run (code, stories, Code Connect, the documentation source, the illustrations and their list, `docs/components.md`, `docs/ship-log.md`, `docs/PROCESS.md`); leave unrelated changes alone. Push the branch (`git push -u origin ship/<slug>`) and open one pull request with `gh pr create -R titox/ds-pipeline-poc --base main --head ship/<slug>`. Its body lists:
     - what changed, grouped as Design, Code, Stories, Documentation;
     - the review verdict and round, with the path of the scorecard;
     - the local pages being reviewed: the preview (`http://localhost:6100/pages/<Name>.preview.html`), the Storybook story and, with Docusaurus active, the local page (`http://localhost:3000/ds-pipeline-poc/docs/<slug>`), since GitHub Pages cannot show a pull request before the merge;
@@ -214,22 +227,12 @@ Before any step of this phase, read the verdict line of `eval/scorecards/<Name>.
 
 ## Phase 6: After the merge
 
-These steps point at files that must be on `main` (Code Connect links to the source, dev resources to the published story), so they wait for the merge. Step 16 keeps its number from earlier versions of the skill.
+Nothing is written to the repository in this phase: no commit, no branch, no file. These steps wait for the merge because they point at what the merge publishes (the deployed story and page).
 
-17a. **Deploy.** `git switch main` and `git pull --ff-only`. Watch the deploy that the merge started to the end (`gh run list -R titox/ds-pipeline-poc --branch main --limit 1`, then `gh run watch <id> -R titox/ds-pipeline-poc --exit-status`) and confirm it succeeded. Open the published Storybook story and check it shows. Then `git switch -c ship/<slug>-close`: the records written from here on go to that branch (step 19a).
+17a. **Deploy.** `git switch main` and `git pull --ff-only`, so the checkout matches what was merged. Watch the deploy that the merge started to the end (`gh run list -R titox/ds-pipeline-poc --branch main --limit 1`, then `gh run watch <id> -R titox/ds-pipeline-poc --exit-status`) and confirm it succeeded. Open the published Storybook story and check it shows.
     - **Docusaurus only.** Open `https://titox.github.io/ds-pipeline-poc/docs/<slug>` and check that the page is there with its three tabs.
-16. **Code Connect publish:** ask first, because it changes what developers see in Figma Dev Mode. Publish only this component's file, never the whole project: load the token from `.env` without printing it (`set -a; . ./.env; set +a`), run `npx --no-install figma connect publish --dry-run -f <file>` and check that the list names only this component, then run it again without `--dry-run`. Afterwards update the Code Connect row of the `status` block in `docs/pages/<Name>.md`; it goes in the closing pull request (step 19a).
-16a. **Dev resources.** After Code Connect, offer to add the Storybook story and the documentation page as dev resources with `figma_manage_dev_resources`. One yes. Skipped in pilot mode.
+16a. **Dev resources.** Offer to add the published Storybook story and the documentation page as dev resources in Figma with `figma_manage_dev_resources`. One yes. Skipped in pilot mode.
 16b. **Supernova only.** **Status values.** Set the component's status properties in one `SET_COMPONENT_PROPERTY_VALUES` call (React, Review, Code Connect, Documentation, Design audit %), so the Supernova board and page agree with `docs/components.md`. State the cost first (5 credits).
-18. **Run log.** Add one row to `docs/ship-log.md` (create it with the header below if missing). The PoC compares documentation platforms on time, effort, automation and maintenance, and this is where those numbers come from. Each destination has its own minutes and its own "done by hand" (anything a person had to do on that platform: a click in the app, a refresh, a status set by hand). A destination that is off gets a dash in its columns.
-
-    ```markdown
-    | Date | Component | Phase minutes (1/2/3/4/5/6) | Review rounds | Supernova minutes | Supernova credits | Supernova done by hand | Docusaurus minutes | Docusaurus done by hand | Stops (designer actions) | Done by hand (other) |
-    ```
-
-    If the file still has the older header (phases 1 to 5, one "Done by hand" column), replace it with this one, add the new columns to the older rows with a dash, and say so in the summary. That is the only change made to older rows.
-19. **Update `docs/PROCESS.md`**: anything new under "Next session". The status of the component is not typed there: it is in `docs/components.md` (step 17).
-19a. **Closing pull request.** The run log, `PROCESS.md` and the Code Connect row of step 16 are written after the merge, and nothing is pushed to `main`, so they go in one short pull request of records, from the branch `ship/<slug>-close` cut in step 17a. Run `npm run status` again, commit these files there, push the branch and open the pull request with `gh pr create -R titox/ds-pipeline-poc --base main --head ship/<slug>-close` and the title "<Component name>: run log". If it changes the `status` block of the source, rebuild the preview and show the designer the changed row first (step 14). Ask the designer to merge it.
 20. **Final summary** for the designer, short:
     - What changed, grouped as Design, Code, Stories, Documentation.
     - What is still open and who it waits for (designer, development team or design system lead). If the pull request is not merged yet, say the run is "waiting for the merge" and list the steps of Phase 6 as open.
@@ -253,7 +256,7 @@ These steps point at files that must be on `main` (Code Connect links to the sou
 | Text agreed in the preview (Phase 4) | They own the wording. The preview is opened in front of them, and shown again after any later change to the source, before anything is written to a destination. |
 | **Supernova only.** Before the first Supernova write | It spends credits. |
 | Merge of the pull request (step 17) | The merge is the review and the deploy. The run waits for it; if it does not come in the session, the run ends "waiting for the merge". |
-| Code Connect publish | It is visible to developers. |
+| Code Connect publish (step 11b) | It is visible to developers. It is asked before the page is written, so the page shows the true value and the preview is shown once. |
 | Publishing the documentation | Needs the design system lead's yes (step 15a): the merge of the pull request, and with Supernova active the publish in the Supernova app. The Supernova publish is not waited for; it is listed as open. |
 
 Between stops, keep going. Do not ask for permission for things the workflow already covers (editing code, stories, running checks, committing).
