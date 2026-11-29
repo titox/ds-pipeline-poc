@@ -50,32 +50,58 @@ export function keepOrder(fresh, reference) {
     Array.isArray(fresh) && Array.isArray(reference) &&
     fresh.every((e) => isPlainObject(e) && "name" in e) && reference.every((e) => isPlainObject(e) && "name" in e)
   ) {
-    const byName = new Map(fresh.map((entry) => [entry.name, entry]));
+    // Styles may share a name across types, so entries are told apart by type and name.
+    const idOf = (entry) => `${entry.type ?? entry.styleType ?? ""}|${entry.name}`;
+    const freshIds = fresh.map(idOf);
+    const referenceIds = reference.map(idOf);
+    // If an identifier repeats, entries cannot be matched safely: keep the fresh list as it is
+    // rather than drop anything.
+    if (new Set(freshIds).size !== freshIds.length || new Set(referenceIds).size !== referenceIds.length) {
+      return fresh;
+    }
+    const byId = new Map(fresh.map((entry) => [idOf(entry), entry]));
     const ordered = [];
     for (const ref of reference) {
-      if (byName.has(ref.name)) {
-        ordered.push(keepOrder(byName.get(ref.name), ref));
-        byName.delete(ref.name);
+      const id = idOf(ref);
+      if (byId.has(id)) {
+        ordered.push(keepOrder(byId.get(id), ref));
+        byId.delete(id);
       }
     }
-    return [...ordered, ...byName.values()];
+    return [...ordered, ...byId.values()];
   }
   return fresh;
 }
 
 /**
  * Assembles tokens when only some collections were exported: a collection that is not in `parts`
- * keeps its committed content, a new one is added last. With `order` (the list from Figma) the
- * result follows it and every listed collection must exist; without it the committed order is kept.
+ * keeps its committed content, a new one is added last, the committed order is kept. A committed
+ * collection is dropped only when its key is in `removed`.
  * @param {object} committed - the current tokens.json.
  * @param {object[]} parts - { "@key": collectionJSON } objects, as exported.
- * @param {string[]} [order]
+ * @param {string[]} [order] - the list of keys from Figma: every exported part must be in it and
+ *   every key in it must exist in the result.
+ * @param {string[]} [removed] - keys of committed collections to drop; each must be committed.
  * @returns {object}
  */
-export function assemblePartial(committed, parts, order) {
+export function assemblePartial(committed, parts, order, removed = []) {
   const exported = assembleTokens(parts);
+  const unknown = removed.filter((key) => !Object.hasOwn(committed, key));
+  if (unknown.length > 0) {
+    throw new Error(`Cannot remove a collection that is not in the current file: ${unknown.join(", ")}`);
+  }
+  const clash = removed.filter((key) => Object.hasOwn(exported, key));
+  if (clash.length > 0) {
+    throw new Error(`Collection is both exported and listed as removed: ${clash.join(", ")}`);
+  }
+  if (order) {
+    const outside = Object.keys(exported).filter((key) => !order.includes(key));
+    if (outside.length > 0) {
+      throw new Error(`Exported collection is not in the list of collections: ${outside.join(", ")}`);
+    }
+  }
   const merged = { ...committed, ...exported };
-  if (!order) return keepOrder(merged, committed);
-  const list = order.map((key) => ({ [key]: merged[key] }));
-  return keepOrder(assembleTokens(list.filter((part) => Object.values(part)[0] !== undefined), order), committed);
+  removed.forEach((key) => delete merged[key]);
+  if (order) assembleTokens([merged], order);
+  return keepOrder(merged, committed);
 }

@@ -71,3 +71,43 @@ test("assemblePartial adds a new collection last and follows a given order", () 
 test("assemblePartial throws naming a collection of the order that exists nowhere", () => {
   assert.throws(() => assemblePartial({ "@a": {} }, [], ["@a", "@zzz"]), /@zzz/);
 });
+
+test("keepOrder keeps two styles that share a name but not a type, in the reference order", () => {
+  const reference = [{ type: "TEXT", name: "Body" }, { type: "EFFECT", name: "Body" }];
+  const fresh = [{ type: "EFFECT", name: "Body", v: 2 }, { type: "TEXT", name: "Body", v: 1 }];
+  assert.deepEqual(keepOrder(fresh, reference), [
+    { type: "TEXT", name: "Body", v: 1 },
+    { type: "EFFECT", name: "Body", v: 2 },
+  ]);
+});
+
+test("keepOrder drops nothing when a type and name repeat: the fresh list comes back as it is", () => {
+  const fresh = [{ type: "TEXT", name: "Body", v: 1 }, { type: "TEXT", name: "Body", v: 2 }, { type: "TEXT", name: "A" }];
+  const reference = [{ type: "TEXT", name: "A" }, { type: "TEXT", name: "Body" }];
+  assert.deepEqual(keepOrder(fresh, reference), fresh);
+  assert.equal(keepOrder(fresh, reference).length, 3);
+});
+
+test("keepOrder takes the fresh value of a changed leaf and lets a removed list entry go", () => {
+  const reference = { g: { a: { $value: 1 }, b: { $value: 2 } }, list: [{ name: "X" }, { name: "Y" }] };
+  const fresh = { g: { b: { $value: 2 }, a: { $value: 10 } }, list: [{ name: "Y" }] };
+  const result = keepOrder(fresh, reference);
+  assert.equal(result.g.a.$value, 10);
+  assert.deepEqual(Object.keys(result.g), ["a", "b"]);
+  assert.deepEqual(result.list, [{ name: "Y" }]);
+});
+
+test("assemblePartial drops a committed collection only when it is listed as removed", () => {
+  const committed = { "@a": { v: 1 }, "@b": { v: 2 }, "@c": { v: 3 } };
+  assert.deepEqual(assemblePartial(committed, [], undefined, ["@b"]), { "@a": { v: 1 }, "@c": { v: 3 } });
+  assert.deepEqual(assemblePartial(committed, [], ["@a", "@c"]), committed, "missing from the order list is not removal");
+});
+
+test("assemblePartial throws naming a removed key that is not committed, or one also exported", () => {
+  assert.throws(() => assemblePartial({ "@a": {} }, [], undefined, ["@nope"]), /@nope/);
+  assert.throws(() => assemblePartial({ "@a": {} }, [{ "@a": {} }], undefined, ["@a"]), /@a/);
+});
+
+test("assemblePartial throws naming an exported collection that is not in the order list", () => {
+  assert.throws(() => assemblePartial({ "@a": {} }, [{ "@n": {} }], ["@a"]), /@n/);
+});

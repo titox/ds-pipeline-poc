@@ -40,5 +40,9 @@ for (const row of rows) {
   console.log(`${row.name.padEnd(24)} ${row.state.padEnd(8)} ${counts}`);
 }
 const changed = rows.filter((row) => row.state !== "same");
+const removedKeys = rows.filter((row) => row.state === "removed").map((row) => row.name);
+if (removedKeys.length > 0) {
+  console.log(`To drop ${removedKeys.join(", ")} put this in removed.json in the folder: ${JSON.stringify(removedKeys)}`);
+}
 console.log(changed.length === 0 ? "Everything is the same: nothing to sync." : `${changed.length} to sync.`);
 process.exit(changed.length === 0 ? 0 : 1);
