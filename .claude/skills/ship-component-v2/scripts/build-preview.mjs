@@ -110,13 +110,22 @@ function readTable() {
 const STATUS = { ready: "ok", passed: "ok", pending: "warn", "known issues": "warn", "not tested": "mute", missing: "bad" };
 const LOGO = { figma: "Fg", storybook: "Sb", code: "</>", "figma preview": "▢" };
 
+// A card with an exported preview frame shows it on top; the picture is
+// decorative, the title names the component. Other cards keep their logo.
+function cardOpen(preview, logo) {
+  const hit = imgIndex[(preview.match(/\d+:\d+/) || [])[0]];
+  return hit
+    ? `<div class="card card-image"><img src="${esc(hit.file)}" alt="" loading="lazy">`
+    : `<div class="card"><span class="logo" aria-hidden="true">${esc(LOGO[logo.toLowerCase()] || "•")}</span>`;
+}
+
 function renderTable({ head, rows }, type) {
   if (type === "cards") {
     const col = (r, n) => r[head.findIndex((h) => h.toLowerCase() === n)] || "";
     return `<div class="cards">${rows
       .map(
         (r) =>
-          `<div class="card"><span class="logo" aria-hidden="true">${esc(LOGO[col(r, "logo").toLowerCase()] || "•")}</span><span>` +
+          `${cardOpen(col(r, "preview"), col(r, "logo"))}<span>` +
           inline(col(r, "title"), "strong", ' class="card-title"') +
           inline(col(r, "subtitle"), "span", ' class="card-sub"') +
           `<span class="card-target">${inline(col(r, "target"), "span").replace(/ data-edit="[^"]+"/g, "")}</span></span></div>`,
@@ -268,6 +277,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px sol
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 16px}
 .card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:14px;height:100%}
 .logo{flex:none;width:36px;height:36px;border-radius:8px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:13px}
+.card-image{display:block;padding:0;overflow:hidden}.card-image img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-bottom:1px solid var(--rule)}.card-image>span{display:block;padding:12px 14px 14px}
 .card-title,.card-sub,.card-target{display:block}.card-sub{color:var(--muted);font-size:14px}.card-target{color:var(--muted);font-size:12px;margin-top:4px}
 .dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.dodont>div{border:1px solid var(--rule);border-top-width:4px;border-radius:8px;padding:14px}
 .do{border-top-color:var(--ok)!important}.dont{border-top-color:var(--bad)!important}.tag{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.dodont p{margin:6px 0 0}
