@@ -11,7 +11,9 @@
 // where a bound variable is { type: "VARIABLE_ALIAS", id }, effect styles with their effects
 // and boundVariables, and paint styles as { key, name, styleType, remote, description }.
 // The result is small (about 26 kB), so it is returned in one call.
+// The block between the shared markers is identical in export-hashes.js (a test checks it).
 
+// <shared:styles-export>
 const EFFECT_KEY_ORDER = [
   "type", "visible", "color", "blendMode", "offset", "radius", "spread",
   "showShadowBehindNode", "boundVariables",
@@ -37,47 +39,52 @@ function effectShape(effect) {
   return orderKeys(rest);
 }
 
-const result = [];
+async function readStyles() {
+  const result = [];
 
-for (const style of await figma.getLocalTextStylesAsync()) {
-  const bound = style.boundVariables || {};
-  const alias = (property, fallback) => (bound[property] ? bound[property] : fallback);
-  result.push({
-    type: "TEXT",
-    name: style.name,
-    fontSize: alias("fontSize", style.fontSize),
-    fontFamily: alias("fontFamily", style.fontName.family),
-    // Not bound: left out, as the REST export does.
-    fontWeight: bound.fontWeight || undefined,
-    fontStyle: alias("fontStyle", /italic/i.test(style.fontName.style) ? "italic" : "normal"),
-    // Unitless line height (1.4 for 140%); not a variable in Figma.
-    lineHeight:
-      style.lineHeight && style.lineHeight.unit === "PERCENT"
-        ? Math.round(style.lineHeight.value) / 100
-        : undefined,
-  });
+  for (const style of await figma.getLocalTextStylesAsync()) {
+    const bound = style.boundVariables || {};
+    const alias = (property, fallback) => (bound[property] ? bound[property] : fallback);
+    result.push({
+      type: "TEXT",
+      name: style.name,
+      fontSize: alias("fontSize", style.fontSize),
+      fontFamily: alias("fontFamily", style.fontName.family),
+      // Not bound: left out, as the REST export does.
+      fontWeight: bound.fontWeight || undefined,
+      fontStyle: alias("fontStyle", /italic/i.test(style.fontName.style) ? "italic" : "normal"),
+      // Unitless line height (1.4 for 140%); not a variable in Figma.
+      lineHeight:
+        style.lineHeight && style.lineHeight.unit === "PERCENT"
+          ? Math.round(style.lineHeight.value) / 100
+          : undefined,
+    });
+  }
+
+  for (const style of await figma.getLocalEffectStylesAsync()) {
+    result.push({
+      key: style.key,
+      name: style.name,
+      styleType: "EFFECT",
+      remote: style.remote,
+      description: style.description,
+      type: "EFFECT",
+      effects: style.effects.map(effectShape),
+    });
+  }
+
+  for (const style of await figma.getLocalPaintStylesAsync()) {
+    result.push({
+      key: style.key,
+      name: style.name,
+      styleType: "FILL",
+      remote: style.remote,
+      description: style.description,
+    });
+  }
+
+  return JSON.parse(JSON.stringify(result));
 }
+// </shared:styles-export>
 
-for (const style of await figma.getLocalEffectStylesAsync()) {
-  result.push({
-    key: style.key,
-    name: style.name,
-    styleType: "EFFECT",
-    remote: style.remote,
-    description: style.description,
-    type: "EFFECT",
-    effects: style.effects.map(effectShape),
-  });
-}
-
-for (const style of await figma.getLocalPaintStylesAsync()) {
-  result.push({
-    key: style.key,
-    name: style.name,
-    styleType: "FILL",
-    remote: style.remote,
-    description: style.description,
-  });
-}
-
-return JSON.parse(JSON.stringify(result));
+return await readStyles();

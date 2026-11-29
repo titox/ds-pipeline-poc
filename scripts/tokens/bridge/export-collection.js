@@ -1,8 +1,8 @@
 // Body of one `figma_execute` call: exports ONE variable collection, or lists the collections.
 //
 // Set COLLECTION below, paste the whole file as the code of the call.
-//   const COLLECTION = null;          -> returns { collections: ["@typography_primitives", ...] }
-//   const COLLECTION = "@color";      -> returns { "@color": <collection JSON> }
+//   COLLECTION = null          -> returns { collections: ["@typography_primitives", ...] }
+//   COLLECTION = "@color"      -> returns { "@color": <collection JSON> }
 //
 // Origin: collectionAsJSON, valueToJSON, uniqueKeyIdMaps, sanitizeName and rgbToHex are copied
 // from scripts/tokens/figma-plugin-token-json/code.js. The logic and the result shape are the
@@ -12,9 +12,11 @@
 // the synchronous ones), and figma.showUI is not used; the object is returned instead.
 // As in the plugin, the id-to-key map is built over ALL collections, so an alias into another
 // collection resolves to the same string even though only one collection is serialised.
+// The block between the shared markers is identical in export-hashes.js (a test checks it).
 
 const COLLECTION = "@color";
 
+// <shared:collection-export>
 const KEY_PREFIX_COLLECTION = `@`;
 const NAMESPACE = "com.figma.sds";
 
@@ -25,25 +27,6 @@ async function getVariable(id) {
   }
   return variableCache.get(id);
 }
-
-const collections = await figma.variables.getLocalVariableCollectionsAsync();
-const { idToKey } = uniqueKeyIdMaps(collections, "id", KEY_PREFIX_COLLECTION);
-
-if (COLLECTION === null) {
-  return { collections: collections.map((collection) => idToKey[collection.id]) };
-}
-
-const wanted = collections.find(
-  (collection) =>
-    idToKey[collection.id] === COLLECTION ||
-    idToKey[collection.id] === `${KEY_PREFIX_COLLECTION}${COLLECTION}`,
-);
-if (!wanted) {
-  throw new Error(
-    `No collection ${COLLECTION}. Available: ${collections.map((c) => idToKey[c.id]).join(", ")}`,
-  );
-}
-return { [idToKey[wanted.id]]: await collectionAsJSON(idToKey, wanted) };
 
 async function collectionAsJSON(
   collectionIdToKeyMap,
@@ -152,3 +135,23 @@ function rgbToHex({ r, g, b, a }) {
   }
   return `#${hex.join("")}`;
 }
+// </shared:collection-export>
+
+const collections = await figma.variables.getLocalVariableCollectionsAsync();
+const { idToKey } = uniqueKeyIdMaps(collections, "id", KEY_PREFIX_COLLECTION);
+
+if (COLLECTION === null) {
+  return { collections: collections.map((collection) => idToKey[collection.id]) };
+}
+
+const wanted = collections.find(
+  (collection) =>
+    idToKey[collection.id] === COLLECTION ||
+    idToKey[collection.id] === `${KEY_PREFIX_COLLECTION}${COLLECTION}`,
+);
+if (!wanted) {
+  throw new Error(
+    `No collection ${COLLECTION}. Available: ${collections.map((c) => idToKey[c.id]).join(", ")}`,
+  );
+}
+return { [idToKey[wanted.id]]: await collectionAsJSON(idToKey, wanted) };

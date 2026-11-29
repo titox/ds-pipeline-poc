@@ -62,3 +62,20 @@ export function keepOrder(fresh, reference) {
   }
   return fresh;
 }
+
+/**
+ * Assembles tokens when only some collections were exported: a collection that is not in `parts`
+ * keeps its committed content, a new one is added last. With `order` (the list from Figma) the
+ * result follows it and every listed collection must exist; without it the committed order is kept.
+ * @param {object} committed - the current tokens.json.
+ * @param {object[]} parts - { "@key": collectionJSON } objects, as exported.
+ * @param {string[]} [order]
+ * @returns {object}
+ */
+export function assemblePartial(committed, parts, order) {
+  const exported = assembleTokens(parts);
+  const merged = { ...committed, ...exported };
+  if (!order) return keepOrder(merged, committed);
+  const list = order.map((key) => ({ [key]: merged[key] }));
+  return keepOrder(assembleTokens(list.filter((part) => Object.values(part)[0] !== undefined), order), committed);
+}

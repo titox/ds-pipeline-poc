@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { assembleTokens, keepOrder } from "./token-assemble.mjs";
+import { assembleTokens, assemblePartial, keepOrder } from "./token-assemble.mjs";
 
 const current = JSON.parse(
   fs.readFileSync(new URL("../tokens/tokens.json", import.meta.url), "utf8"),
@@ -52,4 +52,22 @@ test("keepOrder orders a list of named entries like the reference, new entries l
 test("keepOrder returns the fresh value when there is no reference", () => {
   const fresh = { a: 1 };
   assert.deepEqual(keepOrder(fresh, undefined), fresh);
+});
+
+test("assemblePartial keeps a collection that was not exported and replaces the one that was", () => {
+  const committed = { "@a": { v: 1 }, "@b": { v: 2 }, "@c": { v: 3 } };
+  const result = assemblePartial(committed, [{ "@b": { v: 20 } }]);
+  assert.deepEqual(result, { "@a": { v: 1 }, "@b": { v: 20 }, "@c": { v: 3 } });
+  assert.deepEqual(Object.keys(result), ["@a", "@b", "@c"]);
+});
+
+test("assemblePartial adds a new collection last and follows a given order", () => {
+  const committed = { "@a": { v: 1 }, "@b": { v: 2 } };
+  assert.deepEqual(Object.keys(assemblePartial(committed, [{ "@n": { v: 9 } }])), ["@a", "@b", "@n"]);
+  const ordered = assemblePartial(committed, [{ "@b": { v: 5 } }], ["@b", "@a"]);
+  assert.deepEqual(Object.keys(ordered), ["@a", "@b"], "the committed order wins, as in assemble.mjs");
+});
+
+test("assemblePartial throws naming a collection of the order that exists nowhere", () => {
+  assert.throws(() => assemblePartial({ "@a": {} }, [], ["@a", "@zzz"]), /@zzz/);
 });
