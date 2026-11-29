@@ -60,10 +60,12 @@ function table(head, rows, indent = "", headerColumn = false) {
   return `${indent}<SNTable showBorder highlightHeaderRow highlightHeaderColumn${headerColumn ? "" : "={false}"}>\n${[head, ...rows].map(row).join("\n\n")}\n${indent}</SNTable>`;
 }
 
-function shortcut(title, description, href, logo, indent = "  ") {
+// A shortcut shows the Figma frame `frame` when one is given, otherwise the logo.
+function shortcut(title, description, href, logo, indent = "  ", frame = "") {
   const l = cfg.logos?.[logo];
   const open = `${indent}<SNShortcut title="${attr(title)}" description="${attr(description)}" href="${attr(href)}" openInNewTab`;
-  return l ? `${open}>\n${indent}  <SNImage resourceId="${l.resourceId}" src="${l.src}" />\n${indent}</SNShortcut>` : `${open} />`;
+  const img = frame ? `<SNImage figmaUrl="${figmaUrl(frame)}" />` : l ? `<SNImage resourceId="${l.resourceId}" src="${l.src}" />` : "";
+  return img ? `${open}>\n${indent}  ${img}\n${indent}</SNShortcut>` : `${open} />`;
 }
 
 function target(logo, raw) {
@@ -153,7 +155,8 @@ while (i < lines.length) {
       );
       out.push([detail("review"), detail("react")].filter(Boolean).join(" "));
     } else if (pending === "cards" && section === "Related components") {
-      push(rows.map((r) => `- [**${col(r, "title")}**](${target("", col(r, "target"))}): ${col(r, "subtitle")}`).join("\n"));
+      const items = rows.map((r) => shortcut(col(r, "title"), col(r, "subtitle"), target("", col(r, "target")), "", "  ", (col(r, "preview").match(/\d+:\d+/) || [])[0]));
+      push(`<SNShortcuts variant="imageOnTop" columns={3}>\n${items.join("\n\n")}\n</SNShortcuts>`);
     } else if (pending === "cards") {
       const items = rows.map((r) => {
         const logo = col(r, "logo").toLowerCase();
