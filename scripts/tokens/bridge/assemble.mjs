@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assembleTokens } from "../../lib/token-assemble.mjs";
+import { assembleTokens, keepOrder } from "../../lib/token-assemble.mjs";
 
 const folder = process.argv[2];
 if (!folder) {
@@ -29,7 +29,15 @@ const parts = keys.map((key) => {
   return readJSON(file);
 });
 
-const tokens = assembleTokens(parts, keys);
+// Figma lists collections, variables and styles in the order of its panels. The files in the
+// repository keep an older order, so the current files are the reference for the order: a diff
+// then shows only real changes, and anything new comes last.
+const readCurrent = (file) => {
+  const target = path.join(tokensDir, file);
+  return fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, "utf8")) : undefined;
+};
+const tokens = keepOrder(assembleTokens(parts, keys), readCurrent("tokens.json"));
+const styles = keepOrder(readJSON("styles.json"), readCurrent("styles.json"));
 fs.writeFileSync(path.join(tokensDir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
-fs.writeFileSync(path.join(tokensDir, "styles.json"), JSON.stringify(readJSON("styles.json"), null, 2));
+fs.writeFileSync(path.join(tokensDir, "styles.json"), JSON.stringify(styles, null, 2));
 console.log(`Wrote tokens.json (${keys.length} collections) and styles.json`);

@@ -17,13 +17,24 @@ const EFFECT_KEY_ORDER = [
   "showShadowBehindNode", "boundVariables",
 ];
 
-function orderKeys(object) {
+const BOUND_KEY_ORDER = ["radius", "spread", "color", "offsetX", "offsetY"];
+
+function orderKeys(object, order = EFFECT_KEY_ORDER) {
   const ordered = {};
-  EFFECT_KEY_ORDER.filter((key) => key in object).forEach((key) => (ordered[key] = object[key]));
+  order.filter((key) => key in object).forEach((key) => (ordered[key] = object[key]));
   Object.keys(object).forEach((key) => {
     if (!(key in ordered)) ordered[key] = object[key];
   });
   return ordered;
+}
+
+// The REST export has no blurType, and leaves out a spread of 0 when a variable is bound to it.
+// The generator uses the bound variable then, so both are left out to keep the committed shape.
+function effectShape(effect) {
+  const { blurType, ...rest } = JSON.parse(JSON.stringify(effect));
+  if (rest.spread === 0 && rest.boundVariables && rest.boundVariables.spread) delete rest.spread;
+  if (rest.boundVariables) rest.boundVariables = orderKeys(rest.boundVariables, BOUND_KEY_ORDER);
+  return orderKeys(rest);
 }
 
 const result = [];
@@ -55,7 +66,7 @@ for (const style of await figma.getLocalEffectStylesAsync()) {
     remote: style.remote,
     description: style.description,
     type: "EFFECT",
-    effects: style.effects.map((effect) => orderKeys(JSON.parse(JSON.stringify(effect)))),
+    effects: style.effects.map(effectShape),
   });
 }
 

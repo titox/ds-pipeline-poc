@@ -22,3 +22,43 @@ export function assembleTokens(parts, required = []) {
   }
   return assembled;
 }
+
+const isPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+/**
+ * Orders `fresh` like `reference`: object keys that exist in the reference come first, in its
+ * order, then the keys that are new; lists of entries with a `name` are ordered the same way.
+ * The content is never changed. Figma lists collections, variables and styles in the order of its
+ * panels, which differs from the order the committed files have, so keeping the committed order
+ * makes a diff show only real changes.
+ * @param {unknown} fresh
+ * @param {unknown} reference
+ * @returns {unknown}
+ */
+export function keepOrder(fresh, reference) {
+  if (isPlainObject(fresh) && isPlainObject(reference)) {
+    const ordered = {};
+    for (const key of Object.keys(reference)) {
+      if (Object.hasOwn(fresh, key)) ordered[key] = keepOrder(fresh[key], reference[key]);
+    }
+    for (const key of Object.keys(fresh)) {
+      if (!Object.hasOwn(ordered, key)) ordered[key] = fresh[key];
+    }
+    return ordered;
+  }
+  if (
+    Array.isArray(fresh) && Array.isArray(reference) &&
+    fresh.every((e) => isPlainObject(e) && "name" in e) && reference.every((e) => isPlainObject(e) && "name" in e)
+  ) {
+    const byName = new Map(fresh.map((entry) => [entry.name, entry]));
+    const ordered = [];
+    for (const ref of reference) {
+      if (byName.has(ref.name)) {
+        ordered.push(keepOrder(byName.get(ref.name), ref));
+        byName.delete(ref.name);
+      }
+    }
+    return [...ordered, ...byName.values()];
+  }
+  return fresh;
+}
