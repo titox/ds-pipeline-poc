@@ -113,10 +113,12 @@ const LOGO = { figma: "Fg", storybook: "Sb", code: "</>", "figma preview": "▢"
 // A card with an exported preview frame shows it on top; the picture is
 // decorative, the title names the component. Other cards keep their logo.
 function cardOpen(preview, logo) {
-  const hit = imgIndex[(preview.match(/\d+:\d+/) || [])[0]];
+  const id = (preview.match(/\d+:\d+/) || [])[0];
+  if (!id) return `<div class="card"><span class="logo" aria-hidden="true">${esc(LOGO[logo.toLowerCase()] || "•")}</span>`;
+  const hit = imgIndex[id];
   return hit
     ? `<div class="card card-image"><img src="${esc(hit.file)}" alt="" loading="lazy">`
-    : `<div class="card"><span class="logo" aria-hidden="true">${esc(LOGO[logo.toLowerCase()] || "•")}</span>`;
+    : `<div class="card card-image"><div class="placeholder">Preview not exported yet: Figma frame ${esc(id)}</div>`;
 }
 
 function renderTable({ head, rows }, type) {

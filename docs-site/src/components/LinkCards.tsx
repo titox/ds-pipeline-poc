@@ -23,28 +23,45 @@ function CardImage({ src }: { src: string }): JSX.Element {
   return <img className="sds-card__image" src={useBaseUrl(src)} alt="" loading="lazy" />;
 }
 
+function CardBody({ card }: { card: Card }): JSX.Element {
+  return (
+    <>
+      {card.image ? (
+        <CardImage src={card.image} />
+      ) : (
+        <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+          {glyphFor(card.logo)}
+        </svg>
+      )}
+      <span className="sds-card__title">
+        <InlineMarkdown text={card.title} />
+      </span>
+      <span className="sds-card__subtitle">
+        <InlineMarkdown text={card.subtitle} />
+      </span>
+    </>
+  );
+}
+
 export default function LinkCards({ cards }: { cards: Card[] }): JSX.Element {
   return (
     <ul className="sds-cards">
-      {cards.map((c) => (
-        <li key={c.href + c.title} className="sds-cards__item">
-          <Link className={c.image ? "sds-card sds-card--image" : "sds-card"} to={c.href}>
-            {c.image ? (
-              <CardImage src={c.image} />
+      {cards.map((c) => {
+        const className = c.image ? "sds-card sds-card--image" : "sds-card";
+        return (
+          <li key={c.href + c.title} className="sds-cards__item">
+            {isSafeAddress(c.href) ? (
+              <Link className={className} to={c.href}>
+                <CardBody card={c} />
+              </Link>
             ) : (
-              <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                {glyphFor(c.logo)}
-              </svg>
+              <div className={className}>
+                <CardBody card={c} />
+              </div>
             )}
-            <span className="sds-card__title">
-              <InlineMarkdown text={c.title} />
-            </span>
-            <span className="sds-card__subtitle">
-              <InlineMarkdown text={c.subtitle} />
-            </span>
-          </Link>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ul>
   );
 }

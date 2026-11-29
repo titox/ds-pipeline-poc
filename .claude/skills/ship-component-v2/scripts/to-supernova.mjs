@@ -21,6 +21,10 @@ if (!comp) {
   process.exit(1);
 }
 const text = fs.readFileSync(src, "utf8").replace(/\r\n/g, "\n");
+// Frames exported by export-illustrations.mjs: a preview frame must be in this
+// list before its link goes to Supernova, so a mistyped node id stops here.
+const exportedPath = path.join(path.dirname(src), "img", "index.json");
+const exported = fs.existsSync(exportedPath) ? JSON.parse(fs.readFileSync(exportedPath, "utf8")).images : {};
 
 const meta = {};
 let body = text;
@@ -155,8 +159,19 @@ while (i < lines.length) {
       );
       out.push([detail("review"), detail("react")].filter(Boolean).join(" "));
     } else if (pending === "cards" && section === "Related components") {
-      const items = rows.map((r) => shortcut(col(r, "title"), col(r, "subtitle"), target("", col(r, "target")), "", "  ", (col(r, "preview").match(/\d+:\d+/) || [])[0]));
-      push(`<SNShortcuts variant="imageOnTop" columns={3}>\n${items.join("\n\n")}\n</SNShortcuts>`);
+      const frame = (r) => (col(r, "preview").match(/\d+:\d+/) || [])[0];
+      const missing = rows.map(frame).filter((id) => id && !exported[id]);
+      if (missing.length) {
+        console.error(`${name}: preview frame not exported yet: ${missing.join(", ")}. Run export-illustrations.mjs first.`);
+        process.exit(1);
+      }
+      if (rows.some(frame)) {
+        const items = rows.map((r) => shortcut(col(r, "title"), col(r, "subtitle"), target("", col(r, "target")), "", "  ", frame(r)));
+        push(`<SNShortcuts variant="imageOnTop" columns={3}>\n${items.join("\n\n")}\n</SNShortcuts>`);
+      } else {
+        // No preview frames yet: the plain list, as before the image cards.
+        push(rows.map((r) => `- [**${col(r, "title")}**](${target("", col(r, "target"))}): ${col(r, "subtitle")}`).join("\n"));
+      }
     } else if (pending === "cards") {
       const items = rows.map((r) => {
         const logo = col(r, "logo").toLowerCase();
