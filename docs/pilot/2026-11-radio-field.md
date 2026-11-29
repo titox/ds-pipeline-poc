@@ -27,7 +27,7 @@ One thing limits the comparison: the component had already been fixed in Figma d
 | `figma_get_component_for_development_deep` | Yes, about 1 second per variant | Better for visible layers: the tree with token names, code syntax, sizes and typography. Worse for hidden layers: they come back as `_hidden` only, so the Error Row needed a hand-written read | Yes, with the hand-written read for hidden layers |
 | `figma_lint_design` (`wcag`) | Yes, about 1 second, 0 findings | Same result as the script (no failing pair). It does not say which pairs it measured | Yes, as a second opinion |
 | `figma_audit_component_accessibility` | Yes, about 1 second, score 84 | Worse on focus: it reports "no visible stroke or shadow" on the Focus variant. Checked in Figma: layer `Radio` (3111:4269) has a 2px inside stroke bound to `Border/Focus/Default`. The tool looks at the variant root only. Its "missing active and loading" is not a finding under our state standard. Target size and colour-blind checks agree with the plugin | No for focus and state coverage; its target size and colour-blind results add nothing the plugin does not give |
-| `figma_check_design_parity` | No: "FIGMA_ACCESS_TOKEN not configured" | Not comparable. The manual consistency check was done in its place: consistent | Only if the token is put back; otherwise remove it from the step |
+| `figma_check_design_parity` | Not in the run: "FIGMA_ACCESS_TOKEN not configured". Run afterwards with a valid token: yes, parity score 76, 14 discrepancies | Worse. Twelve of the 14 say that a code prop and a Figma property do not match, because it compares names letter for letter (`label` against `Label#373:3`) and knows nothing of the Code Connect mapping; `npm run check:contracts` already checks that mapping and passes. The other two are notes that the design has no role or keyboard annotation. It compared no colour, token or size of the variants. The manual consistency check found the two sides consistent | No. The contract check and the manual comparison cover it |
 | `figma_scan_code_accessibility` | Yes, 0 critical, 1 best-practice warning caused by scanning a fragment | Same as the reviewer's own axe run in the browser (0 violations). It needs the HTML pasted in, and it has no visual rules | Optional. The reviewer's browser run covers more |
 | `figma_audit_code_adherence` | Yes, and it did not need the token. Score 72, 10 errors | Worse: all 10 are false for a library's own source. Eight flag the component's local custom properties as unknown tokens; two flag `RadioField` and `Radio` for re-implementing the system they belong to. The reviewer judged them false too | No, not on library source. It may suit application code |
 | `figma_get_design_changes` | Yes, 0 events | No basis to compare: it only sees changes made while the bridge is open, and the bridge closes whenever RubyLint is opened | Yes, but it rarely has anything to say |
@@ -68,6 +68,7 @@ None for Radio Field. During the plugin check one variable (`Border/Neutral/Defa
 - **Import the plugin from `dist/manifest.json`.** The manifest one folder up fails with "code.js not found".
 - **`figma.spec` is not available to third-party plugins** in this file, so neither tool can write a Figma spec.
 - **The illustration export works on the copy** with `FIGMA_FILE_KEY`, through the Figma REST API and the token in `.env`.
+- **The Figma token saved with the official bridge was dead.** Figma answered 401 for it, so the REST tools of the official bridge were already not working before the pilot. The token in `.env` is valid; after the run it was put into the local bridge entry, with `FIGMA_ALLOW_REST=1`, to test the parity tool.
 - **The states story shows the focus ring only while the page has keyboard focus.** In the app's browser pane the Focus cells looked like Default, and the designer first read it as a missing ring.
 
 ## Defects found in the v2 skill
@@ -75,7 +76,7 @@ None for Radio Field. During the plugin check one variable (`Border/Neutral/Defa
 - `export-illustrations.mjs` named the image folder `Radio-Field.illustrations` when given the file the skill names. Fixed on the pilot branch (one line).
 - Step 4a points at a section "Illustrations" of `references/documentation.md` that has no heading of that name. Not fixed.
 - Step 4-syntax and the plan expected the code syntax check to matter; on this file every variable already has code syntax, so the step never runs.
-- The design parity step cannot run without the token and should say so.
+- The design parity step cannot run without the token, and with the token its result is not useful (see the table). Step 10 should go back to the manual comparison only.
 - The controller built the hand-off folder before the designer had reviewed the illustrations (order of steps 4b and 4c).
 
 ## Recommendation
@@ -83,7 +84,7 @@ None for Radio Field. During the plugin check one variable (`Border/Neutral/Defa
 The decision is the designer's. Nothing is merged, published or removed before it.
 
 - **RubyLint 3: adopt, with adjustments.** It keeps everything the pipeline reads, adds the handoff checks and the larger panel, and scored the same component the same. Adjust: keep the contrast script (the plugin does not measure), do not use Set code syntax on this file, and make the exports follow the selected component or warn when they do not.
-- **Local bridge 2.1.1: adopt, with adjustments.** `figma_analyze_component_set` and the deep read made the variant comparison quicker and are worth keeping. Drop `figma_audit_code_adherence` and the focus part of `figma_audit_component_accessibility` from the skill. Decide whether the token goes back: without it the parity tool and other REST tools do not work.
+- **Local bridge 2.1.1: adopt, with adjustments.** `figma_analyze_component_set` and the deep read made the variant comparison quicker and are worth keeping. Drop `figma_audit_code_adherence`, `figma_check_design_parity` and the focus part of `figma_audit_component_accessibility` from the skill. The token is not needed for any tool worth keeping, so the bridge can stay without it.
 - **`ship-component-v2`: adjust before it replaces the original.** Fix the defects above, and run it once on a component that has not been through the workflow (for example Switch Field), because this run could not test the paths with findings: a failed handoff check, a contrast failure, a Figma change, a failed review round.
 
 ## Not verified
