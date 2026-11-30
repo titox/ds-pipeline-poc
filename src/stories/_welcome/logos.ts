@@ -20,7 +20,8 @@ export const LOGOS: Record<string, Logo> = {
     color: "#D97757",
     path: "M3 4h18v12H3zM7 8v2h2V8zM15 8v2h2V8zM1 10h2v2H1zM21 10h2v2h-2zM5 16h2v4H5zM9 16h2v4H9zM13 16h2v4h-2zM17 16h2v4h-2z",
   },
-  // Placeholder mark: a four-point star for Supernova (replace with the official SVG when available).
+  // A plain book glyph drawn for this project, not the Docusaurus logo.
   docusaurus: { title: "Docusaurus", color: "#2E8555", path: "M3 4.5h6.2c1.1 0 2.1.5 2.8 1.3.7-.8 1.7-1.3 2.8-1.3H21v14.2h-6.4c-.9 0-1.7.4-2.1 1.1h-1c-.4-.7-1.2-1.1-2.1-1.1H3zm1.8 1.8v10.6h4.6c.6 0 1.2.1 1.7.4V7.6c0-.7-.6-1.3-1.3-1.3zm14.4 0h-4.6c-.7 0-1.3.6-1.3 1.3v9.7c.5-.3 1.1-.4 1.7-.4h4.2z" },
+  // Placeholder mark: a four-point star for Supernova (replace with the official SVG when available).
   supernova: { title: "Supernova", color: "#7C5CFF", path: "M12 1.5l2.4 7.4 7.6 3.1-7.6 3.1L12 22.5l-2.4-7.4L2 12l7.6-3.1z" },
 };
