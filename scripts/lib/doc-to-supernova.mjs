@@ -9,13 +9,22 @@
 //   images the "images" object of docs/pages/img/index.json
 //
 // Returns { title, description, tabs: [{ title, mdx }] }.
-import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, figmaUrl, statusRowsOf, withLinkRule } from "./doc-rules.mjs";
+import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, figmaUrl, statusRowsOf, withAvailablePages, withLinkRule } from "./doc-rules.mjs";
 
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 export function toSupernova(source, ctx) {
-  const doc = withLinkRule(source);
   const { cfg, comp, images = {} } = ctx;
+  // The Supernova page of a component, as a link inside the documentation
+  // ("sn:item/<id>" of its first tab), or null when the component has no page
+  // under "components" in supernova.config.json yet.
+  const pageHref = (name) => {
+    const entry = cfg.components?.[name.trim().replace(/\s+/g, "-")];
+    const id = Object.values(entry?.tabPageIds ?? {})[0] ?? entry?.tabGroupId;
+    return id ? `sn:item/${id}` : null;
+  };
+
+  const doc = withAvailablePages(withLinkRule(source), pageHref);
   const component = doc.meta.component;
   const frameUrl = (node) => figmaUrl(cfg, node);
   const image = (node, alt) => `<SNImage alt="${attr(alt || doc.alts[node.trim()] || "")}" figmaUrl="${frameUrl(node)}" />`;
@@ -28,15 +37,6 @@ export function toSupernova(source, ctx) {
     return `${indent}<SNTable showBorder highlightHeaderRow highlightHeaderColumn${headerColumn ? "" : "={false}"}>\n${[head, ...rows].map(row).join("\n\n")}\n${indent}</SNTable>`;
   }
   const pipeTable = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
-
-  // The Supernova page of a component, as a link inside the documentation
-  // ("sn:item/<id>" of its first tab), or null when the component has no page
-  // under "components" in supernova.config.json yet.
-  const pageHref = (name) => {
-    const entry = cfg.components?.[name.trim().replace(/\s+/g, "-")];
-    const id = Object.values(entry?.tabPageIds ?? {})[0] ?? entry?.tabGroupId;
-    return id ? `sn:item/${id}` : null;
-  };
 
   // A shortcut shows the Figma frame `frame` when one is given, otherwise the logo.
   // A link inside the documentation (`internal`) opens in the same tab. A card

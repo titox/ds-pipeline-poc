@@ -33,15 +33,41 @@ export function cardTarget(site, logo, raw) {
 // it is shown on, never to Storybook.
 export const pageTarget = (raw) => raw.replace(/`/g, "").trim().match(/^Page\s+(.+)$/)?.[1].trim() ?? null;
 
+// A related component is listed only where it has a documentation page: a card
+// whose Target is "Page <Component name>" is left out when pageHref has no
+// address for it (Supernova does not show a card without a link, and every
+// destination must list the same components). A cards block left with no row
+// is removed, together with its heading when nothing else sits under it.
+// Both converters apply this to the parsed source, each with its own pageHref.
+export function withAvailablePages(doc, pageHref = () => null) {
+  const prune = (blocks) => {
+    const out = [];
+    blocks.forEach((b, i) => {
+      if (b.type === "tabs-in-page") return out.push({ ...b, tabs: b.tabs.map((t) => ({ ...t, blocks: prune(t.blocks) })) });
+      if (b.type !== "cards") return out.push(b);
+      const rows = b.rows.filter((r) => {
+        const page = pageTarget(col(b.head, r, "target", 3));
+        return !page || pageHref(page);
+      });
+      if (rows.length) return out.push({ ...b, rows });
+      const heading = out.at(-1);
+      const next = blocks[i + 1];
+      if (heading?.type === "heading" && (!next || (next.type === "heading" && next.level <= heading.level))) out.pop();
+    });
+    return out;
+  };
+  return { ...doc, tabs: doc.tabs.map((t) => ({ ...t, blocks: prune(t.blocks) })) };
+}
+
 // One card: logo (lower case), title, subtitle, link (null when the target is
 // not a real address, so no destination links it), and the Figma frame of its
 // Preview cell (null when the row has none). Every destination shows the
 // preview wherever the source has one.
 //
 // A "Page <Component name>" target is a link inside the site: pageHref, given
-// by each destination, turns the component name into that site's own address,
-// or null when the component has no documentation page there yet (the card is
-// then shown without a link). `internal` is true for these cards.
+// by each destination, turns the component name into that site's own address.
+// A component with no documentation page there yet has no card at all (see
+// withAvailablePages). `internal` is true for these cards.
 export function cardOf(site, head, row, pageHref = () => null) {
   const logo = col(head, row, "logo", 0).toLowerCase();
   const target = col(head, row, "target", 3);

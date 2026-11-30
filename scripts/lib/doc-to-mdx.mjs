@@ -10,7 +10,7 @@
 //            when it has none (see pageHrefOf); optional
 //
 // The reading rules it shares with the Supernova converter live in doc-rules.mjs.
-import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf, withLinkRule } from "./doc-rules.mjs";
+import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf, withAvailablePages, withLinkRule } from "./doc-rules.mjs";
 
 export const slugOf = (component) =>
   component
@@ -70,8 +70,8 @@ const attr = (v) => (/^[^"{}<>&\\\n]*$/.test(v) ? `"${v}"` : `{${JSON.stringify(
 const json = (v) => `{${JSON.stringify(v)}}`;
 
 export function toMdx(source, ctx) {
-  const doc = withLinkRule(source);
   const { site, images, slug, pageHref } = ctx;
+  const doc = withAvailablePages(withLinkRule(source), pageHref);
   const component = doc.meta.component;
 
   const imagePath = (file) => "/img/" + file.replace(/^img\//, "");

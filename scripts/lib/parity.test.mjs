@@ -455,7 +455,7 @@ test("an image without a Figma frame is refused by the parser both destinations 
   assert.throws(() => parseDocSource(`${FRONT}\n<!-- block: image -->\nA picture with no frame.\n`, "NoFrame.md"), /^Error: NoFrame\.md:13: image needs/);
 });
 
-test("parity: a related component links to its page on each site, or to nothing", () => {
+test("parity: a related component links to its page on each site; one with no page is left out", () => {
   const components = { "Other-Field": { tabGroupId: "G1", tabPageIds: { Usage: "U1", Design: "D1" } } };
   const { sn, mdx } = compare(
     `${FRONT}
@@ -472,10 +472,35 @@ test("parity: a related component links to its page on each site, or to nothing"
   );
   const usage = sn.tabs[0].mdx;
   assert.ok(usage.includes('<SNShortcut title="Other Field" description="Has a page." href="sn:item/U1">'), "Supernova links its own page, in the same tab");
-  assert.ok(usage.includes('<SNShortcut title="Missing Field" description="No page yet.">'), "no page on Supernova: no link");
   assert.ok(mdx.includes('"title":"Other Field","subtitle":"Has a page.","href":"/other-field"'), "Docusaurus links its own page");
-  assert.ok(mdx.includes('"title":"Missing Field","subtitle":"No page yet.","image"'), "no page on Docusaurus: no link");
+  assert.ok(!usage.includes("Missing Field") && !mdx.includes("Missing Field"), "a component with no page is not listed on either site");
   assert.ok(!usage.includes("storybook") && !mdx.includes("storybook"), "a related component never links to Storybook");
+});
+
+test("parity: a related section with no available component is left out with its heading", () => {
+  const { sn, mdx } = compare(
+    `${FRONT}
+### What it is
+
+Text.
+
+### Related components
+
+<!-- block: cards -->
+| Logo | Title | Subtitle | Target |
+|---|---|---|---|
+| Storybook | Missing Field | No page yet. | Page Missing Field |
+
+### Need help?
+
+More text.
+`,
+    "inline.md",
+    fixtureCtx,
+  );
+  const usage = sn.tabs[0].mdx;
+  assert.ok(!usage.includes("Related components") && !mdx.includes("Related components"), "no empty heading is left");
+  assert.ok(usage.includes("## Need help?") && mdx.includes("## Need help?"), "the next section is kept");
 });
 
 test("parity: a page that only one site has is reported", () => {
