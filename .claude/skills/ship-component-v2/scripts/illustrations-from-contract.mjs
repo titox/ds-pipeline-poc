@@ -2,7 +2,9 @@
 // Writes the illustrations list of one component from its version 4 RubyLint contract.
 //   node illustrations-from-contract.mjs docs/components/<Name>.contract.json [--check]
 // --check only reports: it prints the summary and exits 0, or prints what is missing and exits 1.
-// Without --check it writes docs/pages/<Name>.illustrations.md and prints the path.
+// --check accepts any JSON file (the export before it is copied).
+// Without --check it takes only a file ending in .contract.json (the copy in docs/components/),
+// writes docs/pages/<Name>.illustrations.md, relative to the current folder, and prints the path.
 import fs from "node:fs";
 import path from "node:path";
 import { illustrationsOf } from "../../../../scripts/lib/contract.mjs";
@@ -13,6 +15,10 @@ const check = args.includes("--check");
 const file = args.find((a) => !a.startsWith("--"));
 if (!file) {
   console.error("usage: illustrations-from-contract.mjs docs/components/<Name>.contract.json [--check]");
+  process.exit(1);
+}
+if (!check && !file.endsWith(".contract.json")) {
+  console.error("Give the contract in docs/components/, for example docs/components/Switch-Field.contract.json.");
   process.exit(1);
 }
 

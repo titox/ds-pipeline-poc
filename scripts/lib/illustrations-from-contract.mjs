@@ -34,7 +34,7 @@ export function illustrationsMarkdown(contract) {
   return [
     `# ${name}: illustrations`,
     "",
-    `Frames on the Figma page "${page}" (section ${sectionId}), made by the designer in the RubyLint plugin.${date ? ` Exported on ${date}.` : ""}`,
+    `Frames on the Figma page "${page}"${sectionId ? ` (section ${sectionId})` : ""}, made by the designer in the RubyLint plugin.${date ? ` Exported on ${date}.` : ""}`,
     "",
     "## Do and don't",
     "",

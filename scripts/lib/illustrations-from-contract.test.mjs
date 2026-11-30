@@ -11,6 +11,11 @@ test("heading and intro", () => {
   assert.match(md, /^# Sample Field: illustrations\n/);
   assert.match(md, /Frames on the Figma page "Docs \/ Sample Field" \(section 100:1\), made by the designer in the RubyLint plugin\. Exported on 30 November 2026\./);
 });
+test("without a section id the intro has no section clause", () => {
+  const c = structuredClone(sample); c.illustrations.sectionId = null;
+  const intro = illustrationsMarkdown(c).split("\n")[2];
+  assert.equal(intro, 'Frames on the Figma page "Docs / Sample Field", made by the designer in the RubyLint plugin. Exported on 30 November 2026.');
+});
 test("the do-dont table has the block comment, the sources and three cells per row", () => {
   assert.match(md, /## Do and don't\n\n<!-- block: do-dont -->\n<!-- Sources: the designer's pairs in the RubyLint export\. Pair 1: ".+"\. Pair 2: /);
   assert.match(md, /\| Use it for A \\\| B choices\. \| .+ \| 100:2, 100:3 \|/);
@@ -38,7 +43,7 @@ test("anatomy block and parts", () => {
   assert.match(md, /## Anatomy\n\n<!-- block: image -->\n.+ Figma frame 100:8\n\n1\. \*\*.+:\*\* .+\n2\. \*\*.+ \(optional\):\*\* /);
 });
 test("the anatomy line ends the alt with a full stop unless it has one", () => {
-  assert.match(md, /\n2 hint\. Figma frame 100:8\n|marker.*2 hint\. Figma frame 100:8\n/);
+  assert.ok(md.split("\n").includes("A Sample Field with two numbered markers: 1 label, 2 hint. Figma frame 100:8"));
   for (const [alt, want] of [["Done!", "Done! Figma frame 100:8"], ["Done.", "Done. Figma frame 100:8"], ["Done?", "Done? Figma frame 100:8"]]) {
     const c = structuredClone(sample); c.illustrations.anatomy.alt = alt;
     assert.ok(illustrationsMarkdown(c).includes(`\n${want}\n`));

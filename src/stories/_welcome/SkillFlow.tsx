@@ -67,7 +67,7 @@ const TOOLS: Tool[] = [
     x: 190,
     y: 110,
     d: "M190 110 V190 Q190 202 202 202 H425",
-    about: "Runs the ship-component skill: it reads the illustrations from the export, builds, checks and documents the component, and stops when it needs a person. The build belongs to the development team; the skill does it here for the demo.",
+    about: "Runs the ship-component-v2 skill: it reads the illustrations from the export, builds, checks and documents the component, and stops when it needs a person. The build belongs to the development team; the skill does it here for the demo.",
   },
   {
     id: "figma",
