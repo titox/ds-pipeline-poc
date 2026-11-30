@@ -42,7 +42,7 @@ function Preview({ token }: { token: Token }): JSX.Element | null {
     case "text-style": {
       const f = token.font!;
       return (
-        <span className="sds-tk__sample" aria-hidden="true" style={{ fontFamily: `"${f.family}", var(--ifm-font-family-base)`, fontSize: `${Math.min(f.size, 72)}px`, fontWeight: f.weight, fontStyle: f.italic ? "italic" : "normal", lineHeight: f.lineHeight }}>
+        <span className="sds-tk__sample" aria-hidden="true" style={{ fontFamily: `"${f.family}", var(--ifm-font-family-base)`, fontSize: `${Math.min(f.size, 72)}px`, fontWeight: f.weight, fontStyle: f.italic ? "italic" : "normal", lineHeight: f.lineHeight, textDecoration: f.decoration ?? "none" }}>
           Ag
         </span>
       );

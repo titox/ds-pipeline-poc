@@ -223,6 +223,11 @@ async function readStyles() {
         style.lineHeight && style.lineHeight.unit === "PERCENT"
           ? Math.round(style.lineHeight.value) / 100
           : undefined,
+      // "UNDERLINE" or "STRIKETHROUGH"; left out when the style has none.
+      textDecoration:
+        style.textDecoration && style.textDecoration !== "NONE" ? style.textDecoration : undefined,
+      // The designer's note on the style; the documentation shows it under the name.
+      description: style.description || "",
     });
   }
 

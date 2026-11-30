@@ -152,6 +152,8 @@ test("text styles resolve their variables, and Figma-internal styles are left ou
   assert.equal(t.groups[0].tokens.find((k) => k.name === "Body Emphasis").value, "Inter Italic 16px/140%");
   assert.equal(t.groups[0].tokens.find((k) => k.name === "Body Emphasis").font.italic, true);
   assert.deepEqual(t.groups.map((g) => g.name), ["", "Single Line"]);
+  assert.equal(t.groups[0].tokens.find((k) => k.name === "Body Link").value, "Inter 400 16px/140%, underline");
+  assert.match(t.groups[1].tokens[0].description, /^Used for any text element/);
   assert.ok(!names(t).some((n) => /utilities/i.test(n)));
   const css = fs.readFileSync(path.join(root, "src/theme.css"), "utf8");
   for (const k of t.groups.flatMap((g) => g.tokens)) assert.ok(css.includes(`${k.cssVar}:`), `${k.cssVar} is in theme.css`);

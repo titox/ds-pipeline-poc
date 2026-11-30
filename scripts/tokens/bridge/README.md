@@ -31,6 +31,7 @@ That is why step 1 exists: a normal run with no change costs 0.6 kB instead of a
 
 ## Notes
 
+- A text style carries its `description` and, when it has one, its `textDecoration` (`UNDERLINE` or `STRIKETHROUGH`). The Tokens page of the documentation shows both; the CSS generator does not read them.
 - The styles export leaves out `blurType` and a bound `spread` of 0 on purpose: the committed `styles.json` (built from the REST API) does not have them and the generator does not read them.
 - Style `key` values come straight from Figma; they differ from the committed ones and the generator does not use them, so the hash check ignores them.
 

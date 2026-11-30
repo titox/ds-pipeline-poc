@@ -7,7 +7,8 @@
 // plugin writes fontName, a variables map and extra hex fields, which are not the shape
 // scripts/tokens/app.mjs reads. The committed styles.json has the shape built by
 // scripts/tokens/fromFigma.mjs (fileRESTResponseToStylesJSON), so this file returns that
-// shape: text styles as { type, name, fontSize, fontFamily, fontWeight, fontStyle, lineHeight }
+// shape: text styles as { type, name, fontSize, fontFamily, fontWeight, fontStyle, lineHeight,
+// textDecoration (only when the style has one), description }
 // where a bound variable is { type: "VARIABLE_ALIAS", id }, effect styles with their effects
 // and boundVariables, and paint styles as { key, name, styleType, remote, description }.
 // The result is small (about 26 kB), so it is returned in one call.
@@ -58,6 +59,11 @@ async function readStyles() {
         style.lineHeight && style.lineHeight.unit === "PERCENT"
           ? Math.round(style.lineHeight.value) / 100
           : undefined,
+      // "UNDERLINE" or "STRIKETHROUGH"; left out when the style has none.
+      textDecoration:
+        style.textDecoration && style.textDecoration !== "NONE" ? style.textDecoration : undefined,
+      // The designer's note on the style; the documentation shows it under the name.
+      description: style.description || "",
     });
   }
 

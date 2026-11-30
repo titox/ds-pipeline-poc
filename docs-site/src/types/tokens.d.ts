@@ -13,7 +13,7 @@ declare module "@site/src/data/tokens.json" {
     dark?: Colour;
     colour?: Colour;
     family?: string;
-    font?: { family: string; size: number; weight: number; italic: boolean; lineHeight: number };
+    font?: { family: string; size: number; weight: number; italic: boolean; lineHeight: number; decoration: string | null };
     shadow?: string;
     blur?: { radius: number; layer: boolean };
   };

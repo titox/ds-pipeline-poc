@@ -224,13 +224,15 @@ export function tokenPage(tokens, styles = []) {
     const italic = /italic/i.test(String(styleValue(s.fontStyle))) || /italic/i.test(String(weightRaw));
     const weight = Number(weightRaw) || 400;
     const lineHeight = Math.round(Number(s.lineHeight) * 100);
+    // "UNDERLINE" -> "underline"; a style without decoration has no such field.
+    const decoration = s.textDecoration ? { UNDERLINE: "underline", STRIKETHROUGH: "line-through" }[s.textDecoration] ?? null : null;
     return {
       kind: "text-style",
       name: styleName(s).at(-1),
       description: s.description || "",
       cssVar: `--${TOKEN_PREFIX}font-${kebab(s.name)}`,
-      value: `${family} ${italic ? "Italic" : weight} ${size}px/${lineHeight}%`,
-      font: { family, size, weight, italic, lineHeight: Number(s.lineHeight) },
+      value: `${family} ${italic ? "Italic" : weight} ${size}px/${lineHeight}%${decoration ? `, ${decoration}` : ""}`,
+      font: { family, size, weight, italic, lineHeight: Number(s.lineHeight), decoration },
     };
   };
   // Styles whose name starts with "." are Figma-internal and are not published.

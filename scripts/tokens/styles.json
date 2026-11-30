@@ -15,7 +15,8 @@
       "id": "VariableID:66:10190"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.2
+    "lineHeight": 1.2,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -33,7 +34,8 @@
       "id": "VariableID:58:8572"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.2
+    "lineHeight": 1.2,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -51,7 +53,8 @@
       "id": "VariableID:66:10178"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.2
+    "lineHeight": 1.2,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -69,7 +72,8 @@
       "id": "VariableID:66:10187"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.2
+    "lineHeight": 1.2,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -87,7 +91,8 @@
       "id": "VariableID:2103:22310"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.2
+    "lineHeight": 1.2,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -105,7 +110,8 @@
       "id": "VariableID:66:10181"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -123,7 +129,8 @@
       "id": "VariableID:66:14844"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -140,7 +147,8 @@
       "type": "VARIABLE_ALIAS",
       "id": "VariableID:66:14846"
     },
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -158,7 +166,9 @@
       "id": "VariableID:66:10181"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "textDecoration": "UNDERLINE",
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -176,7 +186,8 @@
       "id": "VariableID:66:10181"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -194,7 +205,8 @@
       "id": "VariableID:66:14844"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -212,7 +224,8 @@
       "id": "VariableID:66:10181"
     },
     "fontStyle": "normal",
-    "lineHeight": 1
+    "lineHeight": 1,
+    "description": "Used for any text element where you need 100% line height. For example, an input field, a label."
   },
   {
     "type": "TEXT",
@@ -230,7 +243,8 @@
       "id": "VariableID:66:10184"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.3
+    "lineHeight": 1.3,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -248,7 +262,8 @@
       "id": "VariableID:66:14844"
     },
     "fontStyle": "normal",
-    "lineHeight": 1
+    "lineHeight": 1,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -266,7 +281,8 @@
       "id": "VariableID:9:11183"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "type": "TEXT",
@@ -284,7 +300,8 @@
       "id": "VariableID:9:11186"
     },
     "fontStyle": "normal",
-    "lineHeight": 1.4
+    "lineHeight": 1.4,
+    "description": ""
   },
   {
     "key": "41bfc984ba768095400f8a022edd454968162c94",
