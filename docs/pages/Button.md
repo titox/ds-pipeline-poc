@@ -1,5 +1,6 @@
 ---
 component: Button
+draft: true
 figmaNode: "4185:3778"
 storybook: sds-primitives-buttons--story-button
 source: src/ui/primitives/Button/Button.tsx

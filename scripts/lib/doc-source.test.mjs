@@ -27,7 +27,17 @@ test("front matter goes into meta", () => {
     source: "src/ui/Sample/Sample.tsx",
     summary: "Sample Field is a small field used to test the parser.",
     updated: "2026-11-29",
+    draft: false,
   });
+});
+
+test("draft: true in the front matter gives meta.draft true; any other value is an error", () => {
+  const body = "## Tab: Usage\n\nText.\n";
+  const withDraft = (v) => FRONT.replace("---\n", `---\ndraft: ${v}\n`) + body;
+  assert.equal(parseDocSource(withDraft("true"), "X.md").meta.draft, true);
+  assert.equal(parseDocSource(withDraft("false"), "X.md").meta.draft, false);
+  assert.equal(parseDocSource(FRONT + body, "X.md").meta.draft, false);
+  assert.throws(() => parseDocSource(withDraft("yes"), "X.md"), /X\.md:2: front matter key "draft" must be true or false/);
 });
 
 test("the Images table goes into alts", () => {

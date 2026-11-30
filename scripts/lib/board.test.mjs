@@ -14,9 +14,9 @@ const row = (over = {}) => ({
   page: "Yes",
   ...over,
 });
-const doc = (component, codeConnect) => ({
-  meta: { component },
-  tabs: [{ title: "Usage", blocks: [{ type: "status", rows: [["Design", "Ready", ""], ["Code Connect", codeConnect, "x"]] }] }],
+const doc = (component, codeConnect, { draft = false, head = ["Area", "Status", "Detail"], rows } = {}) => ({
+  meta: { component, draft },
+  tabs: [{ title: "Usage", blocks: [{ type: "status", head, rows: rows ?? [["Design", "Ready", ""], ["Code Connect", codeConnect, "x"]] }] }],
 });
 
 test("a documented component with a passed review", () => {
@@ -63,4 +63,17 @@ test("React needs both the component and its story; the verdict text is read tol
   assert.equal(boardRow(row({ story: false }), null).react, "Missing");
   assert.equal(boardRow(row({ review: "  Pass, round 2 (late)" }), null).review, "Passed");
   assert.equal(boardRow(row({ review: "Fail, again" }), null).review, "Failed");
+});
+
+test("a draft page has no link and its documentation is Pending, not Ready and not Missing", () => {
+  const r = boardRow(row({ name: "Button" }), doc("Button", "Ready", { draft: true }));
+  assert.equal(r.slug, null);
+  assert.equal(r.documentation, "Pending");
+  assert.equal(r.codeConnect, "Ready");
+});
+
+test("the status block is read by column name, as both converters read it", () => {
+  const head = ["Status", "Area", "Detail"];
+  const r = boardRow(row(), doc("Checkbox Field", null, { head, rows: [["Ready", "Design", ""], ["Known issues", "Code Connect", "x"]] }));
+  assert.equal(r.codeConnect, "Known issues");
 });

@@ -1,7 +1,9 @@
 // boardRow: one row of the status board on the Components overview page.
 // Pure: the row comes from scripts/component-status.mjs (--json), the doc from
 // parseDocSource (or null when the component has no documentation page).
+import { statusRowsOf } from "./doc-rules.mjs";
 import { slugOf } from "./doc-to-mdx.mjs";
+import { isDraft } from "./drafts.mjs";
 
 // The verdict is the first word of the row's review text ("Pass (round 2, ...)", "Fail ...", "None").
 const reviewStatus = (review) => {
@@ -11,21 +13,24 @@ const reviewStatus = (review) => {
   return "Not tested";
 };
 
-// The Code Connect row of the page's status block, in the first tab.
+// The Code Connect row of the page's status block, in the first tab, read
+// through the same rule as both converters (statusRowsOf in doc-rules.mjs).
 const pageCodeConnect = (doc) => {
   const block = doc.tabs[0]?.blocks.find((b) => b.type === "status");
-  const row = block?.rows.find((r) => r[0].trim().toLowerCase() === "code connect");
-  return row?.[1].trim() || null;
+  const row = block && statusRowsOf(block).find((r) => r.area.trim().toLowerCase() === "code connect");
+  return row?.status.trim() || null;
 };
 
+// A draft page (drafts.mjs) exists but is not published: its row has no link,
+// and Documentation is Pending (written, waiting for the designer's approval).
 export function boardRow(row, doc) {
   return {
     name: row.name,
-    slug: doc ? slugOf(doc.meta.component) : null,
+    slug: doc && !isDraft(doc) ? slugOf(doc.meta.component) : null,
     react: row.code && row.story ? "Ready" : "Missing",
     review: reviewStatus(row.review),
     codeConnect: (doc && pageCodeConnect(doc)) ?? (row.codeConnect ? "Pending" : "Missing"),
-    documentation: doc ? "Ready" : "Missing",
+    documentation: !doc ? "Missing" : isDraft(doc) ? "Pending" : "Ready",
     audit: row.audit,
   };
 }

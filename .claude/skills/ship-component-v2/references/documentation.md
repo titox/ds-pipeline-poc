@@ -18,6 +18,7 @@ storybook: sds-primitives-inputs--input-field
 source: src/ui/primitives/Input/Input.tsx
 summary: One sentence shown under the page title.
 updated: 2026-11-25
+draft: true
 ---
 
 ## Tab: Usage
@@ -28,6 +29,7 @@ updated: 2026-11-25
 Paragraph text.
 ```
 
+- `draft: true` (optional, `true` or `false`) marks text the designer has not yet approved. The source is written with it in step 12 and the line is removed after the designer's yes in the preview, before step 15. The site build never publishes a draft (section 6).
 - `## Tab: <title>` starts a tab. Three tabs, always: Usage, Design, Code and accessibility. (The Supernova plan in use allows three tabs per page, and Docusaurus follows the same split so the pages match.)
 - `### <title>` starts a section inside a tab.
 - `<!-- block: <type> -->` on the line before a piece of content says how it must be shown. Plain paragraphs and lists need no marker.
@@ -174,6 +176,8 @@ The converter (`scripts/lib/doc-to-mdx.mjs`) reads the source through the same p
 
 Search is built with the site, in the browser, with no outside service.
 
+**Drafts are not published.** A source with `draft: true` in its front matter gets no page, none of its illustrations, no search entry and no place in any version; `npm run docs:pages` prints `docs: <Name> is a draft, not published`, and its row on the status board has no link and shows Documentation as Pending. The decision is made in one place, `scripts/lib/drafts.mjs`. The flag is written in step 12 and removed only after the designer has approved the text in the preview (steps 13 and 14), before step 15; this is how "No preview seen, no publishing" holds for the site, which a merge publishes. The flag does not affect the editable preview or Supernova: a draft can still be previewed and written to Supernova as an unpublished draft.
+
 **Nothing generated is committed.** All the files above are ignored by git, and so is everything under `dist/`. A pull request carries the source and the images in `docs/pages/`, never the generated pages. Do not edit a generated `.mdx` by hand: it is overwritten on the next build. The Overview page (`docs-site/docs/components/index.mdx`) and the Tokens page (`docs-site/docs/tokens.mdx`) are written by hand and are not touched by the build.
 
 **The three commands.**
@@ -186,7 +190,7 @@ Search is built with the site, in the browser, with no outside service.
 
 **Checking a page locally.** With the local site running (`npm run docs:dev`, through the `docusaurus` launch configuration; it uses the local Storybook when that is running, started with `npm run storybook`), run `npm run docs:pages`, then open `http://localhost:3000/ds-pipeline-poc/docs/<slug>` (`<slug>` is the component name in lower case with hyphens, for example `radio-field`) in the app's browser pane. Check that the three tabs open, every illustration loads, the Storybook story shows, and the Overview page (`http://localhost:3000/ds-pipeline-poc/docs/`) has the component's row on the status board. This checks that the agreed text renders; it is not a second approval of the text, which happens only in the editable preview (section 4).
 
-**A new block type.** A block that the site does not know yet needs three changes made together, because each one alone breaks the build or drops content: the parser (`scripts/lib/doc-source.mjs`), the converter (`scripts/lib/doc-to-mdx.mjs`) and a site component in `docs-site/src/components/`, registered in `docs-site/src/theme/MDXComponents.tsx`. The Supernova converter (`scripts/lib/doc-to-supernova.mjs`) needs the block as well, any reading rule both share goes in `scripts/lib/doc-rules.mjs`, and the parity test must learn to read it from both outputs. Add it to the table in section 3. That is its own task, not part of a component run: during a run, report the missing block instead.
+**A new block type.** A block that the site does not know yet needs these changes made together, because each one alone breaks the build, drops content or lets the two sites drift apart: the parser (`scripts/lib/doc-source.mjs`); the shared reading rule in `scripts/lib/doc-rules.mjs`; both converters (`scripts/lib/doc-to-mdx.mjs` and `scripts/lib/doc-to-supernova.mjs`); a site component in `docs-site/src/components/`, registered in `docs-site/src/theme/MDXComponents.tsx`; and the parity test (`scripts/lib/parity.test.mjs`), which must learn to read the block from both outputs. Add it to the table in section 3. That is its own task, not part of a component run: during a run, report the missing block instead.
 
 **Review.** The review is the run's pull request (SKILL.md, step 17). GitHub Pages cannot show a pull request before the merge, so the reviewer reads the local pages named in the pull request, with the site started by `npm run docs:dev`. The merge runs `.github/workflows/main.yml`, which builds Storybook and the site and deploys both. In the PoC there is no rule that requires a reviewer on `main`, because the pull request is opened from the designer's own account and GitHub does not let an author approve their own pull request; in the real process the rule is on and the design system lead is the reviewer.
 

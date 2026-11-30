@@ -82,15 +82,21 @@ export function parseDocSource(text, file) {
     const end = lines.findIndex((l, n) => n > 0 && l.trim() === "---");
     if (end < 0) fail(0, "front matter is not closed");
     const found = {};
+    let draft = false;
     for (let n = 1; n < end; n++) {
       if (!lines[n].trim()) continue;
       const m = lines[n].match(/^([A-Za-z]+):\s*(.*)$/);
       if (!m) fail(n, `cannot read front matter line "${lines[n]}"`);
       found[m[1]] = unquote(m[2].trim());
+      // Optional: "draft: true" marks a page the designer has not yet approved (see drafts.mjs).
+      if (m[1] === "draft") {
+        if (found.draft !== "true" && found.draft !== "false") fail(n, 'front matter key "draft" must be true or false');
+        draft = found.draft === "true";
+      }
     }
     for (const key of META_KEYS) if (!(key in found)) fail(end, `front matter key "${key}" is missing`);
     i = end + 1;
-    return Object.fromEntries(META_KEYS.map((k) => [k, found[k]]));
+    return { ...Object.fromEntries(META_KEYS.map((k) => [k, found[k]])), draft };
   }
 
   function readComment() {

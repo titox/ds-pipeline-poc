@@ -4,6 +4,7 @@
 //   docs-site/versions.json
 // Each page is the docs/pages source as it was at the tag (git show), converted
 // by the current parser and converter. Images are served from the working tree.
+// A source that is a draft at the tag ("draft: true", drafts.mjs) is left out.
 // The Overview and Tokens pages are the current ones, copied in.
 // Everything here is git-ignored and removed before each run; with no matching
 // tag nothing is written. A tagged source that cannot be converted stops the
@@ -15,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { parseDocSource } from "../lib/doc-source.mjs";
 import { slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
+import { isDraft, isPageSource } from "../lib/drafts.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
 import { versionTags } from "../lib/versions.mjs";
 
@@ -24,11 +26,6 @@ const currentDocs = path.join(siteDir, "docs");
 const pagesDir = path.join(root, "docs/pages");
 
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-
-const isPageSource = (text) => {
-  const m = text.replace(/\r\n?/g, "\n").match(/^---\n([\s\S]*?)\n---/);
-  return !!m && /^component:/m.test(m[1]);
-};
 
 // The tag's own site.config.json when it has one, otherwise the current file.
 const siteAt = (tag) => {
@@ -94,6 +91,7 @@ for (const version of versions) {
       const text = git("show", `${tag}:${file}`);
       if (!isPageSource(text)) continue;
       const doc = parseDocSource(text, path.basename(file));
+      if (isDraft(doc)) continue;
       const slug = slugOf(doc.meta.component);
       fs.writeFileSync(path.join(compOut, `${slug}.mdx`), toMdx(doc, { site, images, slug }));
       slugs.push(slug);
