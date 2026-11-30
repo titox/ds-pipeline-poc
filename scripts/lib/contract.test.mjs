@@ -54,3 +54,15 @@ test("illustrationsOf does not trust complete: true", () => {
 test("illustrationsOf passes the fixture", () => {
   assert.deepEqual(illustrationsOf(sample), { ok: true, missing: [] });
 });
+test("illustrationsOf with complete false and no usable reason falls back to the structural check", () => {
+  const c = structuredClone(sample); c.illustrations.complete = false; c.illustrations.missing = [];
+  c.illustrations.pairs[0].do.alt = "";
+  assert.deepEqual(illustrationsOf(c), { ok: false, missing: ["Pair 1: the Do alternative text is empty"] });
+  const d = structuredClone(sample); d.illustrations.complete = false; d.illustrations.missing = [42, ""];
+  d.illustrations.anatomy.nodeId = null;
+  assert.deepEqual(illustrationsOf(d), { ok: false, missing: ["Anatomy: no frame"] });
+});
+test("illustrationsOf with complete false, no missing and good data gives the fixed line", () => {
+  const c = structuredClone(sample); c.illustrations.complete = false; delete c.illustrations.missing;
+  assert.deepEqual(illustrationsOf(c), { ok: false, missing: ["The export says the illustrations are incomplete but gives no reason. Export again from the plugin."] });
+});

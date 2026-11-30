@@ -35,9 +35,8 @@ export function illustrationsOf(contract) {
   if (!ill) {
     return { ok: false, missing: ['The export has no illustrations. Open "Illustrations" in the plugin, build the frames and export again.'] };
   }
-  if (ill.complete === false) {
-    return { ok: false, missing: Array.isArray(ill.missing) ? ill.missing : [] };
-  }
+  const own = Array.isArray(ill.missing) ? ill.missing.filter((m) => typeof m === "string" && m.trim() !== "") : [];
+  if (ill.complete === false && own.length) return { ok: false, missing: own };
   const missing = [];
   const pairs = Array.isArray(ill.pairs) ? ill.pairs : [];
   if (pairs.length < 3) missing.push(`Fewer than three pairs (${pairs.length})`);
@@ -53,5 +52,8 @@ export function illustrationsOf(contract) {
   if (blank(anatomy.nodeId)) missing.push("Anatomy: no frame");
   if (blank(anatomy.alt)) missing.push("Anatomy: the alternative text is empty");
   if (!Array.isArray(anatomy.parts) || anatomy.parts.length === 0) missing.push("Anatomy: no parts");
+  if (ill.complete === false && missing.length === 0) {
+    return { ok: false, missing: ["The export says the illustrations are incomplete but gives no reason. Export again from the plugin."] };
+  }
   return { ok: missing.length === 0, missing };
 }
