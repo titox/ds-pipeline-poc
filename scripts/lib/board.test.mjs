@@ -1,7 +1,7 @@
 // boardRow, run on rows shaped like the output of scripts/component-status.mjs --json.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { boardRow } from "./board.mjs";
+import { boardOrder, boardRow } from "./board.mjs";
 
 const row = (over = {}) => ({
   name: "Checkbox Field",
@@ -27,7 +27,7 @@ test("a documented component with a passed review", () => {
     review: "Passed",
     codeConnect: "Ready",
     documentation: "Ready",
-    audit: "97%",
+    audit: "97",
   });
 });
 
@@ -46,7 +46,7 @@ test("a component with only a contract has no slug and nothing ready", () => {
     review: "Not tested",
     codeConnect: "Missing",
     documentation: "Missing",
-    audit: "90%",
+    audit: "90",
   });
 });
 
@@ -76,4 +76,9 @@ test("the status block is read by column name, as both converters read it", () =
   const head = ["Status", "Area", "Detail"];
   const r = boardRow(row(), doc("Checkbox Field", null, { head, rows: [["Ready", "Design", ""], ["Known issues", "Code Connect", "x"]] }));
   assert.equal(r.codeConnect, "Known issues");
+});
+
+test("the audit is the score alone, and the rows are ordered by name as in Supernova", () => {
+  assert.equal(boardRow(row({ audit: "97% (v3)" }), null).audit, "97");
+  assert.deepEqual(boardOrder([{ name: "Button Danger" }, { name: "Checkbox Field" }, { name: "Button" }]).map((r) => r.name), ["Button", "Button Danger", "Checkbox Field"]);
 });
