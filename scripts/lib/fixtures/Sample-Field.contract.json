@@ -1,0 +1,80 @@
+{
+  "contractVersion": 4,
+  "component": "Sample Field",
+  "auditScore": 90,
+  "audit": {
+    "aiHandoff": []
+  },
+  "exportedAt": "2026-11-30T10:00:00.000Z",
+  "illustrations": {
+    "page": "Docs / Sample Field",
+    "sectionId": "100:1",
+    "pairs": [
+      {
+        "source": "sentence",
+        "do": {
+          "text": "Use it for A | B choices.",
+          "nodeId": "100:2",
+          "alt": "Two sample fields, A and B, with A selected",
+          "madeBy": "designer"
+        },
+        "dont": {
+          "text": "Use it for a long list of choices.",
+          "nodeId": "100:3",
+          "alt": "A sample field with twelve choices in a row",
+          "madeBy": "designer"
+        }
+      },
+      {
+        "source": "sentence",
+        "do": {
+          "text": "Keep the label short.",
+          "nodeId": "100:4",
+          "alt": "A sample field with the label Name",
+          "madeBy": "designer"
+        },
+        "dont": {
+          "text": "Write a full sentence as the label.",
+          "nodeId": "100:5",
+          "alt": "A sample field with a label that runs over two lines",
+          "madeBy": "designer"
+        }
+      },
+      {
+        "source": "sentence",
+        "do": {
+          "text": "Show the hint under the field.",
+          "nodeId": "100:6",
+          "alt": "A sample field with a hint under it",
+          "madeBy": "designer"
+        },
+        "dont": {
+          "text": "Hide the hint in a tooltip.",
+          "nodeId": "100:7",
+          "alt": "A sample field with an icon that opens a tooltip",
+          "madeBy": "designer"
+        }
+      }
+    ],
+    "anatomy": {
+      "nodeId": "100:8",
+      "alt": "A Sample Field with two numbered markers: 1 label, 2 hint",
+      "parts": [
+        {
+          "number": 1,
+          "name": "Label",
+          "optional": false,
+          "description": "the text that names the field."
+        },
+        {
+          "number": 2,
+          "name": "Hint",
+          "optional": true,
+          "description": "supporting text under the field."
+        }
+      ]
+    },
+    "complete": true,
+    "missing": []
+  }
+}

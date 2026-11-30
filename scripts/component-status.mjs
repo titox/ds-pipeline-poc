@@ -82,7 +82,7 @@ const rows = fs
     const built = code && story;
     const status = !cc ? "Audited" : !built ? "In build" : !passed ? "Built" : images.length && anatomy && page ? "Documented" : "Reviewed";
 
-    return { name: contract.component ?? name, status, audit: `${scoreOf(contract).value ?? "?"}%${contractVersion(contract) === 3 ? " (v3)" : ""}`, exported, code, codeConnect: Boolean(cc), story, review, illustrations, page: page ? "Yes" : "No", notes: notes.join(" ") };
+    return { name: contract.component ?? name, status, audit: `${scoreOf(contract).value ?? "?"}%${contractVersion(contract) >= 3 ? ` (v${contractVersion(contract)})` : ""}`, exported, code, codeConnect: Boolean(cc), story, review, illustrations, page: page ? "Yes" : "No", notes: notes.join(" ") };
   });
 
 if (jsonFile) {
