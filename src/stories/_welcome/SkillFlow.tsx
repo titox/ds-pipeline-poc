@@ -67,7 +67,7 @@ const TOOLS: Tool[] = [
     x: 190,
     y: 110,
     d: "M190 110 V190 Q190 202 202 202 H425",
-    about: "Runs the ship-component skill: it generates the illustrations, builds, checks and documents the component, and stops when it needs a person. The build belongs to the development team; the skill does it here for the demo.",
+    about: "Runs the ship-component skill: it reads the illustrations from the export, builds, checks and documents the component, and stops when it needs a person. The build belongs to the development team; the skill does it here for the demo.",
   },
   {
     id: "figma",
@@ -109,7 +109,7 @@ const PLUGINS: Plugin[] = [
   {
     id: "bridge",
     label: "Desktop Bridge",
-    about: "Connects Claude to the open Figma file, so the skill can read every variant, draw the illustrations and make the fixes the designer approves.",
+    about: "Connects Claude to the open Figma file, so the skill can read every variant and make the fixes the designer approves.",
   },
 ];
 
@@ -131,7 +131,7 @@ const FRAMES: Frame[] = [
     tools: { figma: "in" },
     plugins: ["rubylint"],
     owners: ["designer"],
-    text: "The designer runs RubyLint on the component in Figma. The plugin audits it, the designer fixes what it finds, and the plugin then creates the documentation. The illustrations are generated from that documentation, and everything goes to the developers on a Jira story.",
+    text: "The designer runs RubyLint on the component in Figma. The plugin audits it, the designer fixes what it finds, and the plugin then creates the documentation. The designer makes the illustrations in the plugin from that documentation, and everything goes to the developers on a Jira story.",
   },
   {
     id: "lint-audit",
@@ -187,12 +187,12 @@ const FRAMES: Frame[] = [
     id: "lint-illustrations",
     step: 1,
     part: "2.4",
-    title: "Generate the illustrations",
-    tools: { claude: "in", figma: "out" },
-    plugins: ["bridge"],
+    title: "Make the illustrations",
+    tools: { figma: "in" },
+    plugins: ["rubylint"],
     owners: ["designer"],
-    text: "The do and don't pairs are only known once the documentation exists. They are drawn automatically from it, with the anatomy diagram, on a documentation page in Figma, and exported as images.",
-    lists: [{ heading: "It creates", items: ["Do and don't frames", "Anatomy diagram", "Image files"] }],
+    text: "The plugin proposes the do and don't pairs from the documentation. The designer edits them and builds the frames, with the anatomy diagram, on a documentation page in Figma. They go out with the export, and the skill reads them from it.",
+    lists: [{ heading: "It creates", items: ["Do and don't frames", "Anatomy diagram", "Texts in the export"] }],
   },
   {
     id: "lint-review",
