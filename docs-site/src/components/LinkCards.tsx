@@ -5,7 +5,8 @@ import InlineMarkdown from "./InlineMarkdown";
 import { isRealAddress } from "./safeAddress";
 
 // href is left out when the target is not a real address (see doc-rules.mjs, cardOf).
-type Card = { logo: string; title: string; subtitle: string; href?: string; image?: string };
+// fit "contain" shows a small component picture whole, on a plain ground, instead of filling the card.
+type Card = { logo: string; title: string; subtitle: string; href?: string; image?: string; fit?: "contain" };
 
 // Small inline glyphs (Feather-style, stroke only): no logo file is added to the repository.
 const GLYPHS: Record<string, JSX.Element> = {
@@ -20,15 +21,15 @@ const PREVIEW = <path d="M12 5c5 0 9 7 9 7s-4 7-9 7-9-7-9-7 4-7 9-7zM12 9a3 3 0 
 const glyphFor = (logo: string) => GLYPHS[logo] ?? (logo.endsWith("preview") ? PREVIEW : GLYPHS.code);
 
 // The picture is decorative: the title next to it already names the component.
-function CardImage({ src }: { src: string }): JSX.Element {
-  return <img className="sds-card__image" src={useBaseUrl(src)} alt="" loading="lazy" />;
+function CardImage({ src, fit }: { src: string; fit?: "contain" }): JSX.Element {
+  return <img className={fit ? "sds-card__image sds-card__image--contain" : "sds-card__image"} src={useBaseUrl(src)} alt="" loading="lazy" />;
 }
 
 function CardBody({ card }: { card: Card }): JSX.Element {
   return (
     <>
       {card.image ? (
-        <CardImage src={card.image} />
+        <CardImage src={card.image} fit={card.fit} />
       ) : (
         <svg className="sds-card__logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
           {glyphFor(card.logo)}

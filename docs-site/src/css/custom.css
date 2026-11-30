@@ -53,6 +53,7 @@ a:focus-visible, button:focus-visible, iframe:focus-visible, [role="tab"]:focus-
 .sds-card--image { padding: 0 0 1rem; overflow: hidden; align-content: start; }
 .sds-card--image > span { padding: 0 1rem; }
 .sds-card__image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 0.5rem; background: var(--ifm-color-emphasis-100); border-bottom: 1px solid var(--sds-border); }
+.sds-card__image--contain { object-fit: contain; padding: 1.5rem; background: #fafafa; }
 .sds-card__title { font-weight: 600; }
 .sds-card__subtitle { font-size: 0.9rem; color: var(--ifm-color-emphasis-700); }
 
