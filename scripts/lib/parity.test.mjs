@@ -9,10 +9,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDocSource } from "./doc-source.mjs";
-import { toMdx, slugOf } from "./doc-to-mdx.mjs";
+import { pageHrefOf, toMdx, slugOf } from "./doc-to-mdx.mjs";
 import { toSupernova } from "./doc-to-supernova.mjs";
 import { readSiteConfig } from "./site-config.mjs";
 import { isRealAddress } from "./safe-address.mjs";
+import { splitDrafts } from "./drafts.mjs";
 
 const SEP = " ¦ ";
 const pagesDir = fileURLToPath(new URL("../../docs/pages/", import.meta.url));
@@ -76,7 +77,28 @@ const listItemTo = (out) => (t) => {
 
 // ---- Supernova MDX-lite -------------------------------------------------------
 
-function supernovaData(mdx, storyIds) {
+// A link to a component's own documentation page is written differently on
+// each site ("sn:item/<page id>" on Supernova, "/<slug>" on Docusaurus). Both
+// are read back as "page:<slug>", so the test proves each site links the same
+// component's page, on that site.
+const pageKeyOfSupernova = (cfg) => {
+  const byId = {};
+  for (const [name, c] of Object.entries(cfg.components ?? {})) {
+    for (const id of [c.tabGroupId, ...Object.values(c.tabPageIds ?? {})]) if (id) byId[id] = slugOf(name);
+  }
+  return (href) => {
+    const m = href.match(/^sn:item\/(.+)$/);
+    if (!m) return href;
+    assert.ok(byId[m[1]], `Supernova link to a page the configuration does not know: ${href}`);
+    return `page:${byId[m[1]]}`;
+  };
+};
+const pageKeyOfDocusaurus = (names) => {
+  const slugs = new Set(names.map(slugOf));
+  return (href) => (href.startsWith("/") && slugs.has(href.slice(1)) ? `page:${href.slice(1)}` : href);
+};
+
+function supernovaData(mdx, storyIds, pageKey = (h) => h) {
   const lines = mdx.split("\n");
   const out = [];
   let statusTable = false;
@@ -89,7 +111,7 @@ function supernovaData(mdx, storyIds) {
   const listItem = (t) => {
     // The related-components list is Supernova's drawing of cards without a preview.
     const card = section === "Related components" && t.match(/^- (?:\[\*\*(.*?)\*\*\]\((.*?)\)|\*\*(.*?)\*\*): (.*)$/);
-    if (card) out.push(`card:${[card[1] ?? card[3], card[4], card[2] ?? "", "-"].map(norm).join(SEP)}`);
+    if (card) out.push(`card:${[card[1] ?? card[3], card[4], pageKey(card[2] ?? ""), "-"].map(norm).join(SEP)}`);
     else listItemTo(out)(t);
   };
   for (let i = 0; i < lines.length; ) {
@@ -125,9 +147,12 @@ function supernovaData(mdx, storyIds) {
       const end = until(i, "</SNShortcuts>");
       const kind = t.includes('variant="iconOnLeft"') ? "contact" : "card";
       const text = lines.slice(i, end).join("\n");
-      for (const m of text.matchAll(/<SNShortcut title="([^"]*)" description="([^"]*)" href="([^"]*)" openInNewTab(?: \/>|>\s*(<SNImage[^>]*\/>)\s*<\/SNShortcut>)/g)) {
-        const fields = [m[1], m[2], m[3]].map((v) => norm(unattr(v)));
-        if (kind === "card") fields.push(m[4]?.includes("figmaUrl") ? nodeOfUrl(m[4]) : "-");
+      for (const m of text.matchAll(/<SNShortcut title="([^"]*)" description="([^"]*)"(?: href="([^"]*)")?( openInNewTab)?(?: \/>|>\s*(<SNImage[^>]*\/>)\s*<\/SNShortcut>)/g)) {
+        m[3] ??= "";
+        const internal = m[3].startsWith("sn:item/");
+        assert.equal(Boolean(m[4]), Boolean(m[3]) && !internal, `a link to another site opens in a new tab, and only that: ${m[0].split("\n")[0]}`);
+        const fields = [m[1], m[2], pageKey(m[3])].map((v) => norm(unattr(v)));
+        if (kind === "card") fields.push(m[5]?.includes("figmaUrl") ? nodeOfUrl(m[5]) : "-");
         out.push(`${kind}:${fields.join(SEP)}`);
       }
       i = end + 1;
@@ -219,7 +244,7 @@ const inlineShown = (text) =>
     .join("");
 const prop = (v) => norm(inlineShown(v));
 
-function docusaurusData(mdx, imageNodes) {
+function docusaurusData(mdx, imageNodes, pageKey = (h) => h) {
   const lines = mdx.split("\n");
   const tabs = [];
   let out = null;
@@ -254,7 +279,7 @@ function docusaurusData(mdx, imageNodes) {
       out.push("chips");
       for (const r of a.rows) out.push(`status:${[r.area, r.status, r.detail].map(prop).join(SEP)}`);
     } else if (t.startsWith("<LinkCards ")) {
-      for (const c of a.cards) out.push(`card:${[prop(c.title), prop(c.subtitle), norm(shownHref(c.href))].join(SEP)}${SEP}${nodeOfImage(c.image)}`);
+      for (const c of a.cards) out.push(`card:${[prop(c.title), prop(c.subtitle), norm(pageKey(shownHref(c.href)))].join(SEP)}${SEP}${nodeOfImage(c.image)}`);
     } else if (t.startsWith("<DoDont ")) {
       for (const p of a.pairs) {
         out.push(`do:${[prop(p.doText), nodeOfImage(p.doImage), norm(p.doAlt)].join(SEP)}`);
@@ -285,12 +310,15 @@ function docusaurusData(mdx, imageNodes) {
 
 // ---- Both converters on one source --------------------------------------------
 
-function compare(text, file, { site, cfg, comp, images }) {
+// `pages`: the components with a published Docusaurus page. Supernova reads its
+// own list from "components" in cfg; a page that only one site has shows up
+// here as a card that is a link on one side only.
+function compare(text, file, { site, cfg, comp, images, pages = [] }) {
   const doc = parseDocSource(text, file);
   const sn = toSupernova(doc, { cfg, comp, images });
-  const mdx = toMdx(doc, { site, images, slug: slugOf(doc.meta.component) });
+  const mdx = toMdx(doc, { site, images, slug: slugOf(doc.meta.component), pageHref: pageHrefOf(pages) });
   const imageNodes = Object.fromEntries(Object.entries(images).map(([node, v]) => ["/img/" + v.file.replace(/^img\//, ""), node]));
-  const { description, tabs: docusaurus } = docusaurusData(mdx, imageNodes);
+  const { description, tabs: docusaurus } = docusaurusData(mdx, imageNodes, pageKeyOfDocusaurus(pages));
   assert.equal(sn.description, description, `${file}: page description`);
   const storyIds = { [comp.storybookEntityId]: doc.meta.storybook };
   assert.deepEqual(
@@ -299,7 +327,7 @@ function compare(text, file, { site, cfg, comp, images }) {
     `${file}: tab titles`,
   );
   sn.tabs.forEach((t, n) => {
-    const data = supernovaData(t.mdx, storyIds);
+    const data = supernovaData(t.mdx, storyIds, pageKeyOfSupernova(cfg));
     assert.ok(data.length > 0, `${file}: tab "${t.title}" has no data`);
     assert.deepEqual(data, docusaurus[n].data, `${file}: tab "${t.title}"`);
   });
@@ -313,6 +341,8 @@ const cfg = { ...snConfig, ...site };
 const images = JSON.parse(fs.readFileSync(path.join(pagesDir, "img", "index.json"), "utf8")).images;
 const sources = fs.readdirSync(pagesDir).filter((f) => f.endsWith(".md") && !f.endsWith(".illustrations.md"));
 const testComp = { componentId: "COMPONENT", storybookEntityId: "ENTITY" };
+// The pages the Docusaurus build publishes: every source that is not a draft.
+const pages = splitDrafts(sources.map((file) => ({ file, doc: parseDocSource(fs.readFileSync(path.join(pagesDir, file), "utf8"), file) }))).pages.map((s) => s.doc.meta.component);
 
 test("parity covers every real page source", () => {
   assert.ok(sources.length >= 5, `found ${sources.join(", ")}`);
@@ -321,7 +351,7 @@ test("parity covers every real page source", () => {
 for (const file of sources) {
   test(`parity: ${file}`, () => {
     const name = path.basename(file, ".md");
-    compare(fs.readFileSync(path.join(pagesDir, file), "utf8"), file, { site, cfg, comp: cfg.components?.[name] ?? testComp, images });
+    compare(fs.readFileSync(path.join(pagesDir, file), "utf8"), file, { site, cfg, comp: cfg.components?.[name] ?? testComp, images, pages });
   });
 }
 
@@ -414,7 +444,7 @@ Contact the team, Teams, javascript:alert(1)
   assert.ok(usage.includes('href="https://chat.example.test/a,b"'), "the link after the second comma is kept whole");
   assert.ok(!usage.includes('href="n/a"') && !mdx.includes('"n/a"'), "text that is not a real address is never a link");
   assert.equal((usage.match(/href="https:\/\/teams\.example\.test\/"/g) || []).length, 2, "n/a and an unsafe link fall back to contactHref");
-  assert.ok(usage.includes('<SNShortcut title="Not a link" description="Target n/a." href="" openInNewTab'), "a card whose target is not an address has no link");
+  assert.ok(usage.includes('<SNShortcut title="Not a link" description="Target n/a." />'), "a card whose target is not an address has no link");
   assert.ok(usage.includes("- **Plain Field**: Target is text."), "nor does a related component in the list form");
   assert.ok(usage.includes("See the notes and [the site](https://example.test/x)."), "inline links: only real addresses stay links");
   assert.ok(usage.includes("3. Third step.\n4. Fourth step."), "an ordered list keeps its start number");
@@ -423,4 +453,39 @@ Contact the team, Teams, javascript:alert(1)
 
 test("an image without a Figma frame is refused by the parser both destinations use", () => {
   assert.throws(() => parseDocSource(`${FRONT}\n<!-- block: image -->\nA picture with no frame.\n`, "NoFrame.md"), /^Error: NoFrame\.md:13: image needs/);
+});
+
+test("parity: a related component links to its page on each site, or to nothing", () => {
+  const components = { "Other-Field": { tabGroupId: "G1", tabPageIds: { Usage: "U1", Design: "D1" } } };
+  const { sn, mdx } = compare(
+    `${FRONT}
+### Related components
+
+<!-- block: cards -->
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Other Field | Has a page. | Page Other Field | Node 9:9 |
+| Figma preview | Missing Field | No page yet. | Page Missing Field | Node 9:9 |
+`,
+    "inline.md",
+    { ...fixtureCtx, cfg: { ...fixtureCtx.cfg, components }, pages: ["Other Field"] },
+  );
+  const usage = sn.tabs[0].mdx;
+  assert.ok(usage.includes('<SNShortcut title="Other Field" description="Has a page." href="sn:item/U1">'), "Supernova links its own page, in the same tab");
+  assert.ok(usage.includes('<SNShortcut title="Missing Field" description="No page yet.">'), "no page on Supernova: no link");
+  assert.ok(mdx.includes('"title":"Other Field","subtitle":"Has a page.","href":"/other-field"'), "Docusaurus links its own page");
+  assert.ok(mdx.includes('"title":"Missing Field","subtitle":"No page yet.","image"'), "no page on Docusaurus: no link");
+  assert.ok(!usage.includes("storybook") && !mdx.includes("storybook"), "a related component never links to Storybook");
+});
+
+test("parity: a page that only one site has is reported", () => {
+  const source = `${FRONT}
+### Related components
+
+<!-- block: cards -->
+| Logo | Title | Subtitle | Target |
+|---|---|---|---|
+| Storybook | Other Field | Has a page. | Page Other Field |
+`;
+  assert.throws(() => compare(source, "inline.md", { ...fixtureCtx, pages: ["Other Field"] }), /tab "Usage"/);
 });

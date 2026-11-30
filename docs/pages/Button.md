@@ -87,9 +87,9 @@ Not for this
 <!-- block: cards -->
 | Logo | Title | Subtitle | Target | Preview |
 |---|---|---|---|---|
-| Storybook | Button Danger | For destructive actions, such as delete. | Story `sds-primitives-buttons--story-button-danger` | |
-| Storybook | Icon Button | For an action shown by an icon alone. | Story `sds-primitives-buttons--story-icon-button` | |
-| Storybook | Button Group | To lay out two or more buttons together. | Story `sds-primitives-buttons--story-button-group` | |
+| Storybook | Button Danger | For destructive actions, such as delete. | Page Button Danger | |
+| Storybook | Icon Button | For an action shown by an icon alone. | Page Icon Button | |
+| Storybook | Button Group | To lay out two or more buttons together. | Page Button Group | |
 
 ### Need help?
 

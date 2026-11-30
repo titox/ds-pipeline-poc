@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { parseDocSource } from "../lib/doc-source.mjs";
-import { slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
+import { pageHrefOf, slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
 import { boardRow } from "../lib/board.mjs";
 import { isPageSource, splitDrafts } from "../lib/drafts.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
@@ -45,9 +45,11 @@ const sources = fs
 const { pages, drafts } = splitDrafts(sources);
 for (const { doc } of sources) docs.set(doc.meta.component, doc);
 for (const { doc } of drafts) console.log(`docs: ${doc.meta.component} is a draft, not published`);
+// A "Page <Component name>" card links to a page this run publishes; drafts have none.
+const pageHref = pageHrefOf(pages.map(({ doc }) => doc.meta.component));
 for (const { doc } of pages) {
   const slug = slugOf(doc.meta.component);
-  fs.writeFileSync(path.join(outDir, `${slug}.mdx`), toMdx(doc, { site, images, slug }));
+  fs.writeFileSync(path.join(outDir, `${slug}.mdx`), toMdx(doc, { site, images, slug, pageHref }));
   written.push(`${slug}.mdx`);
 }
 

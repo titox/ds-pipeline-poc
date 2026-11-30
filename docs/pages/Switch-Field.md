@@ -82,9 +82,9 @@ Not for this
 <!-- block: cards -->
 | Logo | Title | Subtitle | Target | Preview |
 |---|---|---|---|---|
-| Figma preview | Switch Group | Stacks several Switch Fields. | Story `sds-primitives-inputs--story-switch-group` | Node 3228:14240 |
-| Figma preview | Checkbox Field | For a choice that is sent with a form, or several options from a list. | Story `sds-primitives-inputs--story-checkbox-field` | Node 3228:14260 |
-| Figma preview | Radio Field | For mutually exclusive choices. | Story `sds-primitives-inputs--story-radio-field` | Node 3228:14273 |
+| Figma preview | Switch Group | Stacks several Switch Fields. | Page Switch Group | Node 3228:14240 |
+| Figma preview | Checkbox Field | For a choice that is sent with a form, or several options from a list. | Page Checkbox Field | Node 3228:14260 |
+| Figma preview | Radio Field | For mutually exclusive choices. | Page Radio Field | Node 3228:14273 |
 
 ### Need help?
 

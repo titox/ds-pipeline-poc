@@ -28,19 +28,32 @@ export function cardTarget(site, logo, raw) {
   return t;
 }
 
+// The component a card's Target cell names with "Page <Component name>", or
+// null. Such a card links to that component's documentation page on the site
+// it is shown on, never to Storybook.
+export const pageTarget = (raw) => raw.replace(/`/g, "").trim().match(/^Page\s+(.+)$/)?.[1].trim() ?? null;
+
 // One card: logo (lower case), title, subtitle, link (null when the target is
 // not a real address, so no destination links it), and the Figma frame of its
 // Preview cell (null when the row has none). Every destination shows the
 // preview wherever the source has one.
-export function cardOf(site, head, row) {
+//
+// A "Page <Component name>" target is a link inside the site: pageHref, given
+// by each destination, turns the component name into that site's own address,
+// or null when the component has no documentation page there yet (the card is
+// then shown without a link). `internal` is true for these cards.
+export function cardOf(site, head, row, pageHref = () => null) {
   const logo = col(head, row, "logo", 0).toLowerCase();
-  const href = cardTarget(site, logo, col(head, row, "target", 3));
+  const target = col(head, row, "target", 3);
+  const page = pageTarget(target);
+  const href = page ? pageHref(page) || null : cardTarget(site, logo, target);
   const preview = col(head, row, "preview", 4).match(/\d+:\d+/);
   return {
     logo,
     title: col(head, row, "title", 1),
     subtitle: col(head, row, "subtitle", 2),
-    href: isRealAddress(href) ? href : null,
+    href: page ? href : isRealAddress(href) ? href : null,
+    internal: Boolean(page),
     preview: preview ? preview[0] : null,
   };
 }

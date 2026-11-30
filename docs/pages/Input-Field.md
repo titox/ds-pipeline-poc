@@ -89,9 +89,9 @@ placeholder contrast in the scorecard; 4 from PURPOSE and BEHAVIOUR. -->
 <!-- block: cards -->
 | Logo | Title | Subtitle | Target | Preview |
 |---|---|---|---|---|
-| Figma preview | Textarea Field | For several lines of text. | Story `sds-primitives-inputs--story-textarea-field` | Node 3228:14003 |
-| Figma preview | Select Field | For a fixed list of options. | Story `sds-primitives-inputs--story-select-field` | Node 3228:14011 |
-| Figma preview | Search | For a search query. | Story `sds-primitives-inputs--story-search` | Node 3228:14025 |
+| Figma preview | Textarea Field | For several lines of text. | Page Textarea Field | Node 3228:14003 |
+| Figma preview | Select Field | For a fixed list of options. | Page Select Field | Node 3228:14011 |
+| Figma preview | Search | For a search query. | Page Search | Node 3228:14025 |
 
 ### Need help?
 

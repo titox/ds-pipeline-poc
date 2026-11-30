@@ -29,26 +29,37 @@ export function toSupernova(source, ctx) {
   }
   const pipeTable = (head, rows) => [head, head.map(() => "---"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
 
+  // The Supernova page of a component, as a link inside the documentation
+  // ("sn:item/<id>" of its first tab), or null when the component has no page
+  // under "components" in supernova.config.json yet.
+  const pageHref = (name) => {
+    const entry = cfg.components?.[name.trim().replace(/\s+/g, "-")];
+    const id = Object.values(entry?.tabPageIds ?? {})[0] ?? entry?.tabGroupId;
+    return id ? `sn:item/${id}` : null;
+  };
+
   // A shortcut shows the Figma frame `frame` when one is given, otherwise the logo.
-  function shortcut(title, description, href, logo, indent = "  ", frame = "") {
+  // A link inside the documentation (`internal`) opens in the same tab. A card
+  // with no link has neither attribute: "openInNewTab" only goes beside an href.
+  function shortcut(title, description, href, logo, indent = "  ", frame = "", internal = false) {
     const l = cfg.logos?.[logo];
-    const open = `${indent}<SNShortcut title="${attr(title)}" description="${attr(description)}" href="${attr(href ?? "")}" openInNewTab`;
+    const open = `${indent}<SNShortcut title="${attr(title)}" description="${attr(description)}"${href ? ` href="${attr(href)}"${internal ? "" : " openInNewTab"}` : ""}`;
     const img = frame ? `<SNImage figmaUrl="${frameUrl(frame)}" />` : l ? `<SNImage resourceId="${l.resourceId}" src="${l.src}" />` : "";
     return img ? `${open}>\n${indent}  ${img}\n${indent}</SNShortcut>` : `${open} />`;
   }
 
   let section = ""; // the current "###" section, for the related-components list
   function cards(b) {
-    const list = b.rows.map((r) => cardOf(cfg, b.head, r));
+    const list = b.rows.map((r) => cardOf(cfg, b.head, r, pageHref));
     const missing = list.map((c) => c.preview).filter((id) => id && !images[id]);
     if (missing.length) throw new Error(`${component}: preview frame not exported yet: ${missing.join(", ")}. Run export-illustrations.mjs first.`);
     if (list.some((c) => c.preview)) {
-      const items = list.map((c) => shortcut(c.title, c.subtitle, c.href, "", "  ", c.preview || ""));
+      const items = list.map((c) => shortcut(c.title, c.subtitle, c.href, "", "  ", c.preview || "", c.internal && Boolean(c.href)));
       return `<SNShortcuts variant="imageOnTop" columns={3}>\n${items.join("\n\n")}\n</SNShortcuts>`;
     }
     // Related components without preview frames: a plain list, as before the image cards.
     if (section === "Related components") return list.map((c) => `- ${c.href ? `[**${c.title}**](${c.href})` : `**${c.title}**`}: ${c.subtitle}`).join("\n");
-    const items = list.map((c) => shortcut(c.title, c.subtitle, c.href, c.logo));
+    const items = list.map((c) => shortcut(c.title, c.subtitle, c.href, c.logo, "  ", "", c.internal && Boolean(c.href)));
     return `<SNShortcuts variant="iconOnTop" columns={${Math.min(items.length, 3)}}>\n${items.join("\n\n")}\n</SNShortcuts>`;
   }
 

@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { parseDocSource } from "../lib/doc-source.mjs";
-import { slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
+import { pageHrefOf, slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
 import { isDraft, isPageSource } from "../lib/drafts.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
 import { versionTags } from "../lib/versions.mjs";
@@ -86,14 +86,23 @@ for (const version of versions) {
     .filter((f) => f.endsWith(".md") && !f.endsWith(".illustrations.md"))
     .sort();
   const slugs = [];
+  const docs = [];
   for (const file of files) {
     try {
       const text = git("show", `${tag}:${file}`);
       if (!isPageSource(text)) continue;
       const doc = parseDocSource(text, path.basename(file));
-      if (isDraft(doc)) continue;
+      if (!isDraft(doc)) docs.push({ file, doc });
+    } catch (err) {
+      fail(tag, file, err);
+    }
+  }
+  // A "Page <Component name>" card links to the page of the same version.
+  const pageHref = pageHrefOf(docs.map(({ doc }) => doc.meta.component), `/${version}`);
+  for (const { file, doc } of docs) {
+    try {
       const slug = slugOf(doc.meta.component);
-      fs.writeFileSync(path.join(compOut, `${slug}.mdx`), toMdx(doc, { site, images, slug }));
+      fs.writeFileSync(path.join(compOut, `${slug}.mdx`), toMdx(doc, { site, images, slug, pageHref }));
       slugs.push(slug);
     } catch (err) {
       fail(tag, file, err);

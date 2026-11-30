@@ -2,10 +2,12 @@
 // page the Docusaurus site renders. Pure: images and site settings come in
 // through ctx, nothing is read from disk.
 //
-//   ctx = { site, images, slug }
-//   site   the object readSiteConfig returns
-//   images the "images" object of docs/pages/img/index.json
-//   slug   the page slug
+//   ctx = { site, images, slug, pageHref }
+//   site     the object readSiteConfig returns
+//   images   the "images" object of docs/pages/img/index.json
+//   slug     the page slug
+//   pageHref component name -> the address of its page on this site, or null
+//            when it has none (see pageHrefOf); optional
 //
 // The reading rules it shares with the Supernova converter live in doc-rules.mjs.
 import { LABEL_LINES, cardOf, changelogRowsOf, contactOf, doDontOf, statusRowsOf, withLinkRule } from "./doc-rules.mjs";
@@ -16,6 +18,14 @@ export const slugOf = (component) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+
+// The pageHref of a set of pages: the site-absolute address of a component's
+// page (Docusaurus adds the site's base address), or null when the component is
+// not among `components`. `base` is the version prefix, such as "/1.0".
+export const pageHrefOf = (components, base = "") => {
+  const known = new Set(components);
+  return (name) => (known.has(name) ? `${base}/${slugOf(name)}` : null);
+};
 
 // Text that MDX shows literally: braces and angle brackets are escaped, while
 // bold, links and code spans keep working. Code spans and existing backslash
@@ -61,7 +71,7 @@ const json = (v) => `{${JSON.stringify(v)}}`;
 
 export function toMdx(source, ctx) {
   const doc = withLinkRule(source);
-  const { site, images, slug } = ctx;
+  const { site, images, slug, pageHref } = ctx;
   const component = doc.meta.component;
 
   const imagePath = (file) => "/img/" + file.replace(/^img\//, "");
@@ -94,7 +104,7 @@ export function toMdx(source, ctx) {
       case "cards":
         return `<LinkCards cards=${json(
           b.rows.map((r) => {
-            const { preview, ...card } = cardOf(site, b.head, r);
+            const { preview, internal, ...card } = cardOf(site, b.head, r, pageHref);
             if (!card.href) delete card.href;
             if (preview) card.image = imageOf(preview);
             return card;
