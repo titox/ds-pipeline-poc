@@ -45,11 +45,14 @@ const config: Config = {
   ],
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
+    // A dark bar in both themes, as in Supernova: the title on the left, the
+    // search and the light/dark switch on the right. There is no Components
+    // link: the menu on the left already lists the pages.
     navbar: {
       title: "SDS Design PoC",
+      style: "dark",
       items: [
-        { type: "docSidebar", sidebarId: "components", label: "Components", position: "left" },
-        // The Tokens link is added when docs/tokens.mdx exists.
+        // A separate Tokens page gets a link; today the tokens are a tab of the first page.
         ...(fs.existsSync(path.join(__dirname, "docs", "tokens.mdx"))
           ? [{ type: "docSidebar" as const, sidebarId: "tokens", label: "Tokens", position: "left" as const }]
           : []),
