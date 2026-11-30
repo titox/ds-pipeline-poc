@@ -1,11 +1,10 @@
 ---
 component: Button
-draft: true
 figmaNode: "4185:3778"
 storybook: sds-primitives-buttons--story-button
 source: src/ui/primitives/Button/Button.tsx
 summary: Button triggers an action or submits a form.
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 <!--

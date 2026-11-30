@@ -23,7 +23,7 @@
     "docs:pages": "node scripts/docusaurus/build-pages.mjs",
     "docs:dev": "node scripts/docusaurus/run.mjs dev",
     "docs:build": "node scripts/docusaurus/run.mjs build",
-    "test:scripts": "node --test scripts/lib/",
+    "test:scripts": "node --test scripts/lib/*.test.mjs",
     "rubylint": "node scripts/rubylint/run.mjs",
     "descriptions": "node scripts/rubylint/descriptions.mjs",
     "script:tokens": "cd scripts/tokens; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
