@@ -9,8 +9,9 @@ export function DocTab({ children }: DocTabProps): JSX.Element {
   return <>{children}</>;
 }
 
-// The three page tabs (Usage, Design, Code). The open tab lives in the address
-// as ?tab=usage|design|code.
+// The page tabs (Usage, Design, Code on a component page; Overview, Components,
+// Tokens on the first page). The open tab lives in the address as ?tab=<first
+// word of the title>, for example ?tab=usage or ?tab=tokens.
 export default function DocTabs({ children }: { children: ReactNode }): JSX.Element {
   const tabs = Children.toArray(children).filter((c): c is ReactElement<DocTabProps> => isValidElement(c));
   const value = (t: ReactElement<DocTabProps>) => t.props.title.toLowerCase().split(/\s+/)[0]; // "Code and accessibility" is ?tab=code
