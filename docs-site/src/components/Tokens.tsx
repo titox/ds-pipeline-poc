@@ -5,6 +5,9 @@ import tokens, { type Colour, type Token, type TokenSectionName, type TokenTab }
 
 // The Tokens page: the same sections, tabs, groups and tokens as the Tokens
 // page in Supernova (the data comes from scripts/lib/token-data.mjs, tokenPage).
+// A row shows what a row shows there: the picture, the name, the description
+// and the value. The CSS variable name is in the data (it is the row key) but
+// is not shown, because Supernova does not show it.
 // Painted values (colours, sizes, shadows) are data, so they are set inline;
 // everything else is styled in custom.css.
 
@@ -98,7 +101,6 @@ function Row({ token }: { token: Token }): JSX.Element {
         <span className="sds-tk__name">{token.name}</span>
         {token.description ? <span className="sds-tk__description">{token.description}</span> : null}
         {token.value ? <span className="sds-tk__value">{token.value}</span> : null}
-        <code className="sds-tk__var">{token.cssVar}</code>
       </span>
     </li>
   );
@@ -116,7 +118,8 @@ function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
-const level = (ratio: number) => (ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "AA18" : "");
+// DNP: does not pass.
+const level = (ratio: number) => (ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "AA18" : "DNP");
 
 // A scale as one stack of steps, lightest first.
 function Ramp({ steps }: { steps: Token[] }): JSX.Element {
@@ -129,7 +132,6 @@ function Ramp({ steps }: { steps: Token[] }): JSX.Element {
             <span className="sds-ramp__paint" style={{ backgroundColor: s.colour!.css }} />
             <span className={onDark === undefined ? "sds-ramp__text" : onDark ? "sds-ramp__text sds-ramp__text--light" : "sds-ramp__text sds-ramp__text--dark"}>
               <span className="sds-ramp__name">{s.name}</span>
-              <code className="sds-ramp__var">{s.cssVar}</code>
               <span className="sds-ramp__value">{s.colour!.label}</span>
             </span>
           </li>
@@ -145,11 +147,14 @@ function ContrastGrid({ hue, steps }: { hue: string; steps: Token[] }): JSX.Elem
     <div className="sds-grid__scroll">
       <table className="sds-grid">
         <caption className="sds-grid__caption">
-          Contrast between the steps of {hue}: text in the column colour on the row colour. AAA is 7:1 or more, AA is 4.5:1, AA18 is 3:1 (large text and graphics).
+          Contrast between the steps of {hue}: text in the column colour on the row colour. AAA is 7:1 or more, AA is 4.5:1, AA18 is 3:1 (large text and graphics), DNP does not pass.
         </caption>
         <thead>
           <tr>
-            <th scope="col">{hue}</th>
+            <th scope="col">
+              {hue}
+              <span className="sds-grid__hex">Colors</span>
+            </th>
             {steps.map((s) => (
               <th key={s.cssVar} scope="col" style={{ backgroundColor: s.colour!.css, color: luminance(s.colour!.hex) < 0.4 ? "#fff" : "#000" }}>
                 {s.colour!.hex}
@@ -165,12 +170,17 @@ function ContrastGrid({ hue, steps }: { hue: string; steps: Token[] }): JSX.Elem
                 <span className="sds-grid__hex">{row.colour!.hex}</span>
               </th>
               {steps.map((col) => {
+                // A colour on itself is left empty, as in Supernova.
+                if (col === row) return <td key={col.cssVar} style={{ backgroundColor: row.colour!.css }} />;
                 const ratio = contrast(row.colour!.hex, col.colour!.hex);
                 const reached = level(ratio);
                 return (
                   <td key={col.cssVar} style={{ backgroundColor: row.colour!.css, color: col.colour!.css }}>
-                    <span className="sds-grid__ratio">{ratio.toFixed(2)}</span>
-                    {reached ? <span className="sds-grid__level">{reached}</span> : null}
+                    <span className="sds-grid__sample">Text</span>
+                    <span className={reached === "DNP" ? "sds-grid__level sds-grid__level--dnp" : "sds-grid__level"} title={reached === "DNP" ? "Does not pass" : undefined}>
+                      {reached}
+                    </span>
+                    <span className="sds-grid__ratio">{ratio.toFixed(1)}</span>
                   </td>
                 );
               })}
@@ -197,7 +207,7 @@ function TabBody({ section, tab }: { section: TokenSectionName; tab: TokenTab })
       {tab.groups.map((g) => (
         <section key={g.name} className="sds-tk-group">
           {/* A label, not a heading: the page outline lists the sections only, as in Supernova. */}
-          {g.name ? <p className="sds-tk-group__name">{g.name === tab.title ? g.name : [tab.title, g.name].filter(Boolean).join(" / ")}</p> : null}
+          {g.name ? <p className="sds-tk-group__name">{section === "semantic" ? `${tab.title} / ${g.name}` : g.name}</p> : null}
           <ul className="sds-tk-list">
             {g.tokens.map((t) => (
               <Row key={t.cssVar + t.name} token={t} />

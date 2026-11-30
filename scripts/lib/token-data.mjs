@@ -106,16 +106,18 @@ const kebab = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 // Supernova's order of the primitive hues.
 const HUES = ["brand", "gray", "slate", "red", "green", "yellow", "blue", "pink", "black", "white"];
 const TRANSPARENCY_SCALES = new Set(["black", "white"]);
-const UNITLESS = new Set(["@responsive:scale"]);
 
-// "#0c0c0d0d" -> { hex: "#0C0C0D", alpha: 0.05, label: "#0C0C0D / 5%" }.
+// A colour as the published Supernova page writes it: "#ffffff" when opaque,
+// "rgba(12,12,13,5%)" when not.
+//   "#0c0c0d0d" -> { hex: "#0c0c0d", alpha: 0.05, css: "#0c0c0d0d", label: "rgba(12,12,13,5%)" }
 export function colourOf(value) {
   const v = String(value).trim();
   const m = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i);
   if (!m) return { hex: v, alpha: 1, css: v, label: v };
-  const hex = `#${m[1].toUpperCase()}`;
+  const hex = `#${m[1].toLowerCase()}`;
   const alpha = m[2] ? Math.round((parseInt(m[2], 16) / 255) * 100) / 100 : 1;
-  return { hex, alpha, css: v, label: alpha < 1 ? `${hex} / ${Math.round(alpha * 100)}%` : hex };
+  const rgb = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(",");
+  return { hex, alpha, css: v, label: alpha < 1 ? `rgba(${rgb},${Math.round(alpha * 100)}%)` : hex };
 }
 
 export function tokenPage(tokens, styles = []) {
@@ -145,13 +147,6 @@ export function tokenPage(tokens, styles = []) {
   };
   const first = (token) => Object.values(modesOf(token))[0];
   const cssVar = (collection, path) => cssProperty([`${TOKEN_PREFIX}${PREFIX[collection]}`, ...path]);
-  // The name of the token an alias points at: "White/1000" for a colour, the last segment otherwise.
-  const aliasName = (value, whole) => {
-    const target = aliasTarget(value);
-    if (!target) return null;
-    return whole ? target.path.map(title).join("/") : title(target.path.at(-1));
-  };
-  const withAlias = (text, alias) => (alias ? `${text} (${alias})` : text);
   const base = ({ collection, path, token }, name) => ({
     name: name ?? title(path.at(-1)),
     description: token.$description || "",
@@ -178,11 +173,7 @@ export function tokenPage(tokens, styles = []) {
   };
 
   // -- Colour
-  const mode = (token, key) => {
-    const raw = modesOf(token)[key];
-    const c = colourOf(resolve(raw));
-    return { ...c, label: withAlias(c.label, aliasName(raw, true)) };
-  };
+  const mode = (token, key) => colourOf(resolve(modesOf(token)[key]));
   // The roles of a semantic colour in the order Figma and Supernova list them; a new role goes last.
   const ROLES = ["Default", "Neutral", "Brand", "Positive", "Warning", "Danger", "Disabled", "Utilities", "Focus"];
   const roleOrder = (groups) => [...groups].sort((a, b) => (ROLES.indexOf(a.name) + 1 || 99) - (ROLES.indexOf(b.name) + 1 || 99));
@@ -204,15 +195,13 @@ export function tokenPage(tokens, styles = []) {
 
   // -- Numbers and strings
   const number = (e) => {
-    const raw = first(e.token);
-    const v = resolve(raw);
-    const unit = e.token.$type === "fontWeight" || UNITLESS.has(`${e.collection}:${e.path.join("/")}`) ? "" : "px";
-    return { number: Number(v), value: withAlias(`${v}${unit}`, aliasName(raw)) };
+    const v = resolve(first(e.token));
+    // Supernova stores every number as a dimension, so it writes "700px" for a
+    // font weight and "1px" for the scale factor. The page says the same here:
+    // the two sites must not disagree. The fix belongs in the token type in Supernova.
+    return { number: Number(v), value: `${v}px` };
   };
-  const text = (e) => {
-    const raw = first(e.token);
-    return withAlias(String(resolve(raw)), aliasName(raw));
-  };
+  const text = (e) => String(resolve(first(e.token)));
   const typographyList = list("@typography");
   const primitiveType = list("@typography_primitives");
   const responsive = list("@responsive");
@@ -240,7 +229,7 @@ export function tokenPage(tokens, styles = []) {
       name: styleName(s).at(-1),
       description: s.description || "",
       cssVar: `--${TOKEN_PREFIX}font-${kebab(s.name)}`,
-      value: `${size}px / ${lineHeight}% ${family} ${italic ? "Italic" : weight}`,
+      value: `${family} ${italic ? "Italic" : weight} ${size}px/${lineHeight}%`,
       font: { family, size, weight, italic, lineHeight: Number(s.lineHeight) },
     };
   };
@@ -297,23 +286,26 @@ export function tokenPage(tokens, styles = []) {
 
   // -- Effects
   const px = (n) => (n ? `${n}px` : "0");
-  const rgba = (c) => `rgba(${[c.r, c.g, c.b].map((n) => Math.round(n * 255)).join(", ")}, ${Math.round(c.a * 100) / 100})`;
+  // The colour of a shadow: as CSS for the picture, and as Supernova writes it for the text.
+  const rgb = (c) => [c.r, c.g, c.b].map((n) => Math.round(n * 255));
+  const rgbaCss = (c) => `rgba(${rgb(c).join(", ")}, ${Math.round(c.a * 100) / 100})`;
+  const rgbaText = (c) => `rgba(${rgb(c).join(",")},${Math.round(c.a * 100)}%)`;
   const visible = (s) => (s.effects ?? []).filter((f) => f.visible !== false);
-  const shadowCss = (s) =>
+  const shadowOf = (s, colour) =>
     visible(s)
       .filter((f) => /SHADOW/.test(f.type))
-      .map((f) => `${f.type === "INNER_SHADOW" ? "inset " : ""}${px(f.offset.x)} ${px(f.offset.y)} ${px(f.radius)} ${px(f.spread ?? 0)} ${rgba(f.color)}`)
+      .map((f) => `${f.type === "INNER_SHADOW" ? "inset " : ""}${px(f.offset.x)} ${px(f.offset.y)} ${px(f.radius)} ${px(f.spread ?? 0)} ${colour(f.color)}`)
       .join(", ");
   const effectStyles = styles.filter((s) => s.type === "EFFECT" && !s.name.startsWith("."));
   const isShadow = (s) => visible(s).some((f) => /SHADOW/.test(f.type));
   const byNumber = (a, b) => a.name.localeCompare(b.name, "en", { numeric: true });
   const shadow = (s) => ({
     kind: "shadow",
-    name: styleName(s).at(-1),
+    name: styleName(s).join(" / "),
     description: s.description || "",
     cssVar: `--${TOKEN_PREFIX}effects-shadows-${kebab(s.name)}`,
-    value: shadowCss(s),
-    shadow: shadowCss(s),
+    value: shadowOf(s, rgbaText),
+    shadow: shadowOf(s, rgbaCss),
   });
   const blur = (s) => {
     const f = visible(s).find((x) => /BLUR/.test(x.type));
@@ -323,7 +315,7 @@ export function tokenPage(tokens, styles = []) {
       name: styleName(s).at(-1),
       description: s.description || "",
       cssVar: `--${TOKEN_PREFIX}effects-${layer ? "filter" : "backdrop-filter"}-${kebab(s.name)}`,
-      value: `${layer ? "layer" : "background"} ${f.radius}px`,
+      value: `${layer ? "filter" : "backdrop-filter"}: blur(${f.radius}px)`,
       blur: { radius: f.radius, layer },
     };
   };
