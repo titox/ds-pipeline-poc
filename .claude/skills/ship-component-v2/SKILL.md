@@ -109,7 +109,7 @@ In pilot mode:
 
 3a. **Contract version.** Read `contractVersion` in the JSON export file, before anything is copied (or in the existing contract when no new export comes). If it is `3` or `4`, go on to step 3b. Otherwise copy nothing and stop: "This contract was exported with RubyLint 2. Export it again with RubyLint 3, or use the ship-component skill."
 
-3b. **Illustrations in the export.** Run `node .claude/skills/ship-component-v2/scripts/illustrations-from-contract.mjs <the JSON export> --check`. If it exits with 1, stop. Copy nothing, create no branch. Send the designer the lines it printed, as a short list, with one sentence: "The illustrations are made in the RubyLint plugin, in the section Illustrations. Export again when the list is empty." The run never draws a frame and never writes a pair, whatever is missing.
+3b. **Illustrations in the export.** Run `node .claude/skills/ship-component-v2/scripts/illustrations-from-contract.mjs <the JSON export> --check`. If it exits with 1, stop. Copy nothing and commit nothing. The branch of step 0 stays as it is; the run goes on from it after the new export. Send the designer the lines it printed, as a short list, with one sentence: "The illustrations are made in the RubyLint plugin, in the section Illustrations. Export again when the list is empty." The run never draws a frame and never writes a pair, whatever is missing.
 
 4. Compare the contract with what Figma says now (property names, options, defaults, state list). If they differ, the export is stale: stop and ask for a new one.
 
@@ -256,7 +256,8 @@ Nothing is written to the repository in this phase: no commit, no branch, no fil
 | Stop | Why |
 |---|---|
 | Exports current? (Phase 1) | Only the designer knows if the design changed since the export. |
-| Contract is version 2 (step 3a) | The run reads contract version 3 only. A new export from RubyLint 3 is needed. |
+| Contract is version 2 (step 3a) | The run reads contract versions 3 and 4. An export from RubyLint 2 needs a new export from RubyLint 3. |
+| Illustrations missing or incomplete (step 3b) | The run stops and lists the gaps. They are made in the RubyLint plugin; a new export is needed. |
 | Code syntax names do not match the code (step 4-syntax) | Only the designer decides the naming. The Set code syntax button must not be pressed until the names match. |
 | Contrast below the minimum (Phase 1, step 4-contrast) | Only when the check finds a real pair. Fixing it in Figma before the build saves a failed review round. |
 | Token change (step 5, start of Phase 1) | Only when the hash check finds a change. A token change reaches every component, so the designer sees the `theme.css` difference first. |
