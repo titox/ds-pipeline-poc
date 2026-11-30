@@ -20,6 +20,12 @@ const LINKS: { label: string; note: string; href: string; logo: keyof typeof LOG
     href: "https://legal-chocolate-cat.supernova-docs.io/latest",
     logo: "supernova",
   },
+  {
+    label: "Docusaurus documentation",
+    note: "The same pages, built from the repository",
+    href: "https://titox.github.io/ds-pipeline-poc/docs/",
+    logo: "docusaurus",
+  },
 ];
 
 export function Hero() {
@@ -29,8 +35,8 @@ export function Hero() {
       <h1 className="hero-title">Design system pipeline PoC</h1>
       <p className="hero-lead">
         A proof of concept that takes a component from Figma to checked, published code. It uses
-        Figma, design tokens, RubyLint, Storybook and Code Connect, with Supernova for the
-        published documentation.
+        Figma, design tokens, RubyLint, Storybook and Code Connect, with Supernova and Docusaurus
+        for the published documentation.
       </p>
       <ul className="hero-links">
         {LINKS.map((l) => {

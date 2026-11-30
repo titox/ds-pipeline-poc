@@ -1,5 +1,5 @@
 {
-  "note": "Ids of the Supernova design system used by the ship-component skill. Not secrets. Read again from Supernova if a write rejects one.",
+  "note": "Ids of the Supernova design system used by the ship-component skill. Not secrets. Read again from Supernova if a write rejects one. figmaFileKey, storybookBase and repoBase are kept here only for the original ship-component skill; ship-component-v2 reads them from site.config.json.",
   "figmaFileKey": "huu1as0pMzvGdqqDpQ5JyE",
   "storybookBase": "https://titox.github.io/ds-pipeline-poc/storybook",
   "repoBase": "https://github.com/titox/ds-pipeline-poc/blob/main/",
@@ -33,7 +33,13 @@
   "components": {
     "Button": {
       "componentId": "6b1c4086-2984-402e-bd64-71eb957b6f5d",
-      "storybookEntityId": "1201355"
+      "storybookEntityId": "1201355",
+      "tabGroupId": "e525aac1-96d8-4997-8470-aaa2167aa733",
+      "tabPageIds": {
+        "Usage": "dff79f3d-6431-4bcc-9784-60ee9e6e8ad4",
+        "Design": "9fba1a67-60ad-498a-aa59-4fd68c3c346c",
+        "Code and accessibility": "1be6decd-b7a1-4634-a62d-9d5b741ab526"
+      }
     },
     "Input-Field": {
       "componentId": "a09a59d8-e815-4f80-8c7e-df7e1fa753af",

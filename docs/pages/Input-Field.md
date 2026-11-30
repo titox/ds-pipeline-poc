@@ -87,11 +87,11 @@ placeholder contrast in the scorecard; 4 from PURPOSE and BEHAVIOUR. -->
 ### Related components
 
 <!-- block: cards -->
-| Logo | Title | Subtitle | Target |
-|---|---|---|---|
-| Figma preview | Textarea Field | For several lines of text. | Story `sds-primitives-inputs--story-textarea-field` |
-| Figma preview | Select Field | For a fixed list of options. | Story `sds-primitives-inputs--story-select-field` |
-| Figma preview | Search | For a search query. | Story `sds-primitives-inputs--story-search` |
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Textarea Field | For several lines of text. | Story `sds-primitives-inputs--story-textarea-field` | Node 3228:14003 |
+| Figma preview | Select Field | For a fixed list of options. | Story `sds-primitives-inputs--story-select-field` | Node 3228:14011 |
+| Figma preview | Search | For a search query. | Story `sds-primitives-inputs--story-search` | Node 3228:14025 |
 
 ### Need help?
 

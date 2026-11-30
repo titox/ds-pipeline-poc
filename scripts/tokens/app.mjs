@@ -4,6 +4,7 @@ import {
   getFileVariables,
   KEY_PREFIX_COLLECTION,
 } from "./fromFigma.mjs";
+import { TOKEN_PREFIX, cssProperty } from "../lib/token-name.mjs";
 
 const FILE_KEY = process.env.FIGMA_FILE_KEY;
 const SKIP_REST_API = process.argv.includes("--skip-rest-api");
@@ -12,8 +13,6 @@ const WRITE_DIR = "../../src";
 const CONVERT_TO_REM = true;
 // Extension namespace for the w3c token file
 const NAMESPACE = "com.figma.sds";
-// Prefix for CSS custom properties
-const TOKEN_PREFIX = "sds-";
 
 // The data object. Each item in here represents a collection.
 // `[collection].definitions` will contain all the token data
@@ -301,7 +300,7 @@ ${Object.keys(processed)
     currentType = "",
     keys = [],
   ) {
-    const property = `--${keys.join("-")}`;
+    const property = cssProperty(keys);
     const propertyNameFull = keys
       .map((key) =>
         key

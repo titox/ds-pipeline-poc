@@ -80,11 +80,11 @@ Not for this
 ### Related components
 
 <!-- block: cards -->
-| Logo | Title | Subtitle | Target |
-|---|---|---|---|
-| Figma preview | Checkbox Group | For several checkboxes under one label. | Story `sds-primitives-inputs--story-checkbox-group` |
-| Figma preview | Radio Group | For options that are mutually exclusive. | Story `sds-primitives-inputs--story-radio-group` |
-| Figma preview | Switch Field | For a change that applies immediately. | Story `sds-primitives-inputs--story-switch-field` |
+| Logo | Title | Subtitle | Target | Preview |
+|---|---|---|---|---|
+| Figma preview | Checkbox Group | For several checkboxes under one label. | Story `sds-primitives-inputs--story-checkbox-group` | Node 3228:14030 |
+| Figma preview | Radio Group | For options that are mutually exclusive. | Story `sds-primitives-inputs--story-radio-group` | Node 3228:14092 |
+| Figma preview | Switch Field | For a change that applies immediately. | Story `sds-primitives-inputs--story-switch-field` | Node 3228:14149 |
 
 ### Need help?
 

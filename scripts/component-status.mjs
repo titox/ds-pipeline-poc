@@ -1,6 +1,7 @@
 // Component status. Run with: npm run status
 //   npm run status              writes docs/components.md
 //   npm run status -- --check   writes nothing; exit code 1 if docs/components.md is out of date
+//   npm run status -- --json <file>   writes the rows as JSON to <file> and nothing else
 // One row per contract in docs/components/. Every cell is read from a file of the repository,
 // so the status is calculated, never typed. Nobody edits docs/components.md by hand.
 import fs from "node:fs";
@@ -9,6 +10,12 @@ import { contractVersion, scoreOf } from "./lib/contract.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const check = process.argv.includes("--check");
+const jsonAt = process.argv.indexOf("--json");
+const jsonFile = jsonAt === -1 ? null : process.argv[jsonAt + 1];
+if (jsonAt !== -1 && !jsonFile) {
+  console.error("usage: node scripts/component-status.mjs --json <file>");
+  process.exit(2);
+}
 const at = (...p) => path.join(root, ...p);
 const exists = (...p) => fs.existsSync(at(...p));
 const read = (...p) => fs.readFileSync(at(...p), "utf8");
@@ -77,6 +84,11 @@ const rows = fs
 
     return { name: contract.component ?? name, status, audit: `${scoreOf(contract).value ?? "?"}%${contractVersion(contract) === 3 ? " (v3)" : ""}`, exported, code, codeConnect: Boolean(cc), story, review, illustrations, page: page ? "Yes" : "No", notes: notes.join(" ") };
   });
+
+if (jsonFile) {
+  fs.writeFileSync(jsonFile, JSON.stringify(rows, null, 2));
+  process.exit(0);
+}
 
 const yes = (v) => (v ? "Yes" : "No");
 const order = ["Documented", "Reviewed", "Built", "In build", "Audited"];

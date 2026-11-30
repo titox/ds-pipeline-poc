@@ -1,6 +1,8 @@
 # Documentation: one source, several destinations
 
-The PoC compares documentation platforms (Supernova now, Docusaurus next). The designer's requirement: what a reader sees must be as close as possible on every platform. So the page is written once, in a neutral file in the repository, and each destination is produced from that file. Nothing is written straight into a platform.
+The PoC compares two documentation platforms, Supernova and Docusaurus. The designer's requirement: what a reader sees must be as close as possible on every platform. So the page is written once, in a neutral file in the repository, and each destination is produced from that file. Nothing is written straight into a platform.
+
+Which destinations are active is read from `destinations` in `docs/pages/site.config.json` (`"supernova"`, `"docusaurus"`, or both; both during the PoC). The same file holds the values every destination shares: `figmaFileKey`, `storybookBase` and `repoBase`. Sections 1 to 4 and 7 hold for every destination. Section 5 applies only when Supernova is active, section 6 only when Docusaurus is.
 
 Contents: 1. The neutral source file. 2. Page template. 3. Blocks. 4. Editable preview. 5. Destination: Supernova. 6. Destination: Docusaurus. 7. Status values.
 
@@ -16,6 +18,7 @@ storybook: sds-primitives-inputs--input-field
 source: src/ui/primitives/Input/Input.tsx
 summary: One sentence shown under the page title.
 updated: 2026-11-25
+draft: true
 ---
 
 ## Tab: Usage
@@ -26,11 +29,12 @@ updated: 2026-11-25
 Paragraph text.
 ```
 
-- `## Tab: <title>` starts a tab. Three tabs, always: Usage, Design, Code and accessibility. (The Supernova plan in use allows three tabs per page, and the other destinations follow the same split so the pages match.)
+- `draft: true` (optional, `true` or `false`) marks text the designer has not yet approved. The source is written with it in step 12 and the line is removed after the designer's yes in the preview, before step 15. The site build never publishes a draft (section 6).
+- `## Tab: <title>` starts a tab. Three tabs, always: Usage, Design, Code and accessibility. (The Supernova plan in use allows three tabs per page, and Docusaurus follows the same split so the pages match.)
 - `### <title>` starts a section inside a tab.
 - `<!-- block: <type> -->` on the line before a piece of content says how it must be shown. Plain paragraphs and lists need no marker.
 
-The Button page was written before this format existed and lives in `docs/supernova/Button.md` with the same sections in looser notation. Use it as the model for content and tone. Move it to `docs/pages/` only when the designer asks.
+The Button page was first written before this format existed (`docs/supernova/Button.md`, looser notation). It has been rewritten in the current template as `docs/pages/Button.md`, which is the one every destination reads; the older file is kept for reference only.
 
 ## 2. Page template
 
@@ -43,7 +47,7 @@ Keep the section order. Leave a section out only if there is nothing true to say
 4. When to use it: "Use it for" and "Not for this" lists, from the Figma description's PURPOSE and USAGE parts
 5. Comparison with the nearest component, as a table, if the description supports one
 6. Do and don't (`do-dont`), illustrated with Figma frames
-7. Related components (`cards`)
+7. Related components (`cards` with a `Preview` column): each row names a Figma frame `Preview / <Related component>` (240 by 160, the related component centred on the surface fill) on the page "Docs / <Component name>"; the outputs show it as the image on top of the card
 8. Related reading: only links a person has verified; otherwise leave the section out and tell the designer
 9. Need help? (`callout` and `contact`)
 
@@ -76,7 +80,7 @@ How to build them (model: the pages `Docs / Checkbox Field` and `Docs / Radio Fi
 - Inside each, a "Card" frame 360 wide: vertical auto layout, gap 12, padding 24, fill `Background/Default/Default`, 1px stroke `Border/Default/Default`, radius 12. It holds instances of the real component with realistic labels set through the instance properties. All fills and strokes are bound to variables.
 - One frame `Anatomy / <Component name>`, same size and fill: one instance scaled three times, with every optional part switched on, and numbered markers (28px circles in `Background/Danger/Default`, numbers in `Text/Danger/On Danger`, Inter Semi Bold 14) joined to each part by a 1.5px line. Place the lines from the measured positions of the layers, not by eye.
 - Take a screenshot of the section and check it: nothing clipped, markers on the right parts, every example reads as the sentence it illustrates.
-- Export: `scripts/export-illustrations.mjs docs/pages/<Name>.md` writes one PNG per frame at 4x (2560 by 1600) to `docs/pages/img/<Name>/` and records it in `docs/pages/img/index.json`. It uses the Figma REST API with `FIGMA_ACCESS_TOKEN` from `.env` and the file key from `supernova.config.json` (the `FIGMA_FILE_KEY` in `.env` is another file). The preview shows these files; a static site (Docusaurus) uses them directly. Supernova links to the Figma frames instead, so it needs no upload. Run the export again after any change to a frame.
+- Export: `scripts/export-illustrations.mjs docs/pages/<Name>.illustrations.md` (command in SKILL.md step 4a) writes one PNG per frame at 4x (2560 by 1600) to `docs/pages/img/<Name>/` and records it in `docs/pages/img/index.json`. It uses the Figma REST API with `FIGMA_ACCESS_TOKEN` from `.env` and the file key from `site.config.json`; a `FIGMA_FILE_KEY` set in the environment wins over it (pilot mode uses that for the pilot copy). The `FIGMA_FILE_KEY` in `.env` names another file, so the command in SKILL.md step 4a runs `unset FIGMA_FILE_KEY` after loading `.env`; in pilot mode the pilot copy's key is then given in front of `node`. The preview shows these files, and so does Docusaurus: `npm run docs:pages` copies `docs/pages/img/<Name>/` into the site. Supernova links to the Figma frames instead, so it needs no upload. Run the export again after any change to a frame.
 - Each example shows only what its do or don't sentence says. The sentences come from the Figma description; the example labels are neutral placeholders (delivery options, sizes, notification channels).
 
 ## 3. Blocks
@@ -84,7 +88,7 @@ How to build them (model: the pages `Docs / Checkbox Field` and `Docs / Radio Fi
 | Marker | Content that follows | Meaning |
 |---|---|---|
 | `status` | Table: Area, Status, Detail | Health of the component. Statuses use the fixed values in section 7. |
-| `cards` | Table: Logo, Title, Subtitle, Target | Link cards with a logo, shown in a row. |
+| `cards` | Table: Logo, Title, Subtitle, Target, and an optional Preview (`Node <frame id>`) | Link cards shown in a row, with a logo, or with the preview image on top when the row has one. |
 | `do-dont` | Table: Do, Don't, plus a `Figma frame` column with node ids | Paired guidance with illustrations. |
 | `image` | One line: alt text, Figma node id, optional exported file path | An illustration that lives in Figma. |
 | `tabs-in-page` | `#### <tab title>` subsections | Tabs inside a section. |
@@ -116,6 +120,8 @@ The designer's edits are their wording and need no source. If an edit changes a 
 
 ## 5. Destination: Supernova
 
+**Supernova only.** Skip this section when `destinations` in `site.config.json` does not list `"supernova"`.
+
 Before any write, read `supernova://skills/use-supernova/SKILL.md` and `references/writing.md` through the Supernova tools, state the credit cost, and offer the app route. Writes are drafts; the designer publishes.
 
 Build the page bodies with the bundled converter, never by hand, so the page is exactly the agreed source:
@@ -124,7 +130,9 @@ Build the page bodies with the bundled converter, never by hand, so the page is 
 node .claude/skills/ship-component-v2/scripts/to-supernova.mjs docs/pages/<Name>.md docs/pages/supernova.config.json <scratch>/<Name>.supernova.json
 ```
 
-It needs the component's ids under `components` in `docs/pages/supernova.config.json`: `componentId` from `sn_get_component_list`, `storybookEntityId` (the `entityId`) from `sn_get_storybook_story_list` with a `query`. A new component page is one `CREATE_DOC_TABBED_PAGE` call with the three tabs (5 credits); an existing one is one `WRITE_DOC_PAGE_CONTENT` per changed tab (5 each). The status values are one `SET_COMPONENT_PROPERTY_VALUES` call (5).
+The script is a thin wrapper: it reads the source with the parser the Docusaurus site uses (`scripts/lib/doc-source.mjs`) and converts it with `scripts/lib/doc-to-supernova.mjs`, which takes the rules for cards, contact, do and don't, status and changelog rows from `scripts/lib/doc-rules.mjs`, shared with the Docusaurus converter. So both destinations hold the same data by construction, and `scripts/lib/parity.test.mjs` (part of `npm run test:scripts`) checks it on every page: it reads the data back from both outputs and fails on any difference. The status block shows the health chips (`SNComponentHealth`) and, below them, every row with its Detail text as a table, in source order under its "Status" heading, like every other section.
+
+It reads the Figma file key, the Storybook address and the repository address from `docs/pages/site.config.json` in the same folder, and the Supernova ids from `supernova.config.json` (that file also keeps a copy of the three shared values, for the original skill only; this skill never reads them there). It needs the component's ids under `components` in `docs/pages/supernova.config.json`: `componentId` from `sn_get_component_list`, `storybookEntityId` (the `entityId`) from `sn_get_storybook_story_list` with a `query`. A new component page is one `CREATE_DOC_TABBED_PAGE` call with the three tabs (5 credits); an existing one is one `WRITE_DOC_PAGE_CONTENT` per changed tab (5 each). The status values are one `SET_COMPONENT_PROPERTY_VALUES` call (5).
 
 Check these before stating the cost, because they stop a write:
 
@@ -137,25 +145,59 @@ Check these before stating the cost, because they stop a write:
 - The Review status only has "Passed" and "Not reviewed". A review that fails on design issues is shown through Status = "Known issues".
 
 Facts learned on the Button page:
-Facts learned on the Button page:
 
 - Workspace has one design system and one brand. `sn_admin_get_entity_url` needs the brand id; read it with `sn_get_brand_list`.
 - One page per component under Components, with three tabs. A typical first write is three page writes plus any tab rename.
-- Block mapping: `cards` to SNShortcuts (set `columns` explicitly, or it stores 1); `image` and `do-dont` illustrations to SNImage with `figmaUrl` (no upload, no extra credits); `do-dont` text to SNGuidelines; tables to SNTable in multi-line cell form; `tabs-in-page` to a Tabs section inside SNColumn; `status` to SNComponentHealth reading the component record; `storybook` to the Storybook embed block already on the generated page; the status board to SNComponentTable on "Components / Overview".
+- Block mapping: `cards` to SNShortcuts (set `columns` explicitly, or it stores 1); `image` and `do-dont` illustrations to SNImage with `figmaUrl` (no upload, no extra credits); `do-dont` text to SNGuidelines; tables to SNTable in multi-line cell form; `tabs-in-page` to a Tabs section inside SNColumn; `status` to SNComponentHealth reading the component record, followed by the rows as an SNTable; `storybook` to the Storybook embed block already on the generated page; the status board to SNComponentTable on "Components / Overview".
 - Keep the live blocks Supernova generated (Figma previews, property table, Storybook playground) unless the designer asks to remove them.
 - Patch writes need two or more lines of unique context on both sides, and a patch that removes lines up to the very end of a page fails: keep trailing context or split it.
 - Never read the component property list with values included; the response is huge. Read ids only.
-- After the page: set the component's status properties (React, Review, Code Connect, Documentation, Design audit %) so the board and the page agree.
+- After the page, set the component's status properties (after the merge, SKILL.md step 16b) so the board and the page agree: React, Review, Code Connect and Design audit %. Documentation is the one value set before the merge ("Ready for review", or "Draft" if the board has no such value; SKILL.md step 15a) and keeps it until the lead's yes.
 - After a deploy that added or renamed stories, the Storybook source in Supernova needs a refresh; it imports hourly, or the designer can trigger it in the app.
 
 After writing, read the page back and confirm every section is stored. Report credits spent and credits left.
 
+Note for the comparison in `docs/ship-log.md`: anything Supernova needs done by hand (running the variables plugin, refreshing the Storybook source, publishing the site) goes in the "Supernova done by hand" column.
+
 ## 6. Destination: Docusaurus
 
-Not set up yet. When it exists, it reads the same `docs/pages/<Name>.md` and renders each block with a matching component, so the two sites show the same structure and text. Until then, skip this destination and say so in the summary. Do not invent a setup during a component run; that is its own task.
+**Docusaurus only.** Skip this section when `destinations` in `site.config.json` does not list `"docusaurus"`.
 
-Note for the comparison in `docs/ship-log.md`: anything a platform needs done by hand (exporting an image, refreshing a source, setting a status) goes in the "Done by hand" column.
+The site lives in `docs-site/` and is published at `https://titox.github.io/ds-pipeline-poc/docs/`, next to Storybook. It reads the same `docs/pages/<Name>.md` and shows each block with a matching site component, so the two platforms show the same structure and text. It costs no credits and needs no question before a build.
+
+**What is generated from what.** `npm run docs:pages` (`scripts/docusaurus/build-pages.mjs`) writes:
+
+- one page per source: `docs/pages/<Name>.md` to `docs-site/docs/components/<slug>.mdx`, with the three tabs, opened by address with `?tab=usage`, `?tab=design` or `?tab=code`;
+- the illustrations: `docs/pages/img/<Name>/` copied to `docs-site/static/img/<Name>/`;
+- the status board on the Overview page: `docs-site/src/data/board.json`, built from the rows of `npm run status` and the `status` block of each page;
+- the Tokens page data: `docs-site/src/data/tokens.json`, from `scripts/tokens/tokens.json`.
+
+The converter (`scripts/lib/doc-to-mdx.mjs`) reads the source through the same parser and the same shared rules (`scripts/lib/doc-rules.mjs`) as the Supernova converter, so the two sites hold the same data; `scripts/lib/parity.test.mjs` compares the data of both outputs on every page. The status block shows the chips and every row with its Detail text, on both.
+
+Search is built with the site, in the browser, with no outside service.
+
+**Drafts are not published.** A source with `draft: true` in its front matter gets no page, none of its illustrations, no search entry and no place in any version; `npm run docs:pages` prints `docs: <Name> is a draft, not published`, and its row on the status board has no link and shows Documentation as Pending. The decision is made in one place, `scripts/lib/drafts.mjs`. The flag is written in step 12 and removed only after the designer has approved the text in the preview (steps 13 and 14), before step 15; this is how "No preview seen, no publishing" holds for the site, which a merge publishes. The flag does not affect the editable preview or Supernova: a draft can still be previewed and written to Supernova as an unpublished draft.
+
+**Nothing generated is committed.** All the files above are ignored by git, and so is everything under `dist/`. A pull request carries the source and the images in `docs/pages/`, never the generated pages. Do not edit a generated `.mdx` by hand: it is overwritten on the next build. The Overview page (`docs-site/docs/components/index.mdx`) and the Tokens page (`docs-site/docs/tokens.mdx`) are written by hand and are not touched by the build.
+
+**The three commands.**
+
+| Command | What it does |
+|---|---|
+| `npm run docs:pages` | Builds the pages and data above from `docs/pages/*.md`. Run it after any change to a source. |
+| `npm run docs:dev` | The local site, with `docs:pages` and the versions first. Start it with the `docusaurus` launch configuration (port 3000). It follows later runs of `docs:pages` by itself. |
+| `npm run docs:build` | The published build, into `dist/docs`. When Docusaurus is not an active destination it prints one line saying it was skipped and exits without error, so CI behaves as a local run does. |
+
+**Checking a page locally.** With the local site running (`npm run docs:dev`, through the `docusaurus` launch configuration; it uses the local Storybook when that is running, started with `npm run storybook`), run `npm run docs:pages`, then open `http://localhost:3000/ds-pipeline-poc/docs/<slug>` (`<slug>` is the component name in lower case with hyphens, for example `radio-field`) in the app's browser pane. Check that the three tabs open, every illustration loads, the Storybook story shows, and the Overview page (`http://localhost:3000/ds-pipeline-poc/docs/`) has the component's row on the status board. This checks that the agreed text renders; it is not a second approval of the text, which happens only in the editable preview (section 4).
+
+**A new block type.** A block that the site does not know yet needs these changes made together, because each one alone breaks the build, drops content or lets the two sites drift apart: the parser (`scripts/lib/doc-source.mjs`); the shared reading rule in `scripts/lib/doc-rules.mjs`; both converters (`scripts/lib/doc-to-mdx.mjs` and `scripts/lib/doc-to-supernova.mjs`); a site component in `docs-site/src/components/`, registered in `docs-site/src/theme/MDXComponents.tsx`; and the parity test (`scripts/lib/parity.test.mjs`), which must learn to read the block from both outputs. Add it to the table in section 3. That is its own task, not part of a component run: during a run, report the missing block instead.
+
+**Review.** The review is the run's pull request (SKILL.md, step 17). GitHub Pages cannot show a pull request before the merge, so the reviewer reads the local pages named in the pull request, with the site started by `npm run docs:dev`. The merge runs `.github/workflows/main.yml`, which builds Storybook and the site and deploys both. In the PoC there is no rule that requires a reviewer on `main`, because the pull request is opened from the designer's own account and GitHub does not let an author approve their own pull request; in the real process the rule is on and the design system lead is the reviewer.
+
+**Versions.** A version is a git tag named `docs-v<major>.<minor>`. The build converts the sources as they were at each tag (`scripts/docusaurus/build-versions.mjs`), and the newest work is shown as the current version. Tags are made only when the designer asks for a version; a component run does not make one.
+
+**Done by hand: nothing.** The pages, images, status board and tokens are all built from the repository, and the merge deploys them. In the run log, the "Docusaurus done by hand" column is normally "nothing"; anything that did need a person goes there.
 
 ## 7. Status values
 
-Use only these, so chips have the same colour everywhere: Ready and Passed (green), Pending (amber), Not tested (grey), Missing (red), Known issues (amber, for the health bar when the page lists open accessibility issues).
+Use only these, so chips have the same colour everywhere: Ready and Passed (green), Pending (amber), Not tested (grey), Missing (red), Failed (red), Known issues (amber, for the health bar when the page lists open accessibility issues).

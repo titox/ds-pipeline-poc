@@ -1,5 +1,5 @@
 {
-  "note": "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600). Regenerate with export-illustrations.mjs after a design change.",
+  "note": "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600; preview frames are 240 by 160, files 960 by 640). Regenerate with export-illustrations.mjs after a design change.",
   "images": {
     "3126:12407": {
       "file": "img/Button/do-one-primary-button.png",
@@ -194,6 +194,66 @@
     "3219:855": {
       "file": "img/Switch-Field/anatomy-switch-field.png",
       "frame": "Anatomy / Switch Field",
+      "scale": 4
+    },
+    "3228:14030": {
+      "file": "img/Checkbox-Field/preview-checkbox-group.png",
+      "frame": "Preview / Checkbox Group",
+      "scale": 4
+    },
+    "3228:14092": {
+      "file": "img/Checkbox-Field/preview-radio-group.png",
+      "frame": "Preview / Radio Group",
+      "scale": 4
+    },
+    "3228:14149": {
+      "file": "img/Checkbox-Field/preview-switch-field.png",
+      "frame": "Preview / Switch Field",
+      "scale": 4
+    },
+    "3228:14156": {
+      "file": "img/Radio-Field/preview-radio-group.png",
+      "frame": "Preview / Radio Group",
+      "scale": 4
+    },
+    "3228:14213": {
+      "file": "img/Radio-Field/preview-checkbox-field.png",
+      "frame": "Preview / Checkbox Field",
+      "scale": 4
+    },
+    "3228:14226": {
+      "file": "img/Radio-Field/preview-select-field.png",
+      "frame": "Preview / Select Field",
+      "scale": 4
+    },
+    "3228:14240": {
+      "file": "img/Switch-Field/preview-switch-group.png",
+      "frame": "Preview / Switch Group",
+      "scale": 4
+    },
+    "3228:14260": {
+      "file": "img/Switch-Field/preview-checkbox-field.png",
+      "frame": "Preview / Checkbox Field",
+      "scale": 4
+    },
+    "3228:14273": {
+      "file": "img/Switch-Field/preview-radio-field.png",
+      "frame": "Preview / Radio Field",
+      "scale": 4
+    },
+    "3228:14003": {
+      "file": "img/Input-Field/preview-textarea-field.png",
+      "frame": "Preview / Textarea Field",
+      "scale": 4
+    },
+    "3228:14011": {
+      "file": "img/Input-Field/preview-select-field.png",
+      "frame": "Preview / Select Field",
+      "scale": 4
+    },
+    "3228:14025": {
+      "file": "img/Input-Field/preview-search.png",
+      "frame": "Preview / Search",
       "scale": 4
     }
   }
