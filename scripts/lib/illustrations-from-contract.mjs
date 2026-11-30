@@ -20,7 +20,13 @@ export function illustrationsMarkdown(contract) {
   const name = contract.component;
   const date = longDate(contract.exportedAt);
 
-  const sources = pairs.map((p, i) => `Pair ${i + 1}: "${flat(p.do.text)}" and "${flat(p.dont.text)}"`).join(". ");
+  const sources = pairs
+    .map((p, i) => {
+      const src = flat(p.source).replace(/-->/g, "->").replace(/\.$/, "");
+      return src ? `Pair ${i + 1}: "${src}"` : `Pair ${i + 1}: written by the designer`;
+    })
+    .join(". ");
+  const alt = flat(anatomy.alt);
   const rows = pairs.map((p) => `| ${cell(p.do.text)} | ${cell(p.dont.text)} | ${p.do.nodeId}, ${p.dont.nodeId} |`);
   const parts = anatomy.parts.map((p) => `${p.number}. **${flat(p.name)}${p.optional ? " (optional)" : ""}:** ${flat(p.description)}`);
   const images = pairs.flatMap((p) => [p.do, p.dont]).map((s) => `| ${s.nodeId} | ${cell(s.alt)} |`);
@@ -41,7 +47,7 @@ export function illustrationsMarkdown(contract) {
     "## Anatomy",
     "",
     "<!-- block: image -->",
-    `${flat(anatomy.alt)} Figma frame ${anatomy.nodeId}`,
+    `${/[.!?]$/.test(alt) ? alt : `${alt}.`} Figma frame ${anatomy.nodeId}`,
     "",
     ...parts,
     "",

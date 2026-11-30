@@ -11,7 +11,7 @@
     "sectionId": "100:1",
     "pairs": [
       {
-        "source": "sentence",
+        "source": "Usage: pick a field that matches the number of choices.",
         "do": {
           "text": "Use it for A | B choices.",
           "nodeId": "100:2",
@@ -26,7 +26,7 @@
         }
       },
       {
-        "source": "sentence",
+        "source": "Usage: keep labels short and put help text below the field",
         "do": {
           "text": "Keep the label short.",
           "nodeId": "100:4",
@@ -41,7 +41,7 @@
         }
       },
       {
-        "source": "sentence",
+        "source": "Usage: show hints where people can see them.",
         "do": {
           "text": "Show the hint under the field.",
           "nodeId": "100:6",
