@@ -86,3 +86,267 @@ export function tokenData(tokens) {
 
   return { semanticColours, ramps, sizes, typography };
 }
+
+// ---- The Tokens page, section by section ---------------------------------------
+//
+// tokenPage: the same sections, tabs, groups and tokens as the Tokens page in
+// Supernova, in the same order, built from the token file and the styles file
+// (scripts/tokens/styles.json). Supernova sorts tokens by type, so the tabs
+// below follow its types: font sizes, font families, the italic weights
+// ("Font style"), spaces, radii, every other number ("Dimension"), the device
+// width, shadows, blurs and strings.
+//
+// Returns { semantic, primitives, typography, size, effects, strings }, each
+// { tabs: [{ title, grid?, groups: [{ name, tokens: [...] }] }] }. A group with
+// name "" holds the tokens that sit directly in the tab.
+
+// "default-hover" -> "Default Hover"; digits are kept as written ("050").
+const title = (s) => s.split(/[-\s]+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const kebab = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// Supernova's order of the primitive hues.
+const HUES = ["brand", "gray", "slate", "red", "green", "yellow", "blue", "pink", "black", "white"];
+const TRANSPARENCY_SCALES = new Set(["black", "white"]);
+const UNITLESS = new Set(["@responsive:scale"]);
+
+// "#0c0c0d0d" -> { hex: "#0C0C0D", alpha: 0.05, label: "#0C0C0D / 5%" }.
+export function colourOf(value) {
+  const v = String(value).trim();
+  const m = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i);
+  if (!m) return { hex: v, alpha: 1, css: v, label: v };
+  const hex = `#${m[1].toUpperCase()}`;
+  const alpha = m[2] ? Math.round((parseInt(m[2], 16) / 255) * 100) / 100 : 1;
+  return { hex, alpha, css: v, label: alpha < 1 ? `${hex} / ${Math.round(alpha * 100)}%` : hex };
+}
+
+export function tokenPage(tokens, styles = []) {
+  const index = new Map();
+  const byFigmaId = new Map();
+  for (const collection of Object.keys(tokens)) {
+    for (const { path, token } of leaves(tokens[collection])) {
+      const entry = { collection, path, token };
+      index.set(`${collection}:${normal(path.join("/"))}`, entry);
+      const id = token.$extensions?.[NAMESPACE]?.figmaId;
+      if (id) byFigmaId.set(id, entry);
+    }
+  }
+  const aliasTarget = (value) => {
+    if (typeof value !== "string" || !value.startsWith("{")) return null;
+    const ref = value.slice(1, -1);
+    const dot = ref.indexOf(".");
+    const target = index.get(`${ref.slice(0, dot)}:${normal(ref.slice(dot + 1))}`);
+    if (!target) throw new Error(`token alias ${ref} does not resolve`);
+    return target;
+  };
+  const resolve = (value, seen = new Set()) => {
+    const target = aliasTarget(value);
+    if (!target) return value;
+    if (seen.has(target)) throw new Error(`token alias ${value} does not resolve`);
+    return resolve(Object.values(modesOf(target.token))[0], new Set(seen).add(target));
+  };
+  const first = (token) => Object.values(modesOf(token))[0];
+  const cssVar = (collection, path) => cssProperty([`${TOKEN_PREFIX}${PREFIX[collection]}`, ...path]);
+  // The name of the token an alias points at: "White/1000" for a colour, the last segment otherwise.
+  const aliasName = (value, whole) => {
+    const target = aliasTarget(value);
+    if (!target) return null;
+    return whole ? target.path.map(title).join("/") : title(target.path.at(-1));
+  };
+  const withAlias = (text, alias) => (alias ? `${text} (${alias})` : text);
+  const base = ({ collection, path, token }, name) => ({
+    name: name ?? title(path.at(-1)),
+    description: token.$description || "",
+    cssVar: cssVar(collection, path),
+  });
+  const list = (collection) => leaves(tokens[collection] ?? {}).map(({ path, token }) => ({ collection, path, token }));
+  // A JSON object lists keys that look like whole numbers first ("100" before
+  // "050"), so the file does not keep the order of a numbered scale. Numbered
+  // steps are put back in numeric order; named tokens follow in source order.
+  const stepOrder = (entries) => {
+    const step = (e) => /^\d+$/.test(e.path.at(-1));
+    return [...entries.filter(step).sort((a, b) => Number(a.path.at(-1)) - Number(b.path.at(-1))), ...entries.filter((e) => !step(e))];
+  };
+  // Entries grouped by one path segment, groups in source order.
+  const grouped = (entries, segment, make) => {
+    const groups = [];
+    for (const e of entries) {
+      const name = title(e.path[segment]);
+      let g = groups.find((x) => x.name === name);
+      if (!g) groups.push((g = { name, entries: [] }));
+      g.entries.push(e);
+    }
+    return groups.map((g) => ({ name: g.name, tokens: stepOrder(g.entries).map(make) }));
+  };
+
+  // -- Colour
+  const mode = (token, key) => {
+    const raw = modesOf(token)[key];
+    const c = colourOf(resolve(raw));
+    return { ...c, label: withAlias(c.label, aliasName(raw, true)) };
+  };
+  // The roles of a semantic colour in the order Figma and Supernova list them; a new role goes last.
+  const ROLES = ["Default", "Neutral", "Brand", "Positive", "Warning", "Danger", "Disabled", "Utilities", "Focus"];
+  const roleOrder = (groups) => [...groups].sort((a, b) => (ROLES.indexOf(a.name) + 1 || 99) - (ROLES.indexOf(b.name) + 1 || 99));
+  const semanticToken = (e) => ({ kind: "colour", ...base(e), light: mode(e.token, "sds_light"), dark: mode(e.token, "sds_dark") });
+  const semantic = {
+    tabs: ["background", "text", "border", "icon"]
+      .filter((g) => tokens["@color"]?.[g])
+      .map((g) => ({ title: title(g), groups: roleOrder(grouped(list("@color").filter((e) => e.path[0] === g), 1, semanticToken)) })),
+  };
+  const primitiveList = list("@color_primitives");
+  const hues = [...new Set(primitiveList.map((e) => e.path[0]))].sort((a, b) => (HUES.indexOf(a) + 1 || 99) - (HUES.indexOf(b) + 1 || 99));
+  const primitives = {
+    tabs: hues.map((hue) => ({
+      title: title(hue),
+      grid: !TRANSPARENCY_SCALES.has(hue),
+      groups: [{ name: "", tokens: stepOrder(primitiveList.filter((e) => e.path[0] === hue)).map((e) => ({ kind: "step", ...base(e), colour: colourOf(resolve(first(e.token))) })) }],
+    })),
+  };
+
+  // -- Numbers and strings
+  const number = (e) => {
+    const raw = first(e.token);
+    const v = resolve(raw);
+    const unit = e.token.$type === "fontWeight" || UNITLESS.has(`${e.collection}:${e.path.join("/")}`) ? "" : "px";
+    return { number: Number(v), value: withAlias(`${v}${unit}`, aliasName(raw)) };
+  };
+  const text = (e) => {
+    const raw = first(e.token);
+    return withAlias(String(resolve(raw)), aliasName(raw));
+  };
+  const typographyList = list("@typography");
+  const primitiveType = list("@typography_primitives");
+  const responsive = list("@responsive");
+  const sizeList = list("@size");
+  const isItalic = (e) => /-italic$/.test(e.path.at(-1));
+  const tok = (kind, value) => (e) => ({ kind, ...base(e), ...value(e) });
+  const dimension = tok("dimension", number);
+
+  // -- Typography
+  const styleName = (s) => s.name.split("/").map((p) => p.trim());
+  const bound = (v) => (v && typeof v === "object" ? byFigmaId.get(v.id) : null);
+  const styleValue = (v) => {
+    const e = bound(v);
+    return e ? resolve(first(e.token)) : v;
+  };
+  const textStyle = (s) => {
+    const size = Number(styleValue(s.fontSize));
+    const family = String(styleValue(s.fontFamily));
+    const weightRaw = styleValue(s.fontWeight);
+    const italic = /italic/i.test(String(styleValue(s.fontStyle))) || /italic/i.test(String(weightRaw));
+    const weight = Number(weightRaw) || 400;
+    const lineHeight = Math.round(Number(s.lineHeight) * 100);
+    return {
+      kind: "text-style",
+      name: styleName(s).at(-1),
+      description: s.description || "",
+      cssVar: `--${TOKEN_PREFIX}font-${kebab(s.name)}`,
+      value: `${size}px / ${lineHeight}% ${family} ${italic ? "Italic" : weight}`,
+      font: { family, size, weight, italic, lineHeight: Number(s.lineHeight) },
+    };
+  };
+  // Styles whose name starts with "." are Figma-internal and are not published.
+  const textStyles = styles.filter((s) => s.type === "TEXT" && !s.name.startsWith("."));
+  const styleGroups = (list_, make) => {
+    const groups = [{ name: "", tokens: [] }];
+    for (const s of list_) {
+      const parts = styleName(s);
+      const name = parts.length > 1 ? parts.slice(0, -1).join(" / ") : "";
+      let g = groups.find((x) => x.name === name);
+      if (!g) groups.push((g = { name, tokens: [] }));
+      g.tokens.push(make(s));
+    }
+    return groups.filter((g) => g.tokens.length);
+  };
+  const direct = (tokens_) => (tokens_.length ? [{ name: "", tokens: tokens_ }] : []);
+  const typography = {
+    tabs: [
+      { title: "Text styles", groups: styleGroups(textStyles, textStyle) },
+      {
+        title: "Font family",
+        groups: [
+          ...direct(primitiveType.filter((e) => e.token.$type === "fontFamily").map(tok("font-family", (e) => ({ value: text(e), family: String(resolve(first(e.token))) })))),
+          ...grouped(typographyList.filter((e) => e.token.$type === "fontFamily"), 0, tok("font-family", (e) => ({ value: text(e), family: String(resolve(first(e.token))) }))),
+        ],
+      },
+      { title: "Font size", groups: grouped(typographyList.filter((e) => e.token.$type === "number"), 0, tok("font-size", number)) },
+      { title: "Font style", groups: direct(primitiveType.filter(isItalic).map(tok("font-style", (e) => ({ value: text(e) })))) },
+    ].filter((t) => t.groups.length),
+  };
+
+  // -- Space and size
+  const sizeGroup = (name, kind) => grouped(sizeList.filter((e) => e.path[0] === name), 0, tok(kind, number));
+  const size = {
+    tabs: [
+      { title: "Space", groups: sizeGroup("space", "space") },
+      { title: "Radius", groups: sizeGroup("radius", "radius") },
+      {
+        title: "Dimension",
+        groups: [
+          ...direct([
+            ...primitiveType.filter((e) => e.token.$type === "number").map(dimension),
+            ...primitiveType.filter((e) => e.token.$type === "fontWeight").map(dimension),
+            ...responsive.filter((e) => e.token.$type === "number" && e.path[0] !== "device-width").map(dimension),
+          ]),
+          ...grouped(sizeList.filter((e) => !["space", "radius"].includes(e.path[0])), 0, dimension),
+          ...grouped(typographyList.filter((e) => e.token.$type === "fontWeight"), 0, dimension),
+        ],
+      },
+      { title: "Device width", groups: direct(responsive.filter((e) => e.path[0] === "device-width").map(tok("size", number))) },
+    ].filter((t) => t.groups.length),
+  };
+
+  // -- Effects
+  const px = (n) => (n ? `${n}px` : "0");
+  const rgba = (c) => `rgba(${[c.r, c.g, c.b].map((n) => Math.round(n * 255)).join(", ")}, ${Math.round(c.a * 100) / 100})`;
+  const visible = (s) => (s.effects ?? []).filter((f) => f.visible !== false);
+  const shadowCss = (s) =>
+    visible(s)
+      .filter((f) => /SHADOW/.test(f.type))
+      .map((f) => `${f.type === "INNER_SHADOW" ? "inset " : ""}${px(f.offset.x)} ${px(f.offset.y)} ${px(f.radius)} ${px(f.spread ?? 0)} ${rgba(f.color)}`)
+      .join(", ");
+  const effectStyles = styles.filter((s) => s.type === "EFFECT" && !s.name.startsWith("."));
+  const isShadow = (s) => visible(s).some((f) => /SHADOW/.test(f.type));
+  const byNumber = (a, b) => a.name.localeCompare(b.name, "en", { numeric: true });
+  const shadow = (s) => ({
+    kind: "shadow",
+    name: styleName(s).at(-1),
+    description: s.description || "",
+    cssVar: `--${TOKEN_PREFIX}effects-shadows-${kebab(s.name)}`,
+    value: shadowCss(s),
+    shadow: shadowCss(s),
+  });
+  const blur = (s) => {
+    const f = visible(s).find((x) => /BLUR/.test(x.type));
+    const layer = f.type === "LAYER_BLUR";
+    return {
+      kind: "blur",
+      name: styleName(s).at(-1),
+      description: s.description || "",
+      cssVar: `--${TOKEN_PREFIX}effects-${layer ? "filter" : "backdrop-filter"}-${kebab(s.name)}`,
+      value: `${layer ? "layer" : "background"} ${f.radius}px`,
+      blur: { radius: f.radius, layer },
+    };
+  };
+  const effects = {
+    tabs: [
+      { title: "Shadow", groups: styleGroups([...effectStyles.filter(isShadow)].sort(byNumber), shadow) },
+      { title: "Blur", groups: styleGroups(effectStyles.filter((s) => !isShadow(s)), blur) },
+    ].filter((t) => t.groups.length),
+  };
+
+  // -- Strings
+  const string = tok("string", (e) => ({ value: text(e) }));
+  const strings = {
+    tabs: [
+      {
+        title: "",
+        groups: [
+          ...direct(responsive.filter((e) => e.token.$type !== "number").map(string)),
+          ...grouped(typographyList.filter((e) => e.token.$type !== "number" && e.token.$type !== "fontFamily" && e.token.$type !== "fontWeight"), 0, string),
+        ],
+      },
+    ].filter((t) => t.groups.length),
+  };
+
+  return { semantic, primitives, typography, size, effects, strings };
+}

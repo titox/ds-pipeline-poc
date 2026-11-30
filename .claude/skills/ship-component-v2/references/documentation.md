@@ -170,7 +170,7 @@ The site lives in `docs-site/` and is published at `https://titox.github.io/ds-p
 - one page per source: `docs/pages/<Name>.md` to `docs-site/docs/components/<slug>.mdx`, with the three tabs, opened by address with `?tab=usage`, `?tab=design` or `?tab=code`;
 - the illustrations: `docs/pages/img/<Name>/` copied to `docs-site/static/img/<Name>/`;
 - the status board on the Overview page: `docs-site/src/data/board.json`, built from the rows of `npm run status` and the `status` block of each page;
-- the Tokens page data: `docs-site/src/data/tokens.json`, from `scripts/tokens/tokens.json`.
+- the Tokens page data: `docs-site/src/data/tokens.json`, from `scripts/tokens/tokens.json` and `scripts/tokens/styles.json` (`tokenPage` in `scripts/lib/token-data.mjs`). The page has the sections, tabs, groups and tokens of the Tokens page in Supernova, in the same order: when a tab or a section is added to one site, add it to the other.
 
 The converter (`scripts/lib/doc-to-mdx.mjs`) reads the source through the same parser and the same shared rules (`scripts/lib/doc-rules.mjs`) as the Supernova converter, so the two sites hold the same data; `scripts/lib/parity.test.mjs` compares the data of both outputs on every page. The status block shows the chips and every row with its Detail text, on both.
 

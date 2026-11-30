@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { tokenData } from "./token-data.mjs";
+import { colourOf, tokenData, tokenPage } from "./token-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const NS = "com.figma.sds";
@@ -94,4 +94,82 @@ test("light and dark differ for the default background of the real file", () => 
   const bg = tokenData(real).semanticColours.find((c) => c.name === "background/default/default");
   assert.notEqual(bg.light, bg.dark);
   assert.match(bg.light, /^#[0-9a-f]{6,8}$/i);
+});
+
+// ---- tokenPage: the sections and tabs of the Tokens page -----------------------
+
+const styles = JSON.parse(fs.readFileSync(path.join(root, "scripts/tokens/styles.json"), "utf8"));
+const page = tokenPage(real, styles);
+const titles = (section) => page[section].tabs.map((t) => t.title);
+const tab = (section, name) => page[section].tabs.find((t) => t.title === name);
+const names = (t) => t.groups.flatMap((g) => g.tokens.map((k) => (g.name ? `${g.name}/${k.name}` : k.name)));
+
+test("colourOf splits a colour with transparency into its hex and its opacity", () => {
+  assert.deepEqual(colourOf("#0c0c0d0d"), { hex: "#0C0C0D", alpha: 0.05, css: "#0c0c0d0d", label: "#0C0C0D / 5%" });
+  assert.equal(colourOf("#ffffff").label, "#FFFFFF");
+});
+
+test("the page has the sections and tabs of the Tokens page in Supernova, in its order", () => {
+  assert.deepEqual(Object.keys(page), ["semantic", "primitives", "typography", "size", "effects", "strings"]);
+  assert.deepEqual(titles("semantic"), ["Background", "Text", "Border", "Icon"]);
+  assert.deepEqual(titles("primitives"), ["Brand", "Gray", "Slate", "Red", "Green", "Yellow", "Blue", "Pink", "Black", "White"]);
+  assert.deepEqual(titles("typography"), ["Text styles", "Font family", "Font size", "Font style"]);
+  assert.deepEqual(titles("size"), ["Space", "Radius", "Dimension", "Device width"]);
+  assert.deepEqual(titles("effects"), ["Shadow", "Blur"]);
+});
+
+test("every token of the token file is on the page exactly once", () => {
+  const vars = Object.values(page).flatMap((s) => s.tabs.flatMap((t) => t.groups.flatMap((g) => g.tokens.map((k) => k.cssVar))));
+  assert.equal(new Set(vars).size, vars.length, "no token is listed twice");
+  const all = tokenData(real);
+  const fromFile = [...all.semanticColours, ...all.ramps.flatMap((r) => r.steps), ...all.sizes, ...all.typography].map((t) => t.cssVar);
+  for (const v of fromFile) assert.ok(vars.includes(v), `${v} is missing from the page`);
+});
+
+test("a semantic colour shows both modes with the primitive each one points at", () => {
+  const t = tab("semantic", "Background").groups[0].tokens[0];
+  assert.equal(t.name, "Default");
+  assert.equal(t.light.label, "#FFFFFF (White/1000)");
+  assert.equal(t.dark.label, "#1E1E1E (Gray/900)");
+  assert.equal(t.cssVar, "--sds-color-background-default-default");
+});
+
+test("a numbered scale is in numeric order, and the focus role comes last", () => {
+  assert.deepEqual(names(tab("size", "Space")).slice(0, 4), ["Space/0", "Space/050", "Space/100", "Space/150"]);
+  assert.equal(tab("semantic", "Border").groups.at(-1).name, "Focus");
+  assert.deepEqual(tab("primitives", "Brand").groups[0].tokens.map((k) => k.name), ["100", "200", "300", "400", "500", "600", "700", "800", "900", "1000"]);
+});
+
+test("the opaque scales have a contrast grid, the transparency scales do not", () => {
+  assert.equal(tab("primitives", "Brand").grid, true);
+  assert.equal(tab("primitives", "Black").grid, false);
+});
+
+test("text styles resolve their variables, and Figma-internal styles are left out", () => {
+  const t = tab("typography", "Text styles");
+  assert.equal(t.groups[0].tokens[0].value, "72px / 120% Inter 700");
+  assert.equal(t.groups[0].tokens.find((k) => k.name === "Body Emphasis").font.italic, true);
+  assert.deepEqual(t.groups.map((g) => g.name), ["", "Single Line"]);
+  assert.ok(!names(t).some((n) => /utilities/i.test(n)));
+  const css = fs.readFileSync(path.join(root, "src/theme.css"), "utf8");
+  for (const k of t.groups.flatMap((g) => g.tokens)) assert.ok(css.includes(`${k.cssVar}:`), `${k.cssVar} is in theme.css`);
+});
+
+test("effects: shadows in numeric order with their CSS value, blurs with their kind", () => {
+  const shadow = tab("effects", "Shadow");
+  assert.deepEqual(shadow.groups.map((g) => g.name), ["Drop Shadow", "Inner Shadow"]);
+  assert.deepEqual(shadow.groups[0].tokens.map((k) => k.name), ["100", "200", "300", "400", "500", "600"]);
+  assert.equal(shadow.groups[0].tokens[0].value, "0 1px 4px 0 rgba(12, 12, 13, 0.05)");
+  assert.ok(shadow.groups[1].tokens[0].value.startsWith("inset "));
+  assert.deepEqual(tab("effects", "Blur").groups[0].tokens.map((k) => k.value), ["background 4px", "layer 4px", "background 4px"]);
+  const css = fs.readFileSync(path.join(root, "src/theme.css"), "utf8");
+  for (const k of page.effects.tabs.flatMap((t) => t.groups.flatMap((g) => g.tokens))) assert.ok(css.includes(`${k.cssVar}:`), `${k.cssVar} is in theme.css`);
+});
+
+test("a font weight has no unit, a size has pixels and names the token it points at", () => {
+  const dimension = tab("size", "Dimension").groups[0].tokens;
+  assert.equal(dimension.find((k) => k.name === "Weight Bold").value, "700");
+  assert.equal(dimension.find((k) => k.name === "Root Font Size").value, "16px (Scale 03)");
+  assert.equal(tab("size", "Device width").groups[0].tokens[0].value, "1200px");
+  assert.deepEqual(names(page.strings.tabs[0]), ["Device", "Body/Font Style Italic"]);
 });

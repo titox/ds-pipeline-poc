@@ -1,20 +1,44 @@
 ---
 title: Tokens
+description: All design tokens in the system, grouped by type.
 slug: /tokens
 sidebar_label: Tokens
 ---
 
 # Tokens
 
-<InPageTabs>
-  <InPageTab title="Colour">
-    <TokenSwatches />
-    <ColourRamps />
-  </InPageTab>
-  <InPageTab title="Size">
-    <TokenTable kind="size" />
-  </InPageTab>
-  <InPageTab title="Typography">
-    <TokenTable kind="typography" />
-  </InPageTab>
-</InPageTabs>
+All design tokens in the system, grouped by type.
+
+The values on this page are read from the Figma variables. They change here after each variable sync, with no manual edit.
+
+## Colour
+
+### Semantic colours
+
+Each semantic colour has a light and a dark value. The first swatch is SDS Light, the second is SDS Dark.
+
+<TokenSection name="semantic" />
+
+### Primitive colours
+
+Each scale runs from 100 to 1000. Black and White are transparency scales. The grid under each opaque scale shows the contrast between its steps.
+
+<TokenSection name="primitives" />
+
+## Typography
+
+The type scale and the numeric font weights are stored as dimension tokens. They are listed under Space and size, in the Dimension tab.
+
+<TokenSection name="typography" />
+
+## Space and size
+
+<TokenSection name="size" />
+
+## Effects
+
+<TokenSection name="effects" />
+
+## Strings
+
+<TokenSection name="strings" />

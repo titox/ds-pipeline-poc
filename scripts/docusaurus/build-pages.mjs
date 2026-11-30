@@ -15,7 +15,7 @@ import { pageHrefOf, slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
 import { boardRow } from "../lib/board.mjs";
 import { isPageSource, splitDrafts } from "../lib/drafts.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
-import { tokenData } from "../lib/token-data.mjs";
+import { tokenData, tokenPage } from "../lib/token-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const pagesDir = path.join(root, "docs/pages");
@@ -67,8 +67,11 @@ const dataDir = path.join(root, "docs-site/src/data");
 fs.mkdirSync(dataDir, { recursive: true });
 fs.writeFileSync(path.join(dataDir, "board.json"), JSON.stringify(board, null, 2) + "\n");
 
-// The Tokens page: the token file, with aliases resolved.
-const tokens = tokenData(JSON.parse(fs.readFileSync(path.join(root, "scripts/tokens/tokens.json"), "utf8")));
+// The Tokens page: the token file and the styles file, with aliases resolved,
+// laid out in the sections and tabs of the Tokens page in Supernova.
+const tokenFile = JSON.parse(fs.readFileSync(path.join(root, "scripts/tokens/tokens.json"), "utf8"));
+const styleFile = JSON.parse(fs.readFileSync(path.join(root, "scripts/tokens/styles.json"), "utf8"));
+const tokens = { ...tokenData(tokenFile), page: tokenPage(tokenFile, styleFile) };
 fs.writeFileSync(path.join(dataDir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
 
 fs.rmSync(imgOut, { recursive: true, force: true });

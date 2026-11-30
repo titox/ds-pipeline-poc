@@ -81,20 +81,49 @@ a:focus-visible, button:focus-visible, iframe:focus-visible, [role="tab"]:focus-
 .sds-contact__subtitle { font-size: 0.9rem; color: var(--ifm-color-emphasis-700); }
 .sds-changelog { width: 100%; display: table; }
 
-/* Tokens page: chrome only; the painted colours are set from the data. */
-.sds-tokens__group { margin-bottom: calc(var(--sds-gap) * 2); }
-.sds-tokens__heading { text-transform: capitalize; }
-.sds-tokens__list, .sds-ramp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.sds-token { display: grid; grid-template-columns: minmax(12rem, 1fr) 9rem 9rem; gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--sds-border); }
-.sds-token__names { display: grid; gap: 0.15rem; min-width: 0; }
-.sds-token__name { font-weight: 600; overflow-wrap: anywhere; }
-.sds-token__var { font-size: 0.8rem; overflow-wrap: anywhere; background: none; border: 0; padding: 0; color: var(--ifm-color-emphasis-700); }
-.sds-swatch { display: grid; gap: 0.25rem; }
-.sds-swatch__chip { display: block; height: 2.5rem; border: 1px solid var(--sds-border); border-radius: var(--sds-radius); overflow: hidden; background: repeating-conic-gradient(var(--ifm-color-emphasis-200) 0% 25%, var(--ifm-background-color) 0% 50%) 0 0 / 12px 12px; }
-.sds-swatch__paint { display: block; width: 100%; height: 100%; }
-.sds-swatch__value { font-size: 0.8rem; background: none; border: 0; padding: 0; }
-.sds-ramp { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--sds-gap); }
-.sds-ramp__step { display: grid; gap: 0.25rem; align-content: start; }
-.sds-tokentable { display: table; width: 100%; }
-.sds-tokentable th[scope="row"] { font-weight: 600; text-align: left; }
-@media (max-width: 700px) { .sds-token { grid-template-columns: 1fr 1fr; } .sds-token__names { grid-column: 1 / -1; } }
+/* Tokens page: chrome only; the painted colours, sizes and shadows are set from the data. */
+.sds-tk-group { margin-bottom: calc(var(--sds-gap) * 1.5); }
+.sds-tk-group__name { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--ifm-color-emphasis-700); }
+.sds-tk-list { list-style: none; margin: 0; padding: 0; }
+.sds-tk { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--sds-border); }
+.sds-tk--string { grid-template-columns: minmax(0, 1fr); }
+.sds-tk--string .sds-tk__preview { display: none; }
+.sds-tk__preview { min-width: 0; display: flex; align-items: center; }
+.sds-tk__text { display: grid; gap: 0.15rem; min-width: 0; }
+.sds-tk__name { font-weight: 600; }
+.sds-tk__description, .sds-tk__value { font-size: 0.85rem; color: var(--ifm-color-emphasis-700); overflow-wrap: anywhere; }
+.sds-tk__var { font-size: 0.8rem; overflow-wrap: anywhere; background: none; border: 0; padding: 0; color: var(--ifm-color-emphasis-700); }
+.sds-tk__swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
+.sds-swatch { display: grid; gap: 0.25rem; min-width: 0; }
+.sds-swatch__value { font-size: 0.7rem; color: var(--ifm-color-emphasis-700); overflow-wrap: anywhere; }
+.sds-paint { display: block; height: 2.75rem; border: 1px solid var(--sds-border); border-radius: var(--sds-radius); overflow: hidden; background: repeating-conic-gradient(var(--ifm-color-emphasis-200) 0% 25%, var(--ifm-background-color) 0% 50%) 0 0 / 12px 12px; }
+.sds-paint__fill { display: block; width: 100%; height: 100%; }
+.sds-tk__sample { font-size: 2rem; line-height: 1.1; white-space: nowrap; }
+.sds-tk__bar-track { display: block; width: 100%; padding: 0.75rem 0; }
+.sds-tk__bar { display: block; height: 0.75rem; min-width: 1px; background: var(--ifm-color-primary); border-radius: 2px; }
+.sds-tk__bar--negative { background: repeating-linear-gradient(135deg, var(--ifm-color-primary) 0 4px, transparent 4px 8px); outline: 1px solid var(--ifm-color-primary); }
+.sds-tk__box { display: block; width: 4.5rem; height: 3.5rem; border: 1px solid var(--ifm-color-emphasis-500); background: var(--ifm-color-emphasis-100); }
+.sds-tk__box--shadow { border: 0; background: #fff; margin: 0.9rem 1.25rem; border-radius: 4px; }
+/* A shadow is a dark colour: it is always shown on a light ground, in the dark theme too. */
+.sds-tk--shadow .sds-tk__preview { background: #f5f5f5; border-radius: var(--sds-radius); justify-content: center; }
+.sds-tk__blur { position: relative; display: grid; place-items: center; width: 4.5rem; height: 3.5rem; border: 1px solid var(--sds-border); border-radius: 4px; overflow: hidden; }
+.sds-tk__blur-text { font-size: 1.5rem; font-weight: 700; }
+.sds-tk__blur-pane { position: absolute; inset: 0; background: color-mix(in srgb, var(--ifm-background-color) 30%, transparent); }
+.sds-ramp { list-style: none; margin: 0 0 var(--sds-gap); padding: 0; border: 1px solid var(--sds-border); border-radius: var(--sds-radius); overflow: hidden; background: repeating-conic-gradient(var(--ifm-color-emphasis-200) 0% 25%, var(--ifm-background-color) 0% 50%) 0 0 / 12px 12px; }
+.sds-ramp > .sds-ramp__step { position: relative; margin: 0; }
+.sds-ramp__paint { position: absolute; inset: 0; }
+.sds-ramp__text { position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: baseline; padding: 0.6rem 0.9rem; font-size: 0.85rem; }
+.sds-ramp__text--light { color: #fff; }
+.sds-ramp__text--dark { color: #000; }
+.sds-ramp__name { font-weight: 600; }
+.sds-ramp__var { background: none; border: 0; padding: 0; color: inherit; font-size: 0.8rem; overflow-wrap: anywhere; }
+.sds-grid__scroll { overflow-x: auto; margin-bottom: var(--sds-gap); }
+.sds-grid { display: table; width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+.sds-grid__caption { caption-side: bottom; text-align: left; padding-top: 0.5rem; font-size: 0.8rem; color: var(--ifm-color-emphasis-700); }
+.sds-grid th, .sds-grid td { border: 1px solid var(--sds-border); padding: 0.4rem; text-align: center; white-space: nowrap; }
+.sds-grid tr { background: none; }
+.sds-grid th[scope="row"] { text-align: left; font-weight: 600; background: var(--ifm-background-color); }
+.sds-grid__hex { display: block; font-weight: 400; color: var(--ifm-color-emphasis-700); }
+.sds-grid__ratio { display: block; font-weight: 600; }
+.sds-grid__level { display: inline-block; margin-top: 0.15rem; padding: 0 0.3rem; border-radius: 3px; background: #0b5d2a; color: #fff; font-weight: 600; }
+@media (max-width: 700px) { .sds-tk { grid-template-columns: 1fr; gap: 0.5rem; } .sds-ramp__text { grid-template-columns: 3rem 1fr; } .sds-ramp__var { display: none; } }
