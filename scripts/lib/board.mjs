@@ -21,6 +21,9 @@ const pageCodeConnect = (doc) => {
   return row?.status.trim() || null;
 };
 
+// The rows in the order Supernova lists its components: by name.
+export const boardOrder = (rows) => [...rows].sort((a, b) => a.name.localeCompare(b.name, "en"));
+
 // A draft page (drafts.mjs) exists but is not published: its row has no link,
 // and Documentation is Pending (written, waiting for the designer's approval).
 export function boardRow(row, doc) {
@@ -31,6 +34,8 @@ export function boardRow(row, doc) {
     review: reviewStatus(row.review),
     codeConnect: (doc && pageCodeConnect(doc)) ?? (row.codeConnect ? "Pending" : "Missing"),
     documentation: !doc ? "Missing" : isDraft(doc) ? "Pending" : "Ready",
-    audit: row.audit,
+    // The score alone ("97" for "97% (v3)"): the column is "Design audit (%)", a
+    // number in Supernova, and both sites show the same value.
+    audit: String(row.audit).match(/\d+/)?.[0] ?? String(row.audit),
   };
 }
