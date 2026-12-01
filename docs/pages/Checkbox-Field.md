@@ -1,7 +1,7 @@
 ---
 component: Checkbox Field
 figmaNode: "9762:1441"
-storybook: sds-primitives-inputs--story-checkbox-field
+storybook: sds-primitives-inputs-checkbox--story-checkbox-field
 source: src/ui/primitives/Checkbox/Checkbox.tsx
 summary: Checkbox Field lets a person turn one option on or off.
 updated: 2026-11-25
@@ -52,7 +52,7 @@ It lets people turn a single option on or off, or show a mixed selection, with s
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Figma | Checkbox Field | Figma component set | Node 9762:1441 in the Figma file |
-| Storybook | Checkbox Field | Storybook | Story `sds-primitives-inputs--story-checkbox-field` |
+| Storybook | Checkbox Field | Storybook | Story `sds-primitives-inputs-checkbox--story-checkbox-field` |
 | Code | Checkbox.tsx | Source code | `src/ui/primitives/Checkbox/Checkbox.tsx` |
 
 ### When to use it
@@ -189,7 +189,7 @@ import { CheckboxField } from "primitives";
 ```
 
 <!-- block: storybook -->
-sds-primitives-inputs--story-checkbox-field
+sds-primitives-inputs-checkbox--story-checkbox-field
 
 ### Props
 

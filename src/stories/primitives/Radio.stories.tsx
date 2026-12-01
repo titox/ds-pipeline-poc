@@ -5,7 +5,7 @@ import { Radio, RadioField, RadioGroup } from "primitives";
 
 const meta: Meta<typeof Radio> = {
   component: Radio,
-  title: "SDS Primitives/Inputs",
+  title: "SDS Primitives/Inputs/Radio",
   parameters: { layout: "centered" },
 };
 export default meta;

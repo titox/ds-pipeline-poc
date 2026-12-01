@@ -1,7 +1,7 @@
 ---
 component: Switch Field
 figmaNode: "9762:1902"
-storybook: sds-primitives-inputs--story-switch-field
+storybook: sds-primitives-inputs-switch--story-switch-field
 source: src/ui/primitives/Switch/Switch.tsx
 summary: Switch Field turns a single setting on or off, and the change applies straight away.
 updated: 2026-11-29
@@ -52,7 +52,7 @@ It lets a person turn a single setting on or off. The switch sits in a row with 
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Figma | Switch Field | Figma component set | Node 9762:1902 in the Figma file |
-| Storybook | Switch Field | Storybook | Story `sds-primitives-inputs--story-switch-field` |
+| Storybook | Switch Field | Storybook | Story `sds-primitives-inputs-switch--story-switch-field` |
 | Code | Switch.tsx | Source code | `src/ui/primitives/Switch/Switch.tsx` |
 
 ### When to use it
@@ -182,7 +182,7 @@ import { SwitchField } from "primitives";
 ```
 
 <!-- block: storybook -->
-sds-primitives-inputs--story-switch-field
+sds-primitives-inputs-switch--story-switch-field
 
 ### Props
 

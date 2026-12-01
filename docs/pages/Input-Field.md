@@ -1,7 +1,7 @@
 ---
 component: Input Field
 figmaNode: "2136:2263"
-storybook: sds-primitives-inputs--story-input-field
+storybook: sds-primitives-inputs-input--story-input-field
 source: src/ui/primitives/Input/Input.tsx
 summary: Input Field lets a person type one line of free text.
 updated: 2026-11-25
@@ -56,7 +56,7 @@ The label says what to enter, the description gives extra help and the error mes
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Figma | Input Field | Figma component set | Node 2136:2263 in the Figma file |
-| Storybook | Input Field | Storybook | Story `sds-primitives-inputs--story-input-field` |
+| Storybook | Input Field | Storybook | Story `sds-primitives-inputs-input--story-input-field` |
 | Code | Input.tsx | Source code | `src/ui/primitives/Input/Input.tsx` |
 
 ### When to use it
@@ -192,7 +192,7 @@ import { InputField } from "primitives";
 ```
 
 <!-- block: storybook -->
-sds-primitives-inputs--story-input-field
+sds-primitives-inputs-input--story-input-field
 
 ### Props
 

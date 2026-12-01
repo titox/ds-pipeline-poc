@@ -5,7 +5,7 @@ import React from "react";
 
 const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
-  title: "SDS Primitives/Inputs",
+  title: "SDS Primitives/Inputs/Checkbox",
   parameters: { layout: "centered" },
 };
 export default meta;

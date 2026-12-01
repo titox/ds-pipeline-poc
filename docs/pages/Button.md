@@ -1,7 +1,7 @@
 ---
 component: Button
 figmaNode: "4185:3778"
-storybook: sds-primitives-buttons--story-button
+storybook: sds-primitives-buttons-button--story-button
 source: src/ui/primitives/Button/Button.tsx
 summary: Button triggers an action or submits a form.
 updated: 2026-11-30
@@ -50,7 +50,7 @@ Primary carries the brand fill for the main action. Neutral uses a grey surface 
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Figma | Button | Figma component set | Node 4185:3778 in the Figma file |
-| Storybook | Button | Storybook | Story `sds-primitives-buttons--story-button` |
+| Storybook | Button | Storybook | Story `sds-primitives-buttons-button--story-button` |
 | Code | Button.tsx | Source code | `src/ui/primitives/Button/Button.tsx` |
 
 ### When to use it
@@ -195,7 +195,7 @@ import { IconArrowLeft } from "icons";
 ```
 
 <!-- block: storybook -->
-sds-primitives-buttons--story-button
+sds-primitives-buttons-button--story-button
 
 ### Props
 

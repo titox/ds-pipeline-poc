@@ -1,7 +1,7 @@
 ---
 component: Radio Field
 figmaNode: "9762:1412"
-storybook: sds-primitives-inputs--story-radio-field
+storybook: sds-primitives-inputs-radio--story-radio-field
 source: src/ui/primitives/Radio/Radio.tsx
 summary: Radio Field is one option in a set where only one can be picked.
 updated: 2026-11-29
@@ -52,7 +52,7 @@ It lets a person pick one option from a set of mutually exclusive choices. Each 
 | Logo | Title | Subtitle | Target |
 |---|---|---|---|
 | Figma | Radio Field | Figma component set | Node 9762:1412 in the Figma file |
-| Storybook | Radio Field | Storybook | Story `sds-primitives-inputs--story-radio-field` |
+| Storybook | Radio Field | Storybook | Story `sds-primitives-inputs-radio--story-radio-field` |
 | Code | Radio.tsx | Source code | `src/ui/primitives/Radio/Radio.tsx` |
 
 ### When to use it
@@ -187,7 +187,7 @@ import { RadioField, RadioGroup } from "primitives";
 ```
 
 <!-- block: storybook -->
-sds-primitives-inputs--story-radio-field
+sds-primitives-inputs-radio--story-radio-field
 
 ### Props
 

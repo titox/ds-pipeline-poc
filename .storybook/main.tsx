@@ -1,6 +1,6 @@
 // This file has been automatically migrated to valid ESM format by Storybook.
-import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
+import { fileURLToPath } from "node:url";
 import path, { dirname } from "path";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,7 +12,11 @@ const config: StorybookConfig = {
     "../src/stories/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
 
-  addons: ["@storybook/addon-links", "@storybook/addon-mcp", "@storybook/addon-docs"],
+  addons: [
+    "@storybook/addon-links",
+    "@storybook/addon-mcp",
+    "@storybook/addon-docs",
+  ],
 
   framework: {
     name: "@storybook/react-vite",
@@ -42,5 +46,6 @@ const config: StorybookConfig = {
   typescript: {
     reactDocgen: "react-docgen-typescript",
   },
+  storySorts: [{ order: ["SDS", "*", "Plugins"] }],
 };
 export default config;

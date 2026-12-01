@@ -4,7 +4,7 @@ import React from "react";
 
 const meta: Meta<typeof InputField> = {
   component: InputField,
-  title: "SDS Primitives/Inputs",
+  title: "SDS Primitives/Inputs/Input",
   parameters: { layout: "centered" },
 };
 export default meta;

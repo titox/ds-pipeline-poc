@@ -14,7 +14,7 @@ Contents: 1. The neutral source file. 2. Page template. 3. Blocks. 4. Editable p
 ---
 component: Input Field
 figmaNode: "2136:2263"
-storybook: sds-primitives-inputs--input-field
+storybook: sds-primitives-inputs-input--story-input-field
 source: src/ui/primitives/Input/Input.tsx
 summary: One sentence shown under the page title.
 updated: 2026-11-25
