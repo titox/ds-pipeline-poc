@@ -16,7 +16,8 @@
     "single": "my-installation-prototype-2026-12-02-09-33.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
-    "prdFile": "prd.md"
+    "prdFile": "prd.md",
+    "figmaUrl": "https://www.figma.com/design/gwyP2Joc5x7i5ycytaxuqb/Prototypes?node-id=8-11328"
   },
   {
     "slug": "customer-app",
@@ -32,7 +33,8 @@
     "single": "customer-app-prototype-2026-12-02-09-17.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
-    "prdFile": "customer-app-prototype-prd.md"
+    "prdFile": "customer-app-prototype-prd.md",
+    "figmaUrl": "https://www.figma.com/design/gwyP2Joc5x7i5ycytaxuqb/Prototypes?node-id=6-5805"
   },
   {
     "slug": "contact-form",
@@ -51,6 +53,7 @@
     "single": "contact-form-prototype-2026-12-01-17-07.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
-    "prdFile": "prd.md"
+    "prdFile": "prd.md",
+    "figmaUrl": "https://www.figma.com/design/gwyP2Joc5x7i5ycytaxuqb/Prototypes?node-id=4-3805"
   }
 ]
