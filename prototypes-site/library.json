@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "my-installation",
+    "title": "My installation",
+    "prototype": "my-installation",
+    "created": "2026-12-01T10:25:02.474Z",
+    "updated": "2026-12-02T08:33:49.558Z",
+    "status": "built",
+    "devices": [
+      "iphone",
+      "ipad-portrait",
+      "ipad-landscape",
+      "desktop"
+    ],
+    "screens": 3,
+    "single": "my-installation-prototype-2026-12-02-09-33.html",
+    "report": "general-report.html",
+    "pdf": "general-report.pdf",
+    "prdFile": "prd.md"
+  },
+  {
+    "slug": "customer-app",
+    "title": "Customer app prototype",
+    "prototype": "customer-app",
+    "created": "2026-11-30T12:00:00.000Z",
+    "updated": "2026-12-02T08:17:08.134Z",
+    "status": "built",
+    "devices": [
+      "iphone"
+    ],
+    "screens": 5,
+    "single": "customer-app-prototype-2026-12-02-09-17.html",
+    "report": "general-report.html",
+    "pdf": "general-report.pdf",
+    "prdFile": "customer-app-prototype-prd.md"
+  },
+  {
+    "slug": "contact-form",
+    "title": "Contact form",
+    "prototype": "contact-form",
+    "created": "2026-12-01T14:48:33.300Z",
+    "updated": "2026-12-01T16:07:28.146Z",
+    "status": "built",
+    "devices": [
+      "iphone",
+      "ipad-portrait",
+      "ipad-landscape",
+      "desktop"
+    ],
+    "screens": 6,
+    "single": "contact-form-prototype-2026-12-01-17-07.html",
+    "report": "general-report.html",
+    "pdf": "general-report.pdf",
+    "prdFile": "prd.md"
+  }
+]
