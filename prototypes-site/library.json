@@ -13,7 +13,7 @@
       "desktop"
     ],
     "screens": 6,
-    "single": "contact-form-prototype-2026-12-02-22-12.html",
+    "single": "contact-form-prototype-2026-12-02-22-31.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
     "prdFile": "prd.md",
@@ -23,7 +23,7 @@
         "n": 1,
         "date": "2026-12-01T16:07:28.146Z",
         "note": "First build",
-        "single": "contact-form-prototype-2026-12-02-22-12.html",
+        "single": "contact-form-prototype-2026-12-02-22-31.html",
         "pdf": "general-report.pdf",
         "stamps": [
           "2026-12-02 22.03",
@@ -52,7 +52,7 @@
       "desktop"
     ],
     "screens": 3,
-    "single": "my-installation-prototype-2026-12-02-22-12.html",
+    "single": "my-installation-prototype-2026-12-02-22-31.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
     "prdFile": "prd.md",
@@ -62,7 +62,7 @@
         "n": 4,
         "date": "2026-12-02T20:20:41.625Z",
         "note": "Action links on the installation screen are blue",
-        "single": "my-installation-prototype-2026-12-02-22-12.html",
+        "single": "my-installation-prototype-2026-12-02-22-31.html",
         "pdf": "general-report.pdf",
         "stamps": [
           "2026-12-02 22.03",
@@ -118,7 +118,7 @@
       "iphone"
     ],
     "screens": 5,
-    "single": "customer-app-prototype-2026-12-02-22-12.html",
+    "single": "customer-app-prototype-2026-12-02-22-31.html",
     "report": "general-report.html",
     "pdf": "general-report.pdf",
     "prdFile": "customer-app-prototype-prd.md",
@@ -128,7 +128,7 @@
         "n": 1,
         "date": "2026-12-02T08:17:08.134Z",
         "note": "First build",
-        "single": "customer-app-prototype-2026-12-02-22-12.html",
+        "single": "customer-app-prototype-2026-12-02-22-31.html",
         "pdf": "general-report.pdf",
         "stamps": [
           "2026-12-02 22.03",
