@@ -16,7 +16,7 @@ Select a step in the diagram above to see what happens in it, who owns it and wh
 |---|---|---|---|---|
 | 1. Planning | Work starts in the backlog: a new component, or a change to an existing one. The backlog can be Jira or any other project management tool. | Product owner | None | A backlog item |
 | 2. Design | A component is created or changed in Figma, using shared colour and size tokens instead of loose values. | Designer | The RubyLint audit in step 3 | A Figma component with all its states |
-| 3. Audit and hand-off | RubyLint audits the component for tokens, states, accessibility and naming, and generates the specification and the first draft of the documentation (the Usage and Design parts, which need no code). The do and don't illustrations and the anatomy diagram are then generated automatically in Figma from that draft. The Jira story carries the JSON contract, the Markdown and the images. | Designer | The plugin audits the design. The designer reviews the first documentation draft and the generated images. | Markdown specification, a JSON contract, illustrations, a Jira story and an unpublished documentation draft |
+| 3. Audit and hand-off | RubyLint audits the component for tokens, states, accessibility and naming, and generates the specification and the first draft of the documentation (the Usage and Design parts, which need no code). The designer then makes the do and don't illustrations and the anatomy diagram in the plugin, from that draft, and they are exported with the specification. The skill reads them from the export. The Jira story carries the JSON contract, the Markdown and the images. | Designer | The plugin audits the design. The designer reviews the first documentation draft and the images made in the plugin. | Markdown specification, a JSON contract, illustrations, a Jira story and an unpublished documentation draft |
 | 4. Build | The React component is written to match the specification and the existing code style. Tokens come from Figma and Code Connect links the code to the design. | Development team (in this PoC we do it ourselves, for the demo only) | Automated checks | A pull request in the component library |
 | 5. Check and review | Automated checks run. A developer reviews the code and the designer checks the built component against Figma, both on the pull request. The merge releases a new library version and rebuilds Storybook. | Development team for the code, designer for the design check | Code review and design check, both required before the merge | A new library version and a live Storybook page |
 | 6. Source of truth | The code part of the documentation is written from the released library and Storybook. The complete page is then approved and published. Supernova keeps the official record of tokens and components. | Design system team | The design system lead approves the draft before it is published | Published documentation that matches the released code |
@@ -34,8 +34,8 @@ Agreed with the stakeholders on 26 November 2026. The table above is the short v
 | 1 | The component is created or changed in Figma. | None | Designer | Person | Same |
 | 2 | The design is audited with RubyLint and the designer fixes what it flags. | **Design audit.** The plugin scores tokens, states, accessibility and naming. | Designer | Person, with the plugin | Same |
 | 3 | The plugin generates the Markdown specification, the JSON contract and the first documentation draft. | None | Designer | Plugin | Same |
-| 4 | The do and don't illustrations and the anatomy diagram are generated in Figma, on the page `Docs / <Component name>`, and exported as images. The do and don't pairs come from the generated documentation, so this step cannot run before step 3. | None | Designer | Automated | The assistant does it, without asking, on that page only |
-| 5 | The designer reviews the first draft and the generated images together. | **Draft and image review.** The designer reads the draft and looks at every image, before the Jira story. | Designer | Person | Same |
+| 4 | The designer makes the do and don't illustrations and the anatomy diagram in the RubyLint plugin, on the page `Docs / <Component name>`, and exports them with the JSON contract. The plugin proposes the do and don't pairs from the generated documentation, so this step cannot run before step 3. | None | Designer | Person, with the plugin | Same. The skill reads them from the export and exports the images. It never draws them |
+| 5 | The designer reviews the first draft and the images made in the plugin together. | **Draft and image review.** The designer reads the draft and looks at every image, before the Jira story. | Designer | Person | Same |
 | 6 | A daily process detects the change in Figma and creates a Jira story. The story carries the specification: the JSON contract, the Markdown and the images. | None | Design system team owns the content, development team owns the story | Automated | A hand-off folder with the three parts, attached to the story by hand; no Jira connection |
 | 7 | The design part of the documentation is drafted in Supernova or Docusaurus: the Usage and Design tabs, with the illustrations. Everything in it comes from Figma and the specification. It stays unpublished. | None | Design system team | Assistant, then person | See the note below the table |
 | 8 | The team prioritises the story. | None | Development team | Person | Not shown |
@@ -55,13 +55,13 @@ The documentation is written in two parts, because each part needs different thi
 
 | Part | Needs | Written | Who |
 |---|---|---|---|
-| Illustrations: do and don't frames, anatomy diagram | The Figma component and the first draft from the plugin | Generated automatically after the plugin runs (step 4), reviewed by the designer (step 5) | Designer |
+| Illustrations: do and don't frames, anatomy diagram | The Figma component and the first draft from the plugin | Made in the plugin after the first draft (step 4), reviewed by the designer (step 5) | Designer |
 | Usage and Design tabs | Figma and the specification | Before the build (step 7) | Design system team |
 | Code and accessibility tab | The released library and the published Storybook | After the merge (step 11) | Design system team, facts confirmed by the development team |
 
 The developers can read the Usage and Design draft while they build. The page is published after step 11, so it goes live shortly after the library version, not at the same moment. If the pull request had a preview build of Storybook, the code part could be written before the merge and both would go live together.
 
-The illustrations belong to the design side and are not part of the development team's flow. Nobody draws them by hand: the designer does not know the do and don't pairs until the plugin has generated the documentation, so the frames are generated from that text and the designer only reviews them. The images travel to the developers on the Jira story, with the JSON contract and the Markdown.
+The illustrations belong to the design side and are not part of the development team's flow. The designer makes them in the RubyLint plugin during the audit step. The plugin proposes the do and don't pairs from the documentation it has generated, and the designer edits them and builds the frames. They arrive with the JSON export, and the skill only reads them. The images travel to the developers on the Jira story, with the JSON contract and the Markdown.
 
 ### Review workflow in each documentation tool
 
@@ -107,7 +107,7 @@ The illustrations belong to the design side and are not part of the development 
 - **The Figma file belongs to the designer.** Nothing is changed in Figma without a clear yes for that specific change.
 - **Each step has one owner.** Design, audit, specification and documentation belong to the design system side. Building and releasing the code belong to the development teams. The PoC writes the code only so the demo can show the whole path.
 - **Documentation is written in two parts.** Usage and Design are drafted before the build, from Figma. The code part is added after the merge, from the released library and Storybook. Then the page is published.
-- **Illustrations are generated, then reviewed.** The do and don't frames and the anatomy diagram are generated in Figma after the plugin has produced the documentation, because the pairs come from that text. The designer reviews them. Developers do not make them.
+- **Illustrations are made in the Figma step.** The designer makes the do and don't frames and the anatomy diagram in the RubyLint plugin, after it has produced the documentation, because the pairs come from that text. They arrive with the export. Developers do not make them, and the run never draws them.
 - **The Jira story carries three things.** The JSON contract, the Markdown and the images.
 - **Two people check the documentation.** The designer who made the component reviews the first draft. The design system lead approves the draft before it is published.
 - **The designer checks the built component on the pull request.** Problems are found before a library version is released, not after.
@@ -487,8 +487,8 @@ A Figma plugin that audits components (tokens, states, accessibility, naming) an
 | Contract check | Script in CI comparing RubyLint JSON to code | Otherwise "tested" only means "it renders" |
 | Ownership | Design system side owns design, audit, specification and documentation; development teams own the code | Asked for by the stakeholders on 26 November 2026; the PoC builds the code for the demo only |
 | Documentation timing | Usage and Design drafted before the build; code part added after the merge; then published | The code part needs the released code and Storybook |
-| Illustrations | Generated automatically in Figma after the plugin export, reviewed by the designer | The do and don't pairs are only known once the documentation is generated |
-| Figma permission for illustrations | Standing yes for the page `Docs / <Component name>` only | Lets the step run without a stop; every other change in Figma still needs a yes |
+| Illustrations | Made by the designer in the RubyLint plugin during the audit step, and exported with the JSON contract | Decided on 30 November 2026: the images are made in the Figma step, and development never draws them |
+| Figma permission for illustrations | None. The assistant does not write to Figma for illustrations | The permission for the page `Docs / <Component name>`, given on 26 November 2026, ended on 30 November 2026 |
 | Jira hand-off | JSON contract, Markdown and PNG images, as one folder per component | The developers get the whole specification in one place |
 | Documentation review | Designer reviews the first draft, design system lead approves before publishing | Two pairs of eyes, the second one independent |
 | Design check of the code | Designer approves on the library pull request | Found before a version is released |

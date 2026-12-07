@@ -59,7 +59,7 @@ const LANES: Lane[] = [
     id: "audit",
     title: "Audit and hand-off",
     status: "progress",
-    what: "RubyLint audits the component for tokens, states, accessibility and naming, then generates the specification and the first draft of the documentation. The do and don't illustrations and the anatomy diagram are generated automatically from that draft. The designer owns this step and reviews the draft and the images. The Jira story carries the JSON contract, the Markdown and the images.",
+    what: "RubyLint audits the component for tokens, states, accessibility and naming, then generates the specification and the first draft of the documentation. The designer then makes the do and don't illustrations and the anatomy diagram in the plugin, from that draft. The designer owns this step and reviews the draft and the images. The skill reads the illustrations from the export. The Jira story carries the JSON contract, the Markdown and the images.",
     output: "Markdown documentation, a JSON contract, illustrations and a Jira ticket",
     note: "RubyLint runs by hand in Figma and has to be run again after the new states. The ticket is pasted into Jira by hand.",
   },
