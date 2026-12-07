@@ -92,3 +92,15 @@ test("refuses a file name with a folder in it", { skip: !hasZip && "zip or unzip
   assert.match(r.stderr, /unsafe or wrong file name for 900:101/);
   assert.equal(fs.existsSync(path.join(pages, "img", "Sample-Field")), false);
 });
+
+test("a time in an alt text is not taken for a frame id", { skip: !hasZip && "zip or unzip is missing" }, () => {
+  const { dir, pages, zip } = setup([
+    ["900:101", "Do / One", "do-one.png"],
+    ["900:102", "Don't / One", "dont-one.png"],
+    ["900:103", "Anatomy / Sample Field", "anatomy-sample-field.png"],
+  ]);
+  const file = path.join(pages, "Sample-Field.illustrations.md");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8") + "\n## Images\n\n| Node | Alt |\n|---|---|\n| 900:101 | An alarm set for 10:30 |\n");
+  const r = run([zip, "docs/pages/Sample-Field.illustrations.md"], dir);
+  assert.equal(r.status, 0, r.stderr);
+});

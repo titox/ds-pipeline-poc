@@ -12,6 +12,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { listFrameIds } from "../../../../scripts/lib/illustration-ids.mjs";
 
 const [zip, src] = process.argv.slice(2);
 if (!zip || !src) {
@@ -20,15 +21,9 @@ if (!zip || !src) {
 }
 const name = path.basename(src, ".md").replace(/\.illustrations$/, "");
 const dir = path.dirname(src);
-const ID = /\b\d{1,6}:\d{1,7}\b/g;
 
-// Frame ids: in table rows and after "Figma frame"; ids in prose (the section) are not frames
-const text = fs.readFileSync(src, "utf8");
-const needed = new Set();
-for (const line of text.split("\n")) {
-  if (line.startsWith("|")) for (const id of line.match(ID) || []) needed.add(id);
-  for (const m of line.matchAll(/Figma frames? ((?:\d{1,6}:\d{1,7}(?:,\s*)?)+)/g)) for (const id of m[1].match(ID) || []) needed.add(id);
-}
+// Frame ids: the same three places export-illustrations.mjs reads (listFrameIds)
+const needed = new Set(listFrameIds(fs.readFileSync(src, "utf8")));
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rubylint-images-"));
 const unzip = spawnSync("unzip", ["-o", "-q", zip, "-d", tmp], { encoding: "utf8" });
