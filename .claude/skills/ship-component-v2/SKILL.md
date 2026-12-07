@@ -1,11 +1,11 @@
 ---
 name: ship-component-v2
-description: The pilot version of ship-component for RubyLint 3 exports (contract version 3), with AI handoff and code syntax steps and a pilot mode. Use it only when the designer names "v2", "RubyLint 3" or "the pilot". For everything else the original ship-component skill applies.
+description: The pilot version of ship-component for RubyLint 3 and RubyLint Local exports (contract version 3), with AI handoff, AI text (RubyLint Local) and code syntax steps and a pilot mode. Use it only when the designer names "v2", "RubyLint 3" or "the pilot". For everything else the original ship-component skill applies.
 ---
 
 # Ship a component (version 2, pilot)
 
-What differs from version 1: contract version 3, an AI handoff step (4-handoff), a code syntax step (4-syntax) and a pilot mode.
+What differs from version 1: contract version 3, an AI handoff step (4-handoff), a code syntax step (4-syntax) and a pilot mode. On the company branch (`company-edition`) the plugin is `💎 RubyLint Local`, which has no AI key, so the AI text is written in this session (step 3b).
 
 This skill packages the workflow in `docs/PROCESS.md` ("Workflow: a component is created or updated in Figma") so every component goes through the same steps, in the same order, with the same stops. The designer is not a developer: they judge the result in Storybook and in the documentation preview, not in the code.
 
@@ -38,7 +38,7 @@ These exist because each one was a decision the designer made. Breaking one cost
 
 - **Figma is changed only after a separate yes.** Say exactly what will change and where, then wait. Reading Figma needs no permission. One yes covers one change. One standing exception, given by the designer on 26 November 2026: creating and updating illustration frames on the page `Docs / <Component name>` needs no yes. It covers that page only. It does not cover the component, its variants, variables, descriptions or any other page. Every description or annotation write uses `figma_set_description` and `figma_set_annotations` (enable `components`, `docs`) in place of `figma_execute`. The yes per change still applies.
 - **Supernova only.** **Writes to Supernova cost credits.** Every `sn_admin_write` costs 3 or 5. State the estimated cost and offer the route through the Supernova app before the first write of a run. Publishing the site stays with the designer.
-- **The audit is manual.** The designer runs `💎 RubyLint 3` in the Figma plugin and exports by hand. Exports from RubyLint 2 are not accepted. Do not run `npm run rubylint`.
+- **The audit is manual.** The designer runs `💎 RubyLint Local` (or `💎 RubyLint 3`) in the Figma plugin and exports by hand. Exports from RubyLint 2 are not accepted. Do not run `npm run rubylint`.
 - **Code syntax is written by the designer.** The skill never calls `apply-code-syntax` or writes `codeSyntax` through the bridge. It only says whether the button is safe.
 - **Documentation text has a source.** Every sentence comes from Figma (description, properties, variables), the code, or the review scorecard. No guidance from general knowledge. If something useful has no source, list it for the designer as a suggestion; do not put it in the page.
 - **Design problems go back to design.** If the code matches Figma and Figma itself is wrong (low contrast, a missing state), report it. Do not change the look in code.
@@ -108,6 +108,13 @@ In pilot mode:
 3. Do the check of step 3a on the new JSON export first. Only when it passes, copy the new exports into `docs/components/` as `<Name>.contract.json`, `<Name>.md` and `<Name>.jira.md`.
 
 3a. **Contract version.** Read `contractVersion` in the JSON export file, before anything is copied (or in the existing contract when no new export comes). If it is not `3`, copy nothing and stop: "This contract was exported with RubyLint 2. Export it again with RubyLint 3, or use the ship-component skill."
+
+3b. **AI text (RubyLint Local).** Runs on `docs/components/<Name>.contract.json` right after step 3 copies it. RubyLint Local has no AI key, so its JSON export carries `aiRequest`: the exact prompt RubyLint 3 would send to Claude, and an empty `answer`. If there is no `aiRequest` (a RubyLint 3 export), skip this step without a word. If `answer` is already filled, say when and by whom (`answeredAt`, `answeredBy`) and go on.
+   1. Answer `aiRequest.prompt` in this session, following its rules: JSON only, in the format the prompt gives, using only the component data in the prompt. Token names come only from the lists in the prompt; nothing is described that the component does not have.
+   2. Check the answer against the contract: `component` is the contract's `component`; every name in `props` and `variants` is a property in `properties`; every token name is in `tokens`; `platformGuidelines` holds the 12 opinions the prompt asks for (4 each for iOS, Android Material 3 and web). Drop what fails and list it.
+   3. Show the designer, in the conversation: the long description, the property descriptions, the recommended properties (name, type, why), the complexity, and the 12 platform opinions as one table (rule, status, reason). Say these are AI opinions written by Claude in VS Code, not by the plugin, and that platform opinions are never scored. Ask one question, "Is this AI text right?", with no reply button that approves it. Change what they ask for and show it again. The run waits here.
+   4. After the designer's own words, write the parsed JSON to `aiRequest.answer`, set `aiRequest.answeredBy` to `"Claude in VS Code"` and `aiRequest.answeredAt` to the current ISO date, and set `aiOpinions` to `{ "available": true, "source": "aiRequest.answer" }`. Change nothing else in the contract; the top-level `description` stays the plugin's.
+   5. Offer to write the long description to the Figma component description (`figma_set_description`, one yes, see "Figma is changed only after a separate yes"). Only text that reaches Figma counts as a source for the documentation (see "Documentation text has a source"); until then, the AI text is a suggestion and is listed as one, never put in the page.
 
 4. Compare the contract with what Figma says now (property names, options, defaults, state list). If they differ, the export is stale: stop and ask for a new one.
 
@@ -255,6 +262,7 @@ Nothing is written to the repository in this phase: no commit, no branch, no fil
 |---|---|
 | Exports current? (Phase 1) | Only the designer knows if the design changed since the export. |
 | Contract is version 2 (step 3a) | The run reads contract version 3 only. A new export from RubyLint 3 is needed. |
+| AI text reviewed (step 3b, RubyLint Local only) | Claude in VS Code wrote it, not the plugin. The designer reads it before it is saved in the contract. |
 | Code syntax names do not match the code (step 4-syntax) | Only the designer decides the naming. The Set code syntax button must not be pressed until the names match. |
 | Contrast below the minimum (Phase 1, step 4-contrast) | Only when the check finds a real pair. Fixing it in Figma before the build saves a failed review round. |
 | Token change (step 5, start of Phase 1) | Only when the hash check finds a change. A token change reaches every component, so the designer sees the `theme.css` difference first. |
