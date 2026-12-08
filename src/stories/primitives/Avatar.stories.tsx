@@ -3,7 +3,6 @@ import { placeholder } from "images";
 import { Flex } from "layout";
 import { Avatar, AvatarBlock, AvatarButton, AvatarGroup } from "primitives";
 import "react";
-import { ComponentProps } from "react";
 
 const meta: Meta<typeof Avatar> = {
   component: Avatar,
@@ -12,27 +11,30 @@ const meta: Meta<typeof Avatar> = {
 };
 export default meta;
 
-export const StoryAvatar: StoryObj<
-  Omit<ComponentProps<typeof Avatar>, "src"> & { "[image]": boolean }
-> = {
+export const StoryAvatar: StoryObj<typeof Avatar> = {
   name: "Avatar",
-  args: {
-    "[image]": true,
+  args: { initials: "F", size: "large", square: false, src: placeholder },
+  argTypes: {
+    size: { options: ["large", "medium", "small"], control: { type: "radio" } },
   },
-  render: (props) => (
-    <Flex alignPrimary="center" gap="200" alignSecondary="center">
-      <Avatar
-        src={props["[image]"] ? placeholder : undefined}
-        initials="JA"
-        size="small"
-      />
-      <Avatar src={props["[image]"] ? placeholder : undefined} initials="JA" />
-      <Avatar
-        src={props["[image]"] ? placeholder : undefined}
-        initials="JA"
-        square
-        size="large"
-      />
+};
+
+const sizes = ["large", "medium", "small"] as const;
+
+export const StoryAvatarVariants: StoryObj<typeof Avatar> = {
+  name: "Avatar variants",
+  render: () => (
+    <Flex direction="column" gap="400">
+      {[false, true].map((square) => (
+        <Flex key={String(square)} gap="400" alignSecondary="center">
+          {sizes.map((size) => (
+            <Flex key={size} gap="200" alignSecondary="center">
+              <Avatar initials="F" size={size} square={square} />
+              <Avatar src={placeholder} size={size} square={square} alt="" />
+            </Flex>
+          ))}
+        </Flex>
+      ))}
     </Flex>
   ),
 };
@@ -82,11 +84,11 @@ export const StoryAvatarGroup: StoryObj<typeof AvatarGroup> = {
   },
   render: (args) => (
     <AvatarGroup {...args}>
-      <Avatar initials="JA" />
+      <Avatar initials="A" />
       <Avatar src={placeholder} />
-      <Avatar initials="LO" />
+      <Avatar initials="B" />
       <Avatar src={placeholder} />
-      <Avatar initials="WM" />
+      <Avatar initials="C" />
       <Avatar src={placeholder} />
     </AvatarGroup>
   ),

@@ -7,7 +7,11 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 const square = instance.getEnum("Shape", { Square: true });
-const size = instance.getEnum("Size", { Large: "large", Small: "small" });
+const size = instance.getEnum("Size", {
+  Large: "large",
+  Medium: "medium",
+  Small: "small",
+});
 const initials = instance.getEnum("Type", {
   Initial: instance.getString("Initials"),
 });
@@ -23,7 +27,7 @@ export default {
       ${rp("square", square)}
       ${rp("initials", initials)}
       ${rp("size", size)}
-      ${rp("src", src ? "placeholder" : undefined)}
+      ${rp("src", src ? figma.helpers.react.identifier("placeholder") : undefined)}
     />`,
   metadata: { nestable: true },
 };

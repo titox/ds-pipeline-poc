@@ -1,5 +1,5 @@
 {
-  "note": "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600; preview frames are 240 by 160, files 960 by 640). Regenerate with export-illustrations.mjs after a design change.",
+  "note": "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600; preview frames are 240 by 160, files 960 by 640). Regenerate with export-illustrations.mjs, or with Download images in RubyLint Local and import-illustrations.mjs, after a design change.",
   "images": {
     "3126:12407": {
       "file": "img/Button/do-one-primary-button.png",
@@ -254,6 +254,51 @@
     "3228:14025": {
       "file": "img/Input-Field/preview-search.png",
       "frame": "Preview / Search",
+      "scale": 4
+    },
+    "7068:101": {
+      "file": "img/Avatar/do-show-the-picture-when-you-have-one.png",
+      "frame": "Do / Show the picture when you have one",
+      "scale": 4
+    },
+    "7068:107": {
+      "file": "img/Avatar/dont-do-not-fall-back-to-an-initial-when-a-picture-exists.png",
+      "frame": "Don't / Do not fall back to an initial when a picture exists",
+      "scale": 4
+    },
+    "7068:114": {
+      "file": "img/Avatar/do-show-one-initial-when-there-is-no-picture.png",
+      "frame": "Do / Show one initial when there is no picture",
+      "scale": 4
+    },
+    "7068:121": {
+      "file": "img/Avatar/dont-do-not-use-the-image-type-when-there-is-no-picture-to-show.png",
+      "frame": "Don't / Do not use the Image type when there is no picture to show",
+      "scale": 4
+    },
+    "7068:127": {
+      "file": "img/Avatar/do-use-a-single-letter.png",
+      "frame": "Do / Use a single letter",
+      "scale": 4
+    },
+    "7068:134": {
+      "file": "img/Avatar/dont-do-not-use-two-or-more-letters.png",
+      "frame": "Don't / Do not use two or more letters",
+      "scale": 4
+    },
+    "7068:141": {
+      "file": "img/Avatar/do-keep-one-shape-across-the-whole-list.png",
+      "frame": "Do / Keep one shape across the whole list",
+      "scale": 4
+    },
+    "7068:154": {
+      "file": "img/Avatar/dont-do-not-mix-circles-and-squares-in-one-list.png",
+      "frame": "Don't / Do not mix circles and squares in one list",
+      "scale": 4
+    },
+    "7068:167": {
+      "file": "img/Avatar/anatomy-avatar.png",
+      "frame": "Anatomy / Avatar",
       "scale": 4
     }
   }
