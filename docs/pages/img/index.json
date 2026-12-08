@@ -335,6 +335,41 @@
       "file": "img/Avatar-Group/anatomy-avatar-group.png",
       "frame": "Anatomy / Avatar Group",
       "scale": 4
+    },
+    "7102:2053": {
+      "file": "img/Avatar-Block/do-put-the-person-s-name-in-title-so-it-is-the-first-thing-peo.png",
+      "frame": "Do / Put the person's name in Title, so it is the first thing peo",
+      "scale": 4
+    },
+    "7102:2062": {
+      "file": "img/Avatar-Block/dont-dont-swap-them.png",
+      "frame": "Don't / Don't swap them",
+      "scale": 4
+    },
+    "7102:2071": {
+      "file": "img/Avatar-Block/do-keep-description-to-one-short-detail-such-as-the-person-s-r.png",
+      "frame": "Do / Keep Description to one short detail, such as the person's r",
+      "scale": 4
+    },
+    "7102:2080": {
+      "file": "img/Avatar-Block/dont-dont-pack-several-details-into-description.png",
+      "frame": "Don't / Don't pack several details into Description",
+      "scale": 4
+    },
+    "7102:2089": {
+      "file": "img/Avatar-Block/do-keep-the-name-on-top-and-the-role-below-in-every-block.png",
+      "frame": "Do / Keep the name on top and the role below in every block",
+      "scale": 4
+    },
+    "7102:2110": {
+      "file": "img/Avatar-Block/dont-dont-change-the-order-inside-a-list.png",
+      "frame": "Don't / Don't change the order inside a list",
+      "scale": 4
+    },
+    "7102:2131": {
+      "file": "img/Avatar-Block/anatomy-avatar-block.png",
+      "frame": "Anatomy / Avatar Block",
+      "scale": 4
     }
   }
 }
