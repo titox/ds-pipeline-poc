@@ -114,7 +114,7 @@ export const AvatarBlock = ({
 };
 
 export type AvatarGroupProps = React.ComponentPropsWithoutRef<"div"> & {
-  /** How many avatars are shown; the rest are counted in the overflow. */
+  /** Figma "Max": how many avatars are shown; the rest are counted in the overflow. */
   max?: number;
   /** Figma "Show Overflow": shows the count of people who are not shown. */
   showOverflow?: boolean;
