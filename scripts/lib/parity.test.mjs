@@ -348,8 +348,12 @@ test("parity covers every real page source", () => {
   assert.ok(sources.length >= 5, `found ${sources.join(", ")}`);
 });
 
+// Per-page parity compares the two sites, so it runs only while both are active
+// destinations. The fixture tests below always run.
+const bothActive = ["supernova", "docusaurus"].every((d) => (site.destinations ?? []).includes(d));
+
 for (const file of sources) {
-  test(`parity: ${file}`, () => {
+  test(`parity: ${file}`, { skip: bothActive ? false : "Supernova is not an active destination" }, () => {
     const name = path.basename(file, ".md");
     compare(fs.readFileSync(path.join(pagesDir, file), "utf8"), file, { site, cfg, comp: cfg.components?.[name] ?? testComp, images, pages });
   });
