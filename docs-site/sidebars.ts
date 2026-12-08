@@ -42,24 +42,45 @@ function pageItem(file: string) {
   };
 }
 
-// Component pages in the order Supernova lists them (the order of "components"
-// in docs/pages/supernova.config.json); a page it does not list goes after, by name.
-const supernovaOrder: string[] = (() => {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "docs", "pages", "supernova.config.json"), "utf8"));
-    return Object.keys(cfg.components ?? {}).map((name) => `${name.toLowerCase()}.mdx`);
-  } catch {
-    return [];
-  }
-})();
-const rank = (file: string) => (supernovaOrder.includes(file) ? supernovaOrder.indexOf(file) : supernovaOrder.length);
+// Component pages grouped by their Storybook section ("sds-primitives-avatars--story-avatar"
+// goes under "Avatars"), so the menu matches Storybook. Groups and the pages inside them are in
+// alphabetical order, which puts a base component (Avatar) before the ones built from it
+// (Avatar Block, Avatar Group). A page with no story stays directly under Components.
+const groupOf = (text: string): string | null => {
+  const id = text.match(/<StoryEmbed id="([^"]+)"/)?.[1];
+  const section = id?.split("--")[0].split("-").pop();
+  return section ? section.charAt(0).toUpperCase() + section.slice(1) : null;
+};
 const pages = fs
   .readdirSync(componentsDir)
   .filter((f) => f.endsWith(".mdx") && f !== "index.mdx")
-  .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  .map((file) => {
+    const text = read(file);
+    return { file, title: frontMatter(text, "title") ?? file, group: groupOf(text) };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
+const groups = [...new Set(pages.map((p) => p.group).filter((g): g is string => !!g))].sort();
 
 const sidebars: SidebarsConfig = {
-  components: [pageItem("index.mdx"), { type: "category", label: "Components", collapsed: false, collapsible: true, items: pages.map(pageItem) }],
+  components: [
+    pageItem("index.mdx"),
+    {
+      type: "category",
+      label: "Components",
+      collapsed: false,
+      collapsible: true,
+      items: [
+        ...groups.map((label) => ({
+          type: "category" as const,
+          label,
+          collapsible: true,
+          collapsed: true,
+          items: pages.filter((p) => p.group === label).map((p) => pageItem(p.file)),
+        })),
+        ...pages.filter((p) => !p.group).map((p) => pageItem(p.file)),
+      ],
+    },
+  ],
 };
 
 // A separate Tokens page gets its own menu; today the tokens are a tab of the first page.
