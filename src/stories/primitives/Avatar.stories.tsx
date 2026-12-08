@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { placeholder } from "images";
+import { avatarSample } from "images";
 import { Flex } from "layout";
 import { Avatar, AvatarBlock, AvatarButton, AvatarGroup } from "primitives";
 import "react";
@@ -13,7 +13,7 @@ export default meta;
 
 export const StoryAvatar: StoryObj<typeof Avatar> = {
   name: "Avatar",
-  args: { initials: "F", size: "large", square: false, src: placeholder },
+  args: { initials: "F", size: "large", square: false, src: avatarSample },
   argTypes: {
     size: { options: ["large", "medium", "small"], control: { type: "radio" } },
   },
@@ -30,7 +30,7 @@ export const StoryAvatarVariants: StoryObj<typeof Avatar> = {
           {sizes.map((size) => (
             <Flex key={size} gap="200" alignSecondary="center">
               <Avatar initials="F" size={size} square={square} />
-              <Avatar src={placeholder} size={size} square={square} alt="" />
+              <Avatar src={avatarSample} size={size} square={square} alt="" />
             </Flex>
           ))}
         </Flex>
@@ -44,9 +44,9 @@ export const StoryAvatarButton: StoryObj<typeof AvatarButton> = {
   args: {},
   render: () => (
     <Flex alignPrimary="center" gap="200" alignSecondary="center">
-      <AvatarButton square size="small" src={placeholder} />
-      <AvatarButton square src={placeholder} />
-      <AvatarButton size="large" src={placeholder} />
+      <AvatarButton square size="small" src={avatarSample} />
+      <AvatarButton square src={avatarSample} />
+      <AvatarButton size="large" src={avatarSample} />
     </Flex>
   ),
 };
@@ -56,7 +56,7 @@ export const StoryAvatarBlock: StoryObj<typeof AvatarBlock> = {
   args: {},
   render: () => (
     <AvatarBlock title="Full Name" description="@fullname420">
-      <AvatarButton square size="large" src={placeholder} />
+      <AvatarButton square size="large" src={avatarSample} />
     </AvatarBlock>
   ),
 };
@@ -85,11 +85,11 @@ export const StoryAvatarGroup: StoryObj<typeof AvatarGroup> = {
   render: (args) => (
     <AvatarGroup {...args}>
       <Avatar initials="A" />
-      <Avatar src={placeholder} />
+      <Avatar src={avatarSample} />
       <Avatar initials="B" />
-      <Avatar src={placeholder} />
+      <Avatar src={avatarSample} />
       <Avatar initials="C" />
-      <Avatar src={placeholder} />
+      <Avatar src={avatarSample} />
     </AvatarGroup>
   ),
 };
