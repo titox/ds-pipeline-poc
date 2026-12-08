@@ -6,9 +6,14 @@ import figma from "figma"
 
 const instance = figma.selectedInstance
 const spacing = instance.getEnum("Spacing", {
-  Overlap: "negative-200",
-  Spaced: "100",
+  Overlap: "overlap",
+  Spaced: "spaced",
 })
+const showOverflow = instance.getBoolean("Show Overflow")
+// Figma "Max" is a text property, because Figma has no number property type.
+const max = parseInt(instance.getString("Max"), 10) || 3
+// Figma "Number" is not mapped: the code works out the count ("+N") from the
+// avatars passed as children and max.
 const children = figma.properties.children(["Avatar"])
 
 export default {
@@ -16,7 +21,8 @@ export default {
   imports: ['import { AvatarGroup } from "primitives";'],
   example: figma.code`<AvatarGroup
       ${spacing ? figma.code`spacing="${spacing}"` : ""}
-      max={3}
+      ${showOverflow ? "" : figma.code`showOverflow={false}`}
+      max={${max}}
     >
       ${children}
     </AvatarGroup>`,

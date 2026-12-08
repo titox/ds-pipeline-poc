@@ -23,20 +23,15 @@ function renderInitialsAndImage({
 }) {
   return (
     <>
-      {initials && (
-        <svg viewBox="0 0 100 100" aria-hidden={alt ? undefined : "true"}>
-          {alt && <title>{alt}</title>}
-          <text
-            x="50%"
-            y="50%"
-            alignmentBaseline="middle"
-            dominantBaseline="middle"
-            textAnchor="middle"
-            dy=".125em"
-          >
-            {initials}
-          </text>
-        </svg>
+      {initials && !src && (
+        <span
+          className="avatar-initials-text"
+          role={alt ? "img" : undefined}
+          aria-label={alt || undefined}
+          aria-hidden={alt ? undefined : "true"}
+        >
+          {initials}
+        </span>
       )}
       {src && <img src={src} alt={alt} />}
     </>
@@ -51,7 +46,7 @@ export function Avatar({
   square = false,
   initials,
   alt = "",
-  size = "medium",
+  size = "large",
   ...props
 }: AvatarProps) {
   const classNames = clsx(
@@ -77,7 +72,7 @@ export const AvatarButton = React.forwardRef(function AvatarButton(
     square = false,
     initials,
     alt = "",
-    size = "medium",
+    size = "large",
     ...props
   }: AvatarButtonProps,
   ref: React.ForwardedRef<HTMLElement>,
@@ -98,7 +93,9 @@ export const AvatarButton = React.forwardRef(function AvatarButton(
 });
 
 export type AvatarBlockProps = React.ComponentPropsWithoutRef<"div"> & {
+  /** Figma "Title": the person's name. */
   title: string;
+  /** Figma "Description": one short line about the person, such as their role. */
   description?: string;
 };
 export const AvatarBlock = ({
@@ -119,20 +116,19 @@ export const AvatarBlock = ({
 };
 
 export type AvatarGroupProps = React.ComponentPropsWithoutRef<"div"> & {
+  /** Figma "Max": how many avatars are shown; the rest are counted in the overflow. */
   max?: number;
-  spacing?:
-    | "100"
-    | "200"
-    | "300"
-    | "negative-100"
-    | "negative-200"
-    | "negative-300";
+  /** Figma "Show Overflow": shows the count of people who are not shown. */
+  showOverflow?: boolean;
+  /** Figma "Spacing": Overlap keeps the row short, Spaced keeps each person easy to tell apart. */
+  spacing?: "overlap" | "spaced";
 };
 export const AvatarGroup = ({
   className,
   children,
   max = 3,
-  spacing = "200",
+  showOverflow = true,
+  spacing = "spaced",
   ...props
 }: AvatarGroupProps) => {
   const classNames = clsx(
@@ -141,13 +137,12 @@ export const AvatarGroup = ({
     `avatar-group-spacing-${spacing}`,
   );
   const childArray = React.Children.toArray(children);
-  const childCount = childArray.length;
-  const overflow = Math.max(0, childCount - max);
-  const filteredChildren = childArray.splice(0, childCount - overflow);
+  const overflow = Math.max(0, childArray.length - max);
+  const shown = childArray.slice(0, max);
   return (
     <div className={classNames} {...props}>
-      {filteredChildren}
-      {overflow > 0 && (
+      <div className="avatar-group-avatars">{shown}</div>
+      {showOverflow && overflow > 0 && (
         <span className="avatar-group-overflow">+{overflow}</span>
       )}
     </div>

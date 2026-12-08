@@ -1,0 +1,1069 @@
+{
+  "contractVersion": 4,
+  "component": "Avatar Group",
+  "description": "container with 6 properties",
+  "auditScore": 100,
+  "adoption": {
+    "scores": {
+      "reuse": 1,
+      "patternStrength": 3,
+      "systemFit": 2
+    },
+    "sources": {
+      "reuse": "suggested",
+      "patternStrength": "suggested",
+      "systemFit": "suggested"
+    },
+    "total": null,
+    "decision": null
+  },
+  "metadata": {
+    "component": "Avatar Group",
+    "description": "container with 6 properties",
+    "props": [
+      {
+        "name": "Show Overflow",
+        "type": "BOOLEAN",
+        "values": [
+          "true",
+          "false"
+        ],
+        "default": "true",
+        "defaultValue": "true",
+        "required": false
+      },
+      {
+        "name": "Number",
+        "type": "TEXT",
+        "values": [
+          "+1"
+        ],
+        "default": "+1",
+        "defaultValue": "+1",
+        "required": false
+      },
+      {
+        "name": "Avatars",
+        "type": "SLOT",
+        "values": [
+          "Property value"
+        ],
+        "default": "Default",
+        "defaultValue": "Default",
+        "required": false
+      },
+      {
+        "name": "Avatars2",
+        "type": "SLOT",
+        "values": [
+          "Property value"
+        ],
+        "default": "Default",
+        "defaultValue": "Default",
+        "required": false
+      },
+      {
+        "name": "Max",
+        "type": "TEXT",
+        "values": [
+          "3"
+        ],
+        "default": "3",
+        "defaultValue": "3",
+        "required": false
+      },
+      {
+        "name": "Spacing",
+        "type": "VARIANT",
+        "values": [
+          "Overlap",
+          "Spaced"
+        ],
+        "default": "Spaced",
+        "defaultValue": "Spaced",
+        "required": false
+      }
+    ],
+    "states": [
+      "default"
+    ],
+    "variants": {
+      "Spacing": [
+        "Overlap",
+        "Spaced"
+      ]
+    },
+    "slots": [],
+    "tokens": {
+      "colors": [
+        "Background/Default/Secondary",
+        "Text/Default/Default"
+      ],
+      "spacing": [
+        "Space/200",
+        "Space/Negative 200",
+        "Icon/Large",
+        "Space/100"
+      ],
+      "typography": [
+        "Body Small",
+        "Body/Font Family",
+        "Body/Font Weight Regular",
+        "Body/Size Small"
+      ],
+      "effects": [
+        "Drop Shadow/200",
+        "Black/100",
+        "Black/200",
+        "Depth/0",
+        "Depth/025",
+        "Depth/100"
+      ],
+      "borders": [
+        "Radius/Full",
+        "Radius/200"
+      ]
+    },
+    "accessibility": {},
+    "audit": {
+      "designIssues": [],
+      "tokenOpportunities": [],
+      "structureIssues": []
+    },
+    "propertyCheatSheet": [
+      "⚙️ Other: Show Overflow: true/false, Number: +1, Avatars: Property value"
+    ],
+    "mcpReadiness": {
+      "strengths": [
+        "Has component description for better MCP/AI context",
+        "Has 6 configurable properties",
+        "Uses design tokens for consistency"
+      ],
+      "gaps": [],
+      "recommendations": []
+    }
+  },
+  "tokens": {
+    "colors": [
+      {
+        "name": "Background/Default/Secondary",
+        "value": "#f5f5f5",
+        "unit": "hex",
+        "type": "fills-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Background/Default/Secondary token"
+      },
+      {
+        "name": "Text/Default/Default",
+        "value": "#1e1e1e",
+        "unit": "hex",
+        "type": "fills-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Text/Default/Default token"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "Space/200",
+        "value": "8px",
+        "unit": "px",
+        "type": "itemSpacing-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Space/200 token"
+      },
+      {
+        "name": "Space/Negative 200",
+        "value": "-8px",
+        "unit": "px",
+        "type": "itemSpacing-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Space/Negative 200 token"
+      },
+      {
+        "name": "Icon/Large",
+        "value": "40px",
+        "unit": "px",
+        "type": "width-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Icon/Large token"
+      },
+      {
+        "name": "Space/100",
+        "value": "4px",
+        "unit": "px",
+        "type": "paddingTop-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Space/100 token"
+      }
+    ],
+    "typography": [
+      {
+        "name": "Body Small",
+        "value": "Body Small",
+        "type": "text-style",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-style",
+        "recommendation": "Using Body Small token"
+      },
+      {
+        "name": "Body/Font Family",
+        "value": "Inter",
+        "type": "fontFamily-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Body/Font Family token"
+      },
+      {
+        "name": "Body/Font Weight Regular",
+        "value": "400",
+        "type": "fontWeight-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Body/Font Weight Regular token"
+      },
+      {
+        "name": "Body/Size Small",
+        "value": "14px",
+        "unit": "px",
+        "type": "fontSize-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Body/Size Small token"
+      }
+    ],
+    "effects": [
+      {
+        "name": "Drop Shadow/200",
+        "value": "Drop Shadow/200",
+        "type": "effect-style",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-style",
+        "recommendation": "Using Drop Shadow/200 token"
+      },
+      {
+        "name": "Black/100",
+        "value": "#0c0c0d",
+        "unit": "hex",
+        "type": "effects-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Black/100 token"
+      },
+      {
+        "name": "Black/200",
+        "value": "#0c0c0d",
+        "unit": "hex",
+        "type": "effects-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Black/200 token"
+      },
+      {
+        "name": "Depth/0",
+        "value": "0",
+        "type": "effects-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Depth/0 token"
+      },
+      {
+        "name": "Depth/025",
+        "value": "1",
+        "type": "effects-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Depth/025 token"
+      },
+      {
+        "name": "Depth/100",
+        "value": "4",
+        "type": "effects-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Depth/100 token"
+      }
+    ],
+    "borders": [
+      {
+        "name": "Radius/Full",
+        "value": "9999px",
+        "unit": "px",
+        "type": "topLeftRadius-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Radius/Full token"
+      },
+      {
+        "name": "Radius/200",
+        "value": "8px",
+        "unit": "px",
+        "type": "topLeftRadius-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Radius/200 token"
+      }
+    ],
+    "summary": {
+      "totalTokens": 18,
+      "actualTokens": 18,
+      "hardCodedValues": 0,
+      "aiSuggestions": 0,
+      "byCategory": {
+        "colors": {
+          "total": 2,
+          "tokens": 2,
+          "hardCoded": 0,
+          "suggestions": 0
+        },
+        "spacing": {
+          "total": 4,
+          "tokens": 4,
+          "hardCoded": 0,
+          "suggestions": 0
+        },
+        "typography": {
+          "total": 4,
+          "tokens": 4,
+          "hardCoded": 0,
+          "suggestions": 0
+        },
+        "effects": {
+          "total": 6,
+          "tokens": 6,
+          "hardCoded": 0,
+          "suggestions": 0
+        },
+        "borders": {
+          "total": 2,
+          "tokens": 2,
+          "hardCoded": 0,
+          "suggestions": 0
+        }
+      }
+    }
+  },
+  "audit": {
+    "states": [],
+    "componentReadiness": [
+      {
+        "check": "Property configuration",
+        "status": "pass",
+        "suggestion": "Component has configurable properties"
+      }
+    ],
+    "accessibility": [
+      {
+        "check": "Minimum font size",
+        "status": "pass",
+        "suggestion": "Smallest text is 14px, meets readability guidelines"
+      },
+      {
+        "check": "Color contrast",
+        "status": "pass",
+        "suggestion": "Lowest contrast ratio is 15.3:1, meets WCAG AA (4.5:1). 2 text layers measured, disabled variants excluded."
+      }
+    ],
+    "detachedInstances": [],
+    "aiHandoff": [
+      {
+        "check": "Variables mapped to code",
+        "status": "pass",
+        "value": "17 of 17",
+        "suggestion": "Every variable has code syntax, so AI tools get your real token names"
+      },
+      {
+        "check": "Auto layout",
+        "status": "pass",
+        "value": "4 of 4",
+        "suggestion": "Every container uses auto layout, which AI tools turn into flexbox"
+      },
+      {
+        "check": "Property names",
+        "status": "pass",
+        "value": "Clean",
+        "suggestion": "Property and value names carry cleanly into the generated props"
+      },
+      {
+        "check": "Usage guidance",
+        "status": "pass",
+        "value": "1270 chars",
+        "suggestion": "The description says when and how to use it, and AI tools receive it as instructions"
+      },
+      {
+        "check": "Detached copies",
+        "status": "pass",
+        "value": "None",
+        "suggestion": "No detached copies on this page"
+      },
+      {
+        "check": "Code Connect",
+        "status": "info",
+        "value": "Not checked",
+        "suggestion": "Figma ranks linking components to your code first: it is what makes AI tools reuse your real component. Plugins can't see these links, so check it in Dev Mode."
+      }
+    ],
+    "platformGuidelines": {
+      "hig": {
+        "platform": "hig",
+        "score": {
+          "passed": 5.5,
+          "total": 7
+        },
+        "checks": [
+          {
+            "check": "Font sizes on Dynamic Type scale",
+            "ruleId": "hig.type-scale",
+            "status": "warning",
+            "suggestion": "2 text layers off the Dynamic Type scale: 'Initials' 14pt, 'Initials' 14pt",
+            "source": "local",
+            "nodeId": "56:15645",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/typography"
+          },
+          {
+            "check": "Body ≥ 17pt, nothing < 11pt",
+            "ruleId": "hig.min-text",
+            "status": "warning",
+            "suggestion": "Largest text is 14pt; iOS body text is 17pt",
+            "source": "local",
+            "nodeId": "56:15645",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/typography"
+          },
+          {
+            "check": "Uses SF Pro (system font)",
+            "ruleId": "hig.font",
+            "status": "warning",
+            "suggestion": "2 text layers not using SF Pro: 'Initials' Inter, 'Initials' Inter",
+            "source": "local",
+            "nodeId": "56:15645",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/typography"
+          },
+          {
+            "check": "Text contrast ≥ 4.5:1 (3:1 large)",
+            "ruleId": "hig.contrast",
+            "status": "pass",
+            "suggestion": "All text meets contrast minimums",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+          },
+          {
+            "check": "Dark Mode appearance",
+            "ruleId": "hig.dark-mode",
+            "status": "pass",
+            "suggestion": "Dark appearance found",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+          },
+          {
+            "check": "No ALL-CAPS labels",
+            "ruleId": "hig.label-case",
+            "status": "pass",
+            "suggestion": "Labels use title or sentence case",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/typography"
+          },
+          {
+            "check": "Colours use variables or styles",
+            "ruleId": "hig.color-tokens",
+            "status": "pass",
+            "suggestion": "All colours are tokenised",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/color"
+          },
+          {
+            "check": "Touch target ≥ 44×44pt",
+            "ruleId": "hig.touch-target",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Pressed and Disabled states",
+            "ruleId": "hig.states",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Layout margins ≥ 16pt",
+            "ruleId": "hig.margins",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "status": "na",
+            "suggestion": "No container ≥ 320pt wide"
+          },
+          {
+            "check": "Icons 17–28pt (SF Symbols range)",
+            "ruleId": "hig.icon-size",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols",
+            "status": "na",
+            "suggestion": "No icons"
+          },
+          {
+            "check": "Standard control heights",
+            "ruleId": "hig.control-height",
+            "source": "local",
+            "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+            "status": "na",
+            "suggestion": "Not a button, nav bar or tab bar"
+          }
+        ]
+      },
+      "m3": {
+        "platform": "m3",
+        "score": {
+          "passed": 8.5,
+          "total": 9
+        },
+        "checks": [
+          {
+            "check": "Spacing and sizes on 4dp grid",
+            "ruleId": "m3.spacing-grid",
+            "status": "warning",
+            "suggestion": "2 layers off the 4dp grid: 'Overflow' padding 4/4/4/4, gap 10, 'Overflow' padding 4/4/4/4, gap 10",
+            "source": "local",
+            "nodeId": "56:15644",
+            "guidelineUrl": "https://m3.material.io/foundations/designing/structure"
+          },
+          {
+            "check": "Text contrast ≥ 4.5:1 (3:1 large)",
+            "ruleId": "m3.contrast",
+            "status": "pass",
+            "suggestion": "All text meets contrast minimums",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/foundations/designing/color-contrast"
+          },
+          {
+            "check": "Font sizes on M3 type scale",
+            "ruleId": "m3.type-scale",
+            "status": "pass",
+            "suggestion": "All sizes match the M3 type scale",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/typography/type-scale-tokens"
+          },
+          {
+            "check": "Body ≥ 14sp, nothing < 11sp",
+            "ruleId": "m3.min-text",
+            "status": "pass",
+            "suggestion": "Text sizes are readable",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/typography/applying-type"
+          },
+          {
+            "check": "Roboto or declared brand font",
+            "ruleId": "m3.font",
+            "status": "pass",
+            "suggestion": "Fonts are Roboto or the file's brand font",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/typography/fonts"
+          },
+          {
+            "check": "Dark theme",
+            "ruleId": "m3.dark-theme",
+            "status": "pass",
+            "suggestion": "Dark theme found",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/color/choosing-a-scheme"
+          },
+          {
+            "check": "Labels in sentence case",
+            "ruleId": "m3.label-case",
+            "status": "pass",
+            "suggestion": "Labels use sentence case",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/foundations/content-design/style-guide/capitalization"
+          },
+          {
+            "check": "Colours use tokens",
+            "ruleId": "m3.color-tokens",
+            "status": "pass",
+            "suggestion": "All colours are tokenised",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/color/roles"
+          },
+          {
+            "check": "Corner radius on shape scale",
+            "ruleId": "m3.shape-scale",
+            "status": "pass",
+            "suggestion": "Corner radii follow the M3 shape scale",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/shape/corner-radius-scale"
+          },
+          {
+            "check": "Touch target ≥ 48×48dp",
+            "ruleId": "m3.touch-target",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/foundations/designing/structure",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Hover, Focused, Pressed, Disabled states",
+            "ruleId": "m3.states",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/foundations/interaction/states",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Icons 24dp",
+            "ruleId": "m3.icon-size",
+            "source": "local",
+            "guidelineUrl": "https://m3.material.io/styles/icons/designing-icons",
+            "status": "na",
+            "suggestion": "No icons"
+          }
+        ]
+      },
+      "web": {
+        "platform": "web",
+        "score": {
+          "passed": 9.5,
+          "total": 11
+        },
+        "checks": [
+          {
+            "check": "Body ≥ 16px, nothing < 12px",
+            "ruleId": "web.min-text",
+            "status": "warning",
+            "suggestion": "Largest text is 14px; web body text should be 16px",
+            "source": "local",
+            "nodeId": "56:15645",
+            "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+          },
+          {
+            "check": "Ruby font (Fira Sans)",
+            "ruleId": "web.font",
+            "status": "warning",
+            "suggestion": "2 text layers not using Fira Sans: 'Initials' Inter, 'Initials' Inter",
+            "source": "local",
+            "nodeId": "56:15645",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Spacing on Ruby spacing scale",
+            "ruleId": "web.spacing",
+            "status": "warning",
+            "suggestion": "3 layers off the Ruby spacing scale: 'Avatars' padding 0/0/0/0, gap -8, 'Overflow' padding 4/4/4/4, gap 10, 'Overflow' padding 4/4/4/4, gap 10",
+            "source": "local",
+            "nodeId": "56:15635",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Text contrast ≥ 4.5:1 (3:1 large)",
+            "ruleId": "web.contrast",
+            "status": "pass",
+            "suggestion": "All text meets contrast minimums",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+          },
+          {
+            "check": "Dark mode",
+            "ruleId": "web.dark-mode",
+            "status": "pass",
+            "suggestion": "Dark mode found",
+            "source": "local",
+            "guidelineUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+          },
+          {
+            "check": "Font sizes on Ruby type scale",
+            "ruleId": "web.type-scale",
+            "status": "pass",
+            "suggestion": "All sizes match the Ruby type scale",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Corner radius on Ruby scale",
+            "ruleId": "web.radius",
+            "status": "pass",
+            "suggestion": "Corner radii use Ruby border-radius tokens",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Icon and control sizes on Ruby size scale",
+            "ruleId": "web.size",
+            "status": "pass",
+            "suggestion": "Icons and control heights use Ruby size tokens",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Colours use Ruby tokens",
+            "ruleId": "web.color-tokens",
+            "status": "pass",
+            "suggestion": "All colours are tokenised",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Labels in sentence case",
+            "ruleId": "web.label-case",
+            "status": "pass",
+            "suggestion": "Labels use sentence case",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Real copy, not placeholders",
+            "ruleId": "web.real-content",
+            "status": "pass",
+            "suggestion": "Text uses real copy",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Target size ≥ 24×24px (44 preferred)",
+            "ruleId": "web.target-size",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Hover, Focus and Disabled states",
+            "ruleId": "web.states",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+            "status": "na",
+            "suggestion": "Not interactive"
+          },
+          {
+            "check": "Accessible name (aria-label / label) available",
+            "ruleId": "web.aria-name",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+            "status": "na",
+            "suggestion": "Not interactive"
+          }
+        ]
+      }
+    },
+    "interactiveItems": []
+  },
+  "properties": [
+    {
+      "name": "Show Overflow",
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "true"
+    },
+    {
+      "name": "Number",
+      "values": [
+        "+1"
+      ],
+      "default": "+1"
+    },
+    {
+      "name": "Avatars",
+      "values": [
+        "Property value"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Avatars2",
+      "values": [
+        "Property value"
+      ],
+      "default": "Default"
+    },
+    {
+      "name": "Max",
+      "values": [
+        "3"
+      ],
+      "default": "3"
+    },
+    {
+      "name": "Spacing",
+      "values": [
+        "Overlap",
+        "Spaced"
+      ],
+      "default": "Spaced"
+    }
+  ],
+  "namingIssues": null,
+  "existingDescription": "Avatar Group shows several avatars in one row, with an optional count of the people not shown. It has two spacings, Overlap and Spaced.\n\nPURPOSE: Avatar Group shows that several people belong to one thing, in little space.\n\nCOMPOSITION: Nested components: Avatar, three instances in a slot (Avatars in Overlap, Avatars2 in Spaced). AI code generators should reuse the existing Avatar component. After the slot comes the Overflow frame, a text layer on a grey background that shows the Number text, such as +1.\n\nUSAGE:\nUse Avatar Group to show several people together in one row.\nTurn on Show Overflow when there are more people than avatars shown.\nUse Overlap when the row must be short.\nUse Spaced when each person must be easy to tell apart.\nKeep the same size and shape for every avatar in the group.\n\nCODE GENERATION NOTES: Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each avatar the Drop Shadow/200 effect. Spaced puts Space/100 (4px) between the avatars. The gap before the overflow count is Space/200 (8px) in Overlap and Space/100 (4px) in Spaced. The overflow count uses Body Small in Text/Default/Default on Background/Default/Secondary, with Radius/200 corners. Show Overflow shows or hides the count, and Number sets its text.",
+  "aiOpinions": {
+    "available": true,
+    "source": "aiRequest.answer"
+  },
+  "aiRequest": {
+    "version": 1,
+    "instructions": "Answer \"prompt\" with JSON only, in the format the prompt gives, using only the component data in it. Put the parsed JSON in \"answer\", set \"answeredBy\" and \"answeredAt\" (ISO date). Do not change any other part of this export.",
+    "prompt": "WRITING STYLE (applies to every sentence you write):\n- British English spelling and register (BBC style): behaviour, colour, organise.\n- Short sentences. Everyday words. Friendly and direct, never gushing.\n- No em dashes (—). Use full stops or commas instead.\n- No emoji.\n- Never use: delve, intricate, tapestry, pivotal, underscore, landscape, foster, testament, enhance, crucial, encompassing, \"valuable insight\", \"key turning point\", \"plays a vital role\", \"seamless\".\n- Avoid \"Not X, but Y\" constructions, lists forced into groups of three, vague \"from X to Y\" phrases, unattributed claims (\"experts say\"), and closing summaries (\"Overall\", \"In summary\").\n- Say concrete things about this component. No filler, no hype.\n\nAnalyze this Figma component and extract its structure and patterns.\n\n**Component Details:**\n- Name: Avatar Group\n- Type: COMPONENT_SET\n- Family: container\n- Existing Figma Description: Avatar Group shows several avatars in one row, with an optional count of the people not shown. It has two spacings, Overlap and Spaced.\n\nPURPOSE: Avatar Group shows that several people belong to one thing, in little space.\n\nCOMPOSITION: Nested components: Avatar, three instances in a slot (Avatars in Overlap, Avatars2 in Spaced). AI code generators should reuse the existing Avatar component. After the slot comes the Overflow frame, a text layer on a grey background that shows the Number text, such as +1.\n\nUSAGE:\nUse Avatar Group to show several people together in one row.\nTurn on Show Overflow when there are more people than avatars shown.\nUse Overlap when the row must be short.\nUse Spaced when each person must be easy to tell apart.\nKeep the same size and shape for every avatar in the group.\n\nCODE GENERATION NOTES: Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each avatar the Drop Shadow/200 effect. Spaced puts Space/100 (4px) between the avatars. The gap before the overflow count is Space/200 (8px) in Overlap and Space/100 (4px) in Spaced. The overflow count uses Body Small in Text/Default/Default on Background/Default/Secondary, with Radius/200 corners. Show Overflow shows or hides the count, and Number sets its text.\n- Nested Component Instances: Avatar\n\n**Actual Figma Properties (6 total):**\n- Show Overflow: true, false (default: true)\n- Number: +1 (default: +1)\n- Avatars: Property value (default: Default)\n- Avatars2: Property value (default: Default)\n- Max: 3 (default: 3)\n- Spacing: Overlap, Spaced (default: Spaced)\n\n\n**Detected States:** \n\n**Token Analysis:**\n- Total token opportunities: 18\n- Actual tokens used: 18\n- Hard-coded values: 0\n- AI suggestions: 0\n\n**Real design tokens used by this component (by type):**\n- colors: Background/Default/Secondary, Text/Default/Default\n- spacing: Space/200, Space/Negative 200, Icon/Large, Space/100\n- typography: Body Small, Body/Font Family, Body/Font Weight Regular, Body/Size Small\n- effects: Drop Shadow/200, Black/100, Black/200, Depth/0, Depth/025, Depth/100\n- borders: Radius/Full, Radius/200\n\n**Token rule:** Use only names from the list. Do not invent or rename tokens. If one is missing, leave it out. Put each name only under its own type.\n\n**Component Structure:**\nCOMPONENT_SET \"Avatar Group\"\n  COMPONENT \"Spacing=Overlap\"\n    SLOT \"Avatars\"\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n    FRAME \"Overflow\"\n      TEXT \"Initials\"\n  COMPONENT \"Spacing=Spaced\"\n    SLOT \"Avatars2\"\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n      INSTANCE \"Avatar\"\n        … 1 nested layers omitted\n    FRAME \"Overflow\"\n      TEXT \"Initials\"\n\n**TASK:** Analyze this Figma component and provide:\n1. Component name and description based on actual structure\n2. All properties with their actual values from Figma\n3. All states detected in the component\n4. Token usage analysis\n5. Structural patterns and variants\n6. Recommended properties this component SHOULD have but currently LACKS\n\nReturn JSON in this exact format. Set \"component\" to the Figma node name exactly as given (Avatar Group). Do not add the node type, variant counts or a description to it.\n{\n  \"component\": \"Avatar Group\",\n  \"description\": \"Start with a brief 1-2 sentence summary of what this component is and its key variants/capabilities. Then provide structured sections: PURPOSE: What this component is and its primary function. BEHAVIOUR: Interactive behavior patterns (skip if not interactive). COMPOSITION: List all nested/child component instances used — note that AI code generators should check the development codebase for these sub-components before creating new ones. USAGE: When and how to use this component vs alternatives. CODE GENERATION NOTES: Implementation considerations including leveraging existing sub-components and interaction details not visible from design specs alone. Use only what appears in the existing description and in the component data. Do not describe elements that do not exist.\",\n  \"props\": [\n    {\n      \"name\": \"property name from Figma\",\n      \"type\": \"type\",\n      \"description\": \"what this property controls\",\n      \"values\": [\"actual\", \"values\", \"from\", \"figma\"],\n      \"default\": \"default value\"\n    }\n  ],\n  \"states\": [\"actual\", \"states\", \"detected\"],\n  \"variants\": {\n    \"property\": [\"values\"]\n  },\n  \"tokens\": {\n    \"colors\": [\"names from the real colors list only\"],\n    \"spacing\": [\"names from the real spacing list only\"],\n    \"typography\": [\"names from the real typography list only\"],\n    \"effects\": [\"names from the real effects list only\"],\n    \"borders\": [\"names from the real borders list only\"]\n  },\n  \"structure\": {\n    \"layers\": 1,\n    \"hasSlots\": false,\n    \"complexity\": \"low|medium|high\"\n  },\n  \"recommendedProperties\": [\n    {\n      \"name\": \"Figma property name to add\",\n      \"type\": \"VARIANT|BOOLEAN|TEXT|INSTANCE_SWAP\",\n      \"description\": \"Why this property improves the component\",\n      \"examples\": [\"specific example values\"]\n    }\n  ]\n}\n\nFor \"recommendedProperties\": Compare the EXISTING properties listed above against design system best practices (Material Design, Carbon, Ant Design, Polaris, etc.). Only recommend Figma component properties that do NOT already exist. Use Figma property types (VARIANT, BOOLEAN, TEXT, INSTANCE_SWAP). If the component already has comprehensive properties, return an empty array.\n\nFocus ONLY on what's actually in the Figma component for existing data. Recommendations should draw from your knowledge of design system best practices.\n\nPLATFORM GUIDELINE REVIEW (Apple Human Interface Guidelines, Material 3 and Web/WCAG 2.2):\nAlso include a top-level key \"platformGuidelines\" in your JSON response:\n\"platformGuidelines\": {\n  \"hig\": [{ \"ruleId\": \"hig.ai.hierarchy\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }],\n  \"m3\":  [{ \"ruleId\": \"m3.ai.emphasis\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }],\n  \"web\": [{ \"ruleId\": \"web.ai.structure\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }]\n}\nReturn exactly one entry per ruleId below. Status must be pass, warning or fail. Keep it design-level, not code.\nApple HIG rules:\n  - hig.ai.hierarchy: Is the most important content/action visually dominant?\n  - hig.ai.native-patterns: Does it follow iOS idioms and avoid Android-only ones (FAB, ripple, snackbar)?\n  - hig.ai.deference: Does the UI defer to content with restrained decoration?\n  - hig.ai.control-choice: Is the iOS control appropriate (e.g. switch vs checkbox, segmented control vs tabs)?\nMaterial 3 rules:\n  - m3.ai.emphasis: Are filled/tonal/outlined/text emphasis levels used correctly?\n  - m3.ai.color-roles: Are primary/secondary/tertiary/surface roles used for the right purpose?\n  - m3.ai.native-patterns: Does it follow M3 idioms and avoid iOS-only ones (iOS switches, bottom action sheets styled as iOS)?\n  - m3.ai.hierarchy: Is the most important content/action visually dominant?\nWeb (WCAG 2.2 AA) rules:\n  - web.ai.structure: Would the content map to clear headings, landmarks and a logical reading/focus order (WCAG 1.3.1, 2.4.3)?\n  - web.ai.link-vs-button: Do navigation elements look like links and actions look like buttons, with descriptive labels (WCAG 2.4.4)?\n  - web.ai.responsive: Would the layout reflow to a 320px-wide viewport without losing content or needing horizontal scroll (WCAG 1.4.10)?\n  - web.ai.color-only: Is meaning (errors, status, selection, links) shown by more than colour alone (WCAG 1.4.1)?\nDo not judge sizes, touch targets, contrast, fonts, type scale, spacing, corner radius, icon size, label case or missing states — those are measured separately.",
+    "answer": {
+      "component": "Avatar Group",
+      "description": "Avatar Group shows several avatars in one row, with an optional count of the people not shown. It has two spacings, Overlap and Spaced.\n\nPURPOSE: Avatar Group shows that several people belong to one thing, in little space.\n\nCOMPOSITION: Nested components: Avatar, three instances in a slot (Avatars in Overlap, Avatars2 in Spaced). AI code generators should reuse the existing Avatar component. After the slot comes the Overflow frame, a text layer on a grey background that shows the Number text, such as +1.\n\nUSAGE:\nUse Avatar Group to show several people together in one row.\nTurn on Show Overflow when there are more people than avatars shown.\nUse Overlap when the row must be short.\nUse Spaced when each person must be easy to tell apart.\nKeep the same size and shape for every avatar in the group.\n\nCODE GENERATION NOTES: Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each avatar the Drop Shadow/200 effect. Spaced puts Space/100 (4px) between the avatars. The gap before the overflow count is Space/200 (8px) in Overlap and Space/100 (4px) in Spaced. The overflow count uses Body Small in Text/Default/Default on Background/Default/Secondary, with Radius/200 corners. Show Overflow shows or hides the count, and Number sets its text.",
+      "props": [
+        {
+          "name": "Show Overflow",
+          "type": "BOOLEAN",
+          "description": "Shows or hides the count of people not shown.",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "Number",
+          "type": "TEXT",
+          "description": "The text of the overflow count, such as +1.",
+          "values": [
+            "+1"
+          ],
+          "default": "+1"
+        },
+        {
+          "name": "Avatars",
+          "type": "SLOT",
+          "description": "The avatars of the Overlap variant.",
+          "values": [
+            "Property value"
+          ],
+          "default": "Default"
+        },
+        {
+          "name": "Avatars2",
+          "type": "SLOT",
+          "description": "The avatars of the Spaced variant.",
+          "values": [
+            "Property value"
+          ],
+          "default": "Default"
+        },
+        {
+          "name": "Spacing",
+          "type": "VARIANT",
+          "description": "Overlap pulls the avatars together with a shadow; Spaced keeps a small gap between them.",
+          "values": [
+            "Overlap",
+            "Spaced"
+          ],
+          "default": "Spaced"
+        }
+      ],
+      "states": [
+        "default"
+      ],
+      "variants": {
+        "Spacing": [
+          "Overlap",
+          "Spaced"
+        ]
+      },
+      "tokens": {
+        "colors": [
+          "Background/Default/Secondary",
+          "Text/Default/Default"
+        ],
+        "spacing": [
+          "Space/200",
+          "Space/Negative 200",
+          "Icon/Large",
+          "Space/100"
+        ],
+        "typography": [
+          "Body Small",
+          "Body/Font Family",
+          "Body/Font Weight Regular",
+          "Body/Size Small"
+        ],
+        "effects": [
+          "Drop Shadow/200",
+          "Black/100",
+          "Black/200",
+          "Depth/0",
+          "Depth/025",
+          "Depth/100"
+        ],
+        "borders": [
+          "Radius/Full",
+          "Radius/200"
+        ]
+      },
+      "structure": {
+        "layers": 3,
+        "hasSlots": true,
+        "complexity": "medium"
+      },
+      "recommendedProperties": [],
+      "platformGuidelines": {
+        "hig": [
+          {
+            "ruleId": "hig.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "The avatars lead and the grey overflow count stays secondary."
+          },
+          {
+            "ruleId": "hig.ai.native-patterns",
+            "status": "pass",
+            "suggestion": "A row of overlapping faces with a count matches how iOS shows shared items."
+          },
+          {
+            "ruleId": "hig.ai.deference",
+            "status": "pass",
+            "suggestion": "Only the Overlap variant adds a light shadow, to separate the faces."
+          },
+          {
+            "ruleId": "hig.ai.control-choice",
+            "status": "pass",
+            "suggestion": "It is a display element and does not look like a control."
+          }
+        ],
+        "m3": [
+          {
+            "ruleId": "m3.ai.emphasis",
+            "status": "pass",
+            "suggestion": "The overflow count uses a low emphasis grey fill."
+          },
+          {
+            "ruleId": "m3.ai.color-roles",
+            "status": "pass",
+            "suggestion": "A secondary background with default text fits a supporting count and keeps it readable."
+          },
+          {
+            "ruleId": "m3.ai.native-patterns",
+            "status": "pass",
+            "suggestion": "Overlapping avatars with a count follow common Material patterns for people."
+          },
+          {
+            "ruleId": "m3.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "The faces carry the meaning and the count supports them."
+          }
+        ],
+        "web": [
+          {
+            "ruleId": "web.ai.structure",
+            "status": "warning",
+            "suggestion": "The group needs one accessible name that lists the people, or the count alone reads as plus one with no context."
+          },
+          {
+            "ruleId": "web.ai.link-vs-button",
+            "status": "pass",
+            "suggestion": "Nothing looks like a link or a button."
+          },
+          {
+            "ruleId": "web.ai.responsive",
+            "status": "pass",
+            "suggestion": "Three 40px avatars and a count fit a 320px viewport."
+          },
+          {
+            "ruleId": "web.ai.color-only",
+            "status": "pass",
+            "suggestion": "No meaning is carried by colour alone."
+          }
+        ]
+      }
+    },
+    "answeredBy": "Claude in VS Code",
+    "answeredAt": "2026-12-08T12:34:03Z"
+  },
+  "illustrations": {
+    "page": "Docs / Avatar Group",
+    "sectionId": "7086:1893",
+    "pairs": [
+      {
+        "source": "Turn on Show Overflow when there are more people than avatars shown.",
+        "do": {
+          "text": "Show the count of people who are not shown.",
+          "nodeId": "7086:1894",
+          "alt": "An avatar group of three avatars followed by the count +2",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Don't hide the count when some people are not shown.",
+          "nodeId": "7086:1917",
+          "alt": "An avatar group of three avatars with no count after them",
+          "madeBy": "plugin"
+        }
+      },
+      {
+        "source": "Use Overlap when the row must be short.",
+        "do": {
+          "text": "Use Overlap to keep the row short.",
+          "nodeId": "7086:1940",
+          "alt": "An avatar group with three overlapping avatars and the count +2",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Don't use Spaced when the row must be short.",
+          "nodeId": "7086:1963",
+          "alt": "An avatar group with three avatars spaced apart and the count +2, taking more width",
+          "madeBy": "plugin"
+        }
+      },
+      {
+        "source": "Use Spaced when each person must be easy to tell apart.",
+        "do": {
+          "text": "Use Spaced when each person must be easy to tell apart.",
+          "nodeId": "7086:1977",
+          "alt": "An avatar group with three avatars spaced apart and the count +2",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Don't overlap the avatars when each person must be easy to tell apart.",
+          "nodeId": "7086:1991",
+          "alt": "An avatar group with three overlapping avatars and the count +2",
+          "madeBy": "plugin"
+        }
+      }
+    ],
+    "anatomy": {
+      "nodeId": "7086:2014",
+      "alt": "A Avatar Group with two numbered markers: 1 avatars2, 2 overflow",
+      "parts": [
+        {
+          "number": 1,
+          "name": "Avatars2",
+          "optional": false,
+          "description": "The slot that holds the avatars of the group."
+        },
+        {
+          "number": 2,
+          "name": "Overflow",
+          "optional": true,
+          "description": "The count of people who are not shown, such as +1."
+        }
+      ]
+    },
+    "complete": true,
+    "missing": []
+  },
+  "figmaUrl": "https://www.figma.com/design/28ihPotpwxXSMpDSDmai5v/?node-id=56-15608",
+  "exportedAt": "2026-12-08T12:33:18.662Z"
+}

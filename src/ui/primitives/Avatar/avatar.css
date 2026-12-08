@@ -21,27 +21,44 @@
 }
 
 .avatar {
+  align-items: center;
   border-radius: var(--avatar-border-radius);
-  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
   height: var(--avatar-diameter);
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
   width: var(--avatar-diameter);
-  > img,
-  > svg {
+  > img {
     border-radius: var(--avatar-border-radius);
-    height: auto;
-    width: 100%;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
     position: absolute;
     top: 0;
-    left: 0;
+    width: 100%;
   }
+}
 
-  > svg {
-    background: var(--sds-color-background-brand-default);
-    > text {
-      fill: var(--sds-color-text-brand-on-brand);
-      font-size: var(--sds-typography-scale-07);
-    }
-  }
+/* The focus ring of a button avatar sits outside its edge. */
+.avatar.avatar-button {
+  overflow: visible;
+}
+
+.avatar-initials {
+  background: var(--sds-color-background-brand-default);
+  color: var(--sds-color-text-brand-on-brand);
+}
+
+.avatar-size-large .avatar-initials-text {
+  font: var(--sds-font-subheading);
+}
+.avatar-size-medium .avatar-initials-text {
+  font: var(--sds-font-body-base);
+}
+.avatar-size-small .avatar-initials-text {
+  font: var(--sds-font-body-small);
 }
 
 .avatar-block {
@@ -50,7 +67,9 @@
   display: grid;
   grid-template-areas: "avatar title";
   grid-template-columns: auto 1fr;
-  column-gap: var(--sds-size-space-200);
+  /* Figma: the block hugs its content, avatar and Info 12px apart (Space/300) */
+  width: fit-content;
+  column-gap: var(--sds-size-space-300);
   row-gap: var(--sds-size-space-050);
 
   &:has(> .text-body-base) {
@@ -67,6 +86,8 @@
 
   > .text-body-base {
     grid-area: description;
+    /* Figma: Body Base with its own line height (140%), not the body text line height */
+    font: var(--sds-font-body-base);
   }
 }
 
@@ -75,6 +96,9 @@
 }
 .avatar-shape-square {
   --avatar-border-radius: var(--sds-size-radius-200);
+  &.avatar-size-small {
+    --avatar-border-radius: var(--sds-size-radius-100);
+  }
 }
 
 .avatar-size-small {
@@ -90,47 +114,40 @@
 .avatar-group {
   align-items: center;
   display: flex;
-  gap: var(--sds-size-space-300);
+  gap: var(--avatar-group-overflow-gap);
 
-  > .avatar + .avatar {
-    margin-left: calc(var(--sds-size-space-300) * -1 + var(--avatar-group-gap));
+  > .avatar-group-avatars {
+    align-items: center;
+    display: flex;
+    /* A gap cannot be negative in CSS, so the gap is a margin on every avatar after the first. */
+    > .avatar + .avatar {
+      margin-left: var(--avatar-group-gap);
+    }
   }
   > .avatar-group-overflow {
     align-items: center;
     background: var(--sds-color-background-default-secondary);
     border-radius: var(--sds-size-radius-200);
-    color: var(--sds-color-text-default-secondary);
+    color: var(--sds-color-text-default-default);
     display: flex;
-    justify-content: center;
+    flex-shrink: 0;
     font: var(--sds-font-body-small);
-    font-weight: var(--sds-typography-body-font-weight-strong);
-    height: var(--sds-typography-scale-05);
-    width: var(--sds-typography-scale-05);
+    justify-content: center;
+    padding: var(--sds-size-space-100);
+    white-space: nowrap;
   }
 
-  &.avatar-group-spacing-100 {
-    --avatar-group-gap: var(--sds-size-space-100);
-  }
-  &.avatar-group-spacing-200 {
-    --avatar-group-gap: var(--sds-size-space-200);
-  }
-  &.avatar-group-spacing-300 {
-    --avatar-group-gap: var(--sds-size-space-300);
-  }
-  &.avatar-group-spacing-negative-100,
-  &.avatar-group-spacing-negative-200,
-  &.avatar-group-spacing-negative-300 {
-    > .avatar {
+  /* Figma Spacing=Overlap */
+  &.avatar-group-spacing-overlap {
+    --avatar-group-gap: var(--sds-size-space-negative-200);
+    --avatar-group-overflow-gap: var(--sds-size-space-200);
+    > .avatar-group-avatars > .avatar {
       box-shadow: var(--sds-effects-shadows-drop-shadow-200);
     }
   }
-  &.avatar-group-spacing-negative-100 {
-    --avatar-group-gap: var(--sds-size-space-negative-100);
-  }
-  &.avatar-group-spacing-negative-200 {
-    --avatar-group-gap: var(--sds-size-space-negative-200);
-  }
-  &.avatar-group-spacing-negative-300 {
-    --avatar-group-gap: var(--sds-size-space-negative-300);
+  /* Figma Spacing=Spaced */
+  &.avatar-group-spacing-spaced {
+    --avatar-group-gap: var(--sds-size-space-100);
+    --avatar-group-overflow-gap: var(--sds-size-space-100);
   }
 }
