@@ -67,7 +67,9 @@
   display: grid;
   grid-template-areas: "avatar title";
   grid-template-columns: auto 1fr;
-  column-gap: var(--sds-size-space-200);
+  /* Figma: the block hugs its content, avatar and Info 12px apart (Space/300) */
+  width: fit-content;
+  column-gap: var(--sds-size-space-300);
   row-gap: var(--sds-size-space-050);
 
   &:has(> .text-body-base) {
@@ -84,6 +86,8 @@
 
   > .text-body-base {
     grid-area: description;
+    /* Figma: Body Base with its own line height (140%), not the body text line height */
+    font: var(--sds-font-body-base);
   }
 }
 

@@ -93,7 +93,9 @@ export const AvatarButton = React.forwardRef(function AvatarButton(
 });
 
 export type AvatarBlockProps = React.ComponentPropsWithoutRef<"div"> & {
+  /** Figma "Title": the person's name. */
   title: string;
+  /** Figma "Description": one short line about the person, such as their role. */
   description?: string;
 };
 export const AvatarBlock = ({

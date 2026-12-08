@@ -53,11 +53,28 @@ export const StoryAvatarButton: StoryObj<typeof AvatarButton> = {
 
 export const StoryAvatarBlock: StoryObj<typeof AvatarBlock> = {
   name: "Avatar Block",
-  args: {},
-  render: () => (
-    <AvatarBlock title="Full Name" description="@fullname420">
-      <AvatarButton square size="large" src={avatarSample} />
+  args: { title: "Title", description: "Description" },
+  render: (args) => (
+    <AvatarBlock {...args}>
+      <Avatar size="large" src={avatarSample} initials="F" />
     </AvatarBlock>
+  ),
+};
+
+export const StoryAvatarBlockList: StoryObj<typeof AvatarBlock> = {
+  name: "Avatar Block list",
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--sds-size-space-400)" }}>
+      <AvatarBlock title="Ana Torres" description="Product designer">
+        <Avatar size="large" src={avatarSample} initials="A" />
+      </AvatarBlock>
+      <AvatarBlock title="Leo Martín" description="Engineer">
+        <Avatar size="large" initials="L" />
+      </AvatarBlock>
+      <AvatarBlock title="Sara Gil" description="Researcher">
+        <Avatar size="large" initials="S" />
+      </AvatarBlock>
+    </div>
   ),
 };
 
