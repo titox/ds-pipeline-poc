@@ -54,6 +54,7 @@ export const StoryAvatarButton: StoryObj<typeof AvatarButton> = {
 export const StoryAvatarBlock: StoryObj<typeof AvatarBlock> = {
   name: "Avatar Block",
   args: { title: "Title", description: "Description" },
+  parameters: { controls: { include: ["title", "description"] } },
   render: (args) => (
     <AvatarBlock {...args}>
       <Avatar size="large" src={avatarSample} initials="F" />
