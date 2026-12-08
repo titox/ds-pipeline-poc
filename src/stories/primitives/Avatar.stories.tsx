@@ -64,32 +64,50 @@ export const StoryAvatarBlock: StoryObj<typeof AvatarBlock> = {
 export const StoryAvatarGroup: StoryObj<typeof AvatarGroup> = {
   name: "Avatar Group",
   args: {
-    spacing: "200",
+    spacing: "spaced",
+    showOverflow: true,
     max: 3,
   },
   argTypes: {
     spacing: {
-      options: [
-        "100",
-        "200",
-        "300",
-        "negative-100",
-        "negative-200",
-        "negative-300",
-      ],
-      control: {
-        type: "select",
-      },
+      options: ["overlap", "spaced"],
+      control: { type: "radio" },
     },
   },
   render: (args) => (
     <AvatarGroup {...args}>
-      <Avatar initials="A" />
       <Avatar src={avatarSample} />
-      <Avatar initials="B" />
       <Avatar src={avatarSample} />
-      <Avatar initials="C" />
+      <Avatar src={avatarSample} />
+      <Avatar src={avatarSample} />
       <Avatar src={avatarSample} />
     </AvatarGroup>
+  ),
+};
+
+export const StoryAvatarGroupVariants: StoryObj<typeof AvatarGroup> = {
+  name: "Avatar Group variants",
+  render: () => (
+    <Flex direction="column" gap="400">
+      {(["overlap", "spaced"] as const).map((spacing) => (
+        <AvatarGroup key={spacing} spacing={spacing} max={3}>
+          <Avatar src={avatarSample} />
+          <Avatar src={avatarSample} />
+          <Avatar src={avatarSample} />
+          <Avatar src={avatarSample} />
+        </AvatarGroup>
+      ))}
+      <AvatarGroup spacing="spaced" max={3} showOverflow={false}>
+        <Avatar src={avatarSample} />
+        <Avatar src={avatarSample} />
+        <Avatar src={avatarSample} />
+        <Avatar src={avatarSample} />
+      </AvatarGroup>
+      <AvatarGroup spacing="overlap" max={3}>
+        {Array.from({ length: 15 }, (_, i) => (
+          <Avatar key={i} src={avatarSample} />
+        ))}
+      </AvatarGroup>
+    </Flex>
   ),
 };

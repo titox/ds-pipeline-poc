@@ -6,9 +6,10 @@ import figma from "figma"
 
 const instance = figma.selectedInstance
 const spacing = instance.getEnum("Spacing", {
-  Overlap: "negative-200",
-  Spaced: "100",
+  Overlap: "overlap",
+  Spaced: "spaced",
 })
+const showOverflow = instance.getBoolean("Show Overflow")
 const children = figma.properties.children(["Avatar"])
 
 export default {
@@ -16,6 +17,7 @@ export default {
   imports: ['import { AvatarGroup } from "primitives";'],
   example: figma.code`<AvatarGroup
       ${spacing ? figma.code`spacing="${spacing}"` : ""}
+      ${showOverflow ? "" : figma.code`showOverflow={false}`}
       max={3}
     >
       ${children}
