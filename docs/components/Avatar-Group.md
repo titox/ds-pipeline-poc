@@ -29,7 +29,7 @@ Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each
 | Criterion | Score | Basis |
 |-----------|-------|-------|
 | Reuse | 1/3: One-off use | suggested: No instances on this page. |
-| Pattern Strength | 3/3: Clear, reusable pattern with variants | suggested: 1 variant axis and 4 component properties. |
+| Pattern Strength | 3/3: Clear, reusable pattern with variants | suggested: 1 variant axis and 5 component properties. |
 | System Fit | 2/3: Could fit with some adjustments | suggested: Similar to "Avatar". |
 | Value | - | not scored |
 | Evidence | - | not scored |
@@ -54,6 +54,7 @@ Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each
 <tr><td>Number</td><td><code>TEXT</code></td><td><code>+1</code></td><td>No</td><td>-</td></tr>
 <tr><td>Avatars</td><td><code>SLOT</code></td><td><code>Default</code></td><td>No</td><td>-</td></tr>
 <tr><td>Avatars2</td><td><code>SLOT</code></td><td><code>Default</code></td><td>No</td><td>-</td></tr>
+<tr><td>Max</td><td><code>TEXT</code></td><td><code>3</code></td><td>No</td><td>-</td></tr>
 <tr><td>Spacing</td><td><code>VARIANT</code></td><td><code>Spaced</code></td><td>No</td><td>-</td></tr>
 </tbody>
 </table>
@@ -67,6 +68,7 @@ Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each
 <tr><td>Number</td><td><code>+1</code></td><td><code>+1</code></td></tr>
 <tr><td>Avatars</td><td><code>Property value</code></td><td><code>Default</code></td></tr>
 <tr><td>Avatars2</td><td><code>Property value</code></td><td><code>Default</code></td></tr>
+<tr><td>Max</td><td><code>3</code></td><td><code>3</code></td></tr>
 <tr><td>Spacing</td><td><code>Overlap</code> <code>Spaced</code></td><td><code>Spaced</code></td></tr>
 </tbody>
 </table>
@@ -167,7 +169,7 @@ _The AI model's read of this component: an opinion, not a measurement._
 
 **What AI reads well:**
 - Has component description for better MCP/AI context
-- Has 5 configurable properties
+- Has 6 configurable properties
 - Uses design tokens for consistency
 
 ## Illustrations

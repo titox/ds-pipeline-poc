@@ -31,7 +31,7 @@ Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each
 ## Acceptance criteria
 
 - [ ] Variants: Spacing (Overlap, Spaced)
-- [ ] Properties: Show Overflow, Number, Avatars, Avatars2, Spacing with the defaults below
+- [ ] Properties: Show Overflow, Number, Avatars, Avatars2, Max, Spacing with the defaults below
 - [ ] Lowest contrast 15.3:1, WCAG 2.2 AA needs 4.5:1
 - [ ] Uses design tokens only, no hard-coded values
 
@@ -43,6 +43,7 @@ Overlap pulls the avatars together with Space/Negative 200 (-8px) and gives each
 | Number | +1 | +1 |
 | Avatars | Property value | Default |
 | Avatars2 | Property value | Default |
+| Max | 3 | 3 |
 | Spacing | Overlap, Spaced | Spaced |
 
 ## Tokens

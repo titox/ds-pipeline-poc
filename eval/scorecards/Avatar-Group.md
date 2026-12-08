@@ -1,0 +1,29 @@
+# Avatar-Group scorecard
+
+Round: 1  |  Date: 2026-12-08  |  Verdict: Fail
+
+Measured against the live Figma component set 56:15608 (file 28ihPotpwxXSMpDSDmai5v, read through the Desktop Bridge 2.1.1, read only) and `docs/components/Avatar-Group.contract.json`. Storybook measured on the running server at http://localhost:6016 with `playwright-core` headless Chromium and `@axe-core/playwright`, light and dark (`colorScheme`). Live Figma and the contract agree on every property and token checked.
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Checks | Pass | `npm run lint`: exit 0. Token lint "154 files, 0 errors, 42 warnings" (none in Avatar files). Contract check "18 contracts, 0 errors, 14 warnings"; 3 warnings for this component: Figma properties "Number", "Avatars", "Avatars2" not mapped in `src/figma/primitives/avatar/AvatarGroup.figma.ts`. |
+| 2 | Properties | Fail | Figma properties (live): Show Overflow (BOOLEAN, true), Number (TEXT, "+1"), Avatars (SLOT, Overlap), Avatars2 (SLOT, Spaced), Spacing (VARIANT Overlap/Spaced, default Spaced). Show Overflow -> `showOverflow` (default true) and Spacing -> `spacing` (default "spaced") are props and mapped in Code Connect. Avatars and Avatars2 -> `children` (one slot per variant; accepted reason: both are the same list of Avatar instances). Number has no prop: the code computes "+N" from the number of children minus `max`. `max` is a prop Figma does not have and is not a standard HTML or accessibility attribute. Code Connect hard-codes `max={3}` and does not read Number, so an instance with three avatars and Number "+1" produces code that renders no count (3 children, max 3, overflow 0). |
+| 3 | States | Pass | Contract and Figma list one state, `default`. Present in both stories: `story-variants-light.png`, `story-control-default-light.png`. No Hover, Focus, Disabled, Loading or Error state in the contract; the component is not interactive. The property-driven views were also triggered through story args: overlap, showOverflow false, max 5 (no count), max 1 ("+4") in `story-control-*.png`. |
+| 4 | Visual match | Pass | Computed styles, light (variants story). Overlap: group gap 8px = Space/200; avatar margin-left -8px = Space/Negative 200; avatar box-shadow `rgba(12,12,13,0.05) 0 1px 4px 0, rgba(12,12,13,0.1) 0 1px 4px 0` = Drop Shadow/200 (Figma effects: y 1, blur 4, spread 0, Black/100 a 0.05, Black/200 a 0.10). Spaced: group gap 4px and avatar margin 4px = Space/100, no shadow (Figma: no effect on Spaced). Avatars 40x40 = Icon/Large, radius 9999px = Radius/Full. Overflow: bg rgb(245,245,245) = Background/Default/Secondary #f5f5f5, colour rgb(30,30,30) = Text/Default/Default #1e1e1e, radius 8px = Radius/200, padding 4px = Space/100, font 14px/19.6px Inter 400 = Body Small. Size: code group 135x40 (Overlap) and 155x40 (Spaced) vs Figma 136x40 and 156x40; overflow 23x27.6 vs 24x28, the 1px is text width and line-height rounding (font rendering, ignored). Stacking order matches (Figma itemReverseZIndex false: later avatars on top). Side by side: `figma-overlap.png`, `figma-spaced.png` vs `story-variants-light.png`. |
+| 5 | Accessibility | Pass | axe on both stories (light and dark): 0 critical, 0 serious; 3 moderate page-level best-practice rules from the bare story page (`landmark-one-main`, `page-has-heading-one`, `region`), not the component. `color-contrast`, `image-alt` and `presentation-role-conflict` pass. Keyboard: Tab from the start of the variants story leaves focus on BODY; the group has no focus stop, which is correct for non-interactive content (Figma audit: presentational). Text contrast of the count: 15.29:1 light. Images render with `alt=""` (decorative), as in the story. Earlier tool evidence: figma_scan_code_accessibility 0 critical, 1 warning (axe "region"). |
+| 6 | Themes | Pass | Dark (`colorScheme: "dark"`): overflow bg rgb(44,44,44) and text rgb(255,255,255), equal to the live Figma SDS Dark values of Background/Default/Secondary (44,44,44) and Text/Default/Default (255,255,255); contrast 13.97:1. Gaps, margins, sizes, radius and shadow identical to light. Screenshot `story-variants-dark.png`. axe dark: same 3 moderate page-level rules only. |
+
+Screenshots: `eval/scorecards/Avatar-Group/` (figma-overlap.png, figma-spaced.png, story-variants-{light,dark}.png, story-control-{default,overlap,noOverflow,max5,max1}-{light,dark}.png).
+
+## To fix in code
+- `src/ui/primitives/Avatar/Avatar.tsx:118` `max` is a prop that Figma does not have, and Figma "Number" (TEXT, default "+1") has no prop. Either map Number to a prop (for example an overflow count or label the caller sets) or get a design decision that the count is derived, and record that reason in the contract or component docs.
+- `src/figma/primitives/avatar/AvatarGroup.figma.ts:13` and `:21` Number is not read and `max={3}` is hard-coded, so the generated snippet for a Figma instance with Number "+1" renders no count. Map "Number" and the "Avatars"/"Avatars2" slots (contract check warnings).
+
+## Design issues (for the designer)
+- Figma lint (wcag): 6 warnings for missing alt text on the sample photos inside the slots (content of the sample, not of the component).
+- The overflow chip background against the page is 1.09:1 light and 1.19:1 dark (Background/Default/Secondary on white / on #1e1e1e). Not a WCAG failure because the "+N" text carries the meaning (15.29:1 and 13.97:1), reported for information.
+- The count is read as a bare "+N" by screen readers with no context such as "N more people"; Figma has no accessibility note for it (audit: presentational). Worth a design decision on the announced text.
+
+## Not verified
+- Code adherence audit (figma_audit_code_adherence): could not be run, it needs a design-system argument not available here. Does not affect the criteria above.
+- Second brand: not applicable until the Brand collection exists in Figma.
