@@ -23,20 +23,15 @@ function renderInitialsAndImage({
 }) {
   return (
     <>
-      {initials && (
-        <svg viewBox="0 0 100 100" aria-hidden={alt ? undefined : "true"}>
-          {alt && <title>{alt}</title>}
-          <text
-            x="50%"
-            y="50%"
-            alignmentBaseline="middle"
-            dominantBaseline="middle"
-            textAnchor="middle"
-            dy=".125em"
-          >
-            {initials}
-          </text>
-        </svg>
+      {initials && !src && (
+        <span
+          className="avatar-initials-text"
+          role={alt ? "img" : undefined}
+          aria-label={alt || undefined}
+          aria-hidden={alt ? undefined : "true"}
+        >
+          {initials}
+        </span>
       )}
       {src && <img src={src} alt={alt} />}
     </>
@@ -51,7 +46,7 @@ export function Avatar({
   square = false,
   initials,
   alt = "",
-  size = "medium",
+  size = "large",
   ...props
 }: AvatarProps) {
   const classNames = clsx(
@@ -77,7 +72,7 @@ export const AvatarButton = React.forwardRef(function AvatarButton(
     square = false,
     initials,
     alt = "",
-    size = "medium",
+    size = "large",
     ...props
   }: AvatarButtonProps,
   ref: React.ForwardedRef<HTMLElement>,

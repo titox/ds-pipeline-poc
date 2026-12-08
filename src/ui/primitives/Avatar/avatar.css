@@ -21,27 +21,44 @@
 }
 
 .avatar {
+  align-items: center;
   border-radius: var(--avatar-border-radius);
-  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
   height: var(--avatar-diameter);
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
   width: var(--avatar-diameter);
-  > img,
-  > svg {
+  > img {
     border-radius: var(--avatar-border-radius);
-    height: auto;
-    width: 100%;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
     position: absolute;
     top: 0;
-    left: 0;
+    width: 100%;
   }
+}
 
-  > svg {
-    background: var(--sds-color-background-brand-default);
-    > text {
-      fill: var(--sds-color-text-brand-on-brand);
-      font-size: var(--sds-typography-scale-07);
-    }
-  }
+/* The focus ring of a button avatar sits outside its edge. */
+.avatar.avatar-button {
+  overflow: visible;
+}
+
+.avatar-initials {
+  background: var(--sds-color-background-brand-default);
+  color: var(--sds-color-text-brand-on-brand);
+}
+
+.avatar-size-large .avatar-initials-text {
+  font: var(--sds-font-subheading);
+}
+.avatar-size-medium .avatar-initials-text {
+  font: var(--sds-font-body-base);
+}
+.avatar-size-small .avatar-initials-text {
+  font: var(--sds-font-body-small);
 }
 
 .avatar-block {
@@ -75,6 +92,9 @@
 }
 .avatar-shape-square {
   --avatar-border-radius: var(--sds-size-radius-200);
+  &.avatar-size-small {
+    --avatar-border-radius: var(--sds-size-radius-100);
+  }
 }
 
 .avatar-size-small {

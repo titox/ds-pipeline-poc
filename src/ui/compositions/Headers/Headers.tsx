@@ -154,7 +154,11 @@ export function HeaderAuth() {
             {user ? (
               <MenuTrigger>
                 <AnchorOrButton className={clsx("header-auth-avatar-button")}>
-                  <Avatar src={user.avatar} initials={user.name.charAt(0)} />
+                  <Avatar
+                    src={user.avatar}
+                    initials={user.name.charAt(0)}
+                    size="medium"
+                  />
                   <IconChevronDown />
                 </AnchorOrButton>
                 <MenuPopover placement="bottom right">
