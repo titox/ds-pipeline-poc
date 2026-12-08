@@ -300,6 +300,41 @@
       "file": "img/Avatar/anatomy-avatar.png",
       "frame": "Anatomy / Avatar",
       "scale": 4
+    },
+    "7086:1894": {
+      "file": "img/Avatar-Group/do-show-the-count-of-people-who-are-not-shown.png",
+      "frame": "Do / Show the count of people who are not shown",
+      "scale": 4
+    },
+    "7086:1917": {
+      "file": "img/Avatar-Group/dont-dont-hide-the-count-when-some-people-are-not-shown.png",
+      "frame": "Don't / Don't hide the count when some people are not shown",
+      "scale": 4
+    },
+    "7086:1940": {
+      "file": "img/Avatar-Group/do-use-overlap-to-keep-the-row-short.png",
+      "frame": "Do / Use Overlap to keep the row short",
+      "scale": 4
+    },
+    "7086:1963": {
+      "file": "img/Avatar-Group/dont-dont-use-spaced-when-the-row-must-be-short.png",
+      "frame": "Don't / Don't use Spaced when the row must be short",
+      "scale": 4
+    },
+    "7086:1977": {
+      "file": "img/Avatar-Group/do-use-spaced-when-each-person-must-be-easy-to-tell-apart.png",
+      "frame": "Do / Use Spaced when each person must be easy to tell apart",
+      "scale": 4
+    },
+    "7086:1991": {
+      "file": "img/Avatar-Group/dont-dont-overlap-the-avatars-when-each-person-must-be-easy-to-t.png",
+      "frame": "Don't / Don't overlap the avatars when each person must be easy to t",
+      "scale": 4
+    },
+    "7086:2014": {
+      "file": "img/Avatar-Group/anatomy-avatar-group.png",
+      "frame": "Anatomy / Avatar Group",
+      "scale": 4
     }
   }
 }
