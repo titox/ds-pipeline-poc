@@ -29,7 +29,7 @@ A component goes back a step by itself: a new contract export after the last rev
 | Button Group | Built | 86% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Icon Button | Built | 96% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Input Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | Fail (round 2, 2026-11-25) | 14 | Yes | Has a documentation page without a passing review. |
-| Notification | Built | 95% (v4) | 2026-12-09 | Yes | Yes | Yes | None | 7 | No |  |
+| Notification | Built | 97% (v4) | 2026-12-09 | Yes | Yes | Yes | None | 7 | No |  |
 | Search | Built | 88% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Select Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Slider Field | Built | 91% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |

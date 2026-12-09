@@ -1,6 +1,6 @@
 # Notification
 
-> **Audit score: 95/100**
+> **Audit score: 97/100**
 
 Notification shows a short message with a title and body text inside the page. It has two variants, Message and Alert, and can show an icon, an action button and a close button.
 
@@ -87,8 +87,8 @@ Keywords: message, alert, feedback, callout, banner
 
 | Metric | Count |
 |--------|-------|
-| Total items | 34 |
-| Design tokens | 34 |
+| Total items | 31 |
+| Design tokens | 31 |
 | Hard-coded values | 0 |
 
 ### Colours
@@ -107,11 +107,8 @@ Keywords: message, alert, feedback, callout, banner
 - <span class="swatch" style="background:#ec221f"></span>`Border/Danger/Tertiary` → #ec221f (Using Border/Danger/Tertiary token)
 - <span class="swatch" style="background:#900b09"></span>`Icon/Danger/On Danger Tertiary` → #900b09 (Using Icon/Danger/On Danger Tertiary token)
 - <span class="swatch" style="background:#900b09"></span>`Text/Danger/On Danger Tertiary` → #900b09 (Using Text/Danger/On Danger Tertiary token)
-- <span class="swatch" style="background:#ec221f"></span>`Background/Danger/Default` → #ec221f (Using Background/Danger/Default token)
-- <span class="swatch" style="background:#c00f0c"></span>`Border/Danger/Secondary` → #c00f0c (Using Border/Danger/Secondary token)
-- <span class="swatch" style="background:#fee9e7"></span>`Icon/Danger/On Danger` → #fee9e7 (Using Icon/Danger/On Danger token)
-- <span class="swatch" style="background:#fee9e7"></span>`Text/Danger/On Danger` → #fee9e7 (Using Text/Danger/On Danger token)
 - <span class="swatch" style="background:#900b09"></span>`Icon/Danger/Default` → #900b09 (Using Icon/Danger/Default token)
+- <span class="swatch" style="background:#900b09"></span>`Text/Danger/Default` → #900b09 (Using Text/Danger/Default token)
 
 ### Spacing
 
@@ -162,15 +159,14 @@ Patterns: [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/pattern
 | Check | Status | Details |
 |-------|--------|---------|
 | Minimum font size | ✅ Pass | Smallest text is 16px, meets readability guidelines |
-| Color contrast | ⚠️ Warning | "Button" in "Variant=Alert" has 3.7:1 contrast. Meets large text AA (3:1) but not normal text (4.5:1). 6 text layers measured, disabled variants excluded. |
+| Color contrast | ✅ Pass | Lowest contrast ratio is 8.0:1, meets WCAG AA (4.5:1). 6 text layers measured, disabled variants excluded. |
 
 ## Web · WCAG 2.2 + Ruby DS review
 
-**Score:** 8.5/11 (77%)
+**Score:** 9.5/11 (86%)
 
 | Rule | Status | Details |
 |------|--------|---------|
-| Text contrast ≥ 4.5:1 (3:1 large) | ❌ Fail | 1 text layers below contrast minimum: 'Button' 3.73:1 |
 | Ruby font (Fira Sans) | ⚠️ Warning | 6 text layers not using Fira Sans: 'Title' Inter, 'Body text.' Inter, 'Button' Inter, … |
 | Icon and control sizes on Ruby size scale | ⚠️ Warning | 1 sizes off the Ruby size scale: 'Icon Button' icon 36×36 |
 | Real copy, not placeholders | ⚠️ Warning | 4 text layers use placeholder copy ('Title', 'Button'). Use real words such as "Save profile" so examples read like the product |
@@ -188,7 +184,7 @@ What reaches AI coding tools through Figma's MCP server. Not part of the audit s
 
 | Check | Status | Result | Details |
 |-------|--------|--------|---------|
-| Variables mapped to code | ✅ Pass | 24 of 24 | Every variable has code syntax, so AI tools get your real token names |
+| Variables mapped to code | ✅ Pass | 22 of 22 | Every variable has code syntax, so AI tools get your real token names |
 | Auto layout | ✅ Pass | 6 of 6 | Every container uses auto layout, which AI tools turn into flexbox |
 | Property names | ✅ Pass | Clean | Property and value names carry cleanly into the generated props |
 | Usage guidance | ✅ Pass | 1262 chars | The description says when and how to use it, and AI tools receive it as instructions |

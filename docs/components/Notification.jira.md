@@ -2,7 +2,7 @@
 
 Open in Figma: https://www.figma.com/design/28ihPotpwxXSMpDSDmai5v/?node-id=124-8256
 
-**Audit score:** 95%
+**Audit score:** 97%
 
 ## Summary
 
@@ -43,7 +43,7 @@ Keywords: message, alert, feedback, callout, banner
 - [ ] Button Danger uses `<button>`; keyboard Enter, Space
 - [ ] Icon Button Danger uses `<button>`; keyboard Enter, Space
 - [ ] Visible focus ring on every interactive element (WCAG 2.4.7)
-- [ ] Lowest contrast 3.7:1, WCAG 2.2 AA needs 4.5:1
+- [ ] Lowest contrast 8.0:1, WCAG 2.2 AA needs 4.5:1
 - [ ] Uses design tokens only, no hard-coded values
 
 ## Variants & properties
@@ -95,7 +95,7 @@ Keywords: message, alert, feedback, callout, banner
 
 ## Tokens
 
-**34 tokens in use · 0 hard-coded values to map**
+**31 tokens in use · 0 hard-coded values to map**
 
 ### Tokens in use
 
@@ -114,11 +114,8 @@ Keywords: message, alert, feedback, callout, banner
 | Colours | `Border/Danger/Tertiary` | #ec221f | strokes | Variable |
 | Colours | `Icon/Danger/On Danger Tertiary` | #900b09 | strokes | Variable |
 | Colours | `Text/Danger/On Danger Tertiary` | #900b09 | fills | Variable |
-| Colours | `Background/Danger/Default` | #ec221f | fills | Variable |
-| Colours | `Border/Danger/Secondary` | #c00f0c | strokes | Variable |
-| Colours | `Icon/Danger/On Danger` | #fee9e7 | strokes | Variable |
-| Colours | `Text/Danger/On Danger` | #fee9e7 | fills | Variable |
 | Colours | `Icon/Danger/Default` | #900b09 | strokes | Variable |
+| Colours | `Text/Danger/Default` | #900b09 | fills | Variable |
 | Spacing | `Space/400` | 16px | padding top | Variable |
 | Spacing | `Space/300` | 12px | item spacing | Variable |
 | Spacing | `Space/100` | 4px | item spacing | Variable |
@@ -155,7 +152,6 @@ Patterns: [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/pattern
 
 | Platform | Check | Status | Details |
 |---|---|---|---|
-| Web · WCAG 2.2 + Ruby DS | Text contrast ≥ 4.5:1 (3:1 large) | Fail | 1 text layers below contrast minimum: 'Button' 3.73:1 |
 | Web · WCAG 2.2 + Ruby DS | Ruby font (Fira Sans) | Warning | 6 text layers not using Fira Sans: 'Title' Inter, 'Body text.' Inter, 'Button' Inter, … |
 | Web · WCAG 2.2 + Ruby DS | Icon and control sizes on Ruby size scale | Warning | 1 sizes off the Ruby size scale: 'Icon Button' icon 36×36 |
 | Web · WCAG 2.2 + Ruby DS | Real copy, not placeholders | Warning | 4 text layers use placeholder copy ('Title', 'Button'). Use real words such as "Save profile" so examples read like the product |
