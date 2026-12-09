@@ -17,6 +17,16 @@ Talk to the designer in the language they write in. Everything written to the re
 
 The documentation goes to one or two destinations, Supernova and Docusaurus. Which ones are active is read from `destinations` in `docs/pages/site.config.json`; during the PoC both are active. A step marked **Supernova only.** or **Docusaurus only.** is skipped, without a word, when that destination is off, so dropping a platform after the comparison is a one-line change.
 
+## First rule: no copy and paste (Ruby DS)
+
+This rule comes before every other rule of this skill. The designer decided it on 9 December 2026: it is the main requirement of this version.
+
+**Ruby DS: nothing is copied or pasted by the designer. Claude reads exports, writes AI text and proposes pictures through MCP tools only. If a needed tool is missing, the run stops and reports it as a defect; it never falls back to copy and paste.**
+
+- Never ask the designer to press "Copy request for Claude", to paste anything into the chat, or to paste anything into the plugin. The RubyLint Local routes of steps 3b, 3c and 4a do not apply to a Ruby DS run.
+- At the start of every Ruby DS run, check that every tool listed in "Ruby DS: waking, feed and cards" is loaded (ToolSearch). If one is missing, stop before Phase 1, tell the designer which tool is missing and that the fix is to reconnect `figma-console` (or start a new session), and record it as a defect for the pilot report.
+- A Ruby DS tool that fails mid-run is reported in the feed and in the chat as a defect. The run waits for it to be fixed; it does not switch to a manual route.
+
 ## Who owns each part
 
 The stakeholders asked for this on 26 November 2026; the full table is in `docs/PROCESS.md` ("Who owns what").
@@ -51,7 +61,7 @@ These exist because each one was a decision the designer made. Breaking one cost
 - **No push to `main`.** Every commit of a run goes to the run's branch `ship/<slug>` (step 0), and the whole run ends in one pull request (step 17). Everything that writes to the repository happens before it is opened; after the merge nothing is written. The merge is the review and the deploy, so it stays with the designer, standing in for the design system lead.
 - **Anonymous repository.** Commit with `git -c user.name="DS PoC" -c user.email="noreply@users.noreply.github.com"` and no co-author line. No personal or client names anywhere.
 - **Unknowns stop the run.** If a fact is missing or two sources disagree, ask one question instead of choosing.
-- **A bridge tool that fails does not stop the run.** Fall back to the manual method written in the step, and record the tool and the error for the pilot report.
+- **A bridge tool that fails does not stop the run.** Fall back to the manual method written in the step, and record the tool and the error for the pilot report. **Ruby DS:** this does not apply. A failing or missing Ruby DS tool stops the run and is reported as a defect; there is no copy-and-paste fallback (see "First rule: no copy and paste").
 
 ## Progress notes
 

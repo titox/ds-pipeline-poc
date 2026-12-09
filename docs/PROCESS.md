@@ -97,6 +97,8 @@ The illustrations belong to the design side and are not part of the development 
 
 ## What we decided and why
 
+- **Ruby DS: no copy and paste, ever (first requirement, decided 9 December 2026).** Nothing is copied or pasted by the designer. Claude reads exports, writes AI text and proposes pictures through MCP tools only. If a needed tool is missing, the run stops and reports it as a defect; it never falls back to copy and paste.
+
 - **React only for now.** One platform is enough to prove the pipeline. Other platforms can follow once it works.
 - **Two brands, each with light and dark.** One extra brand shows that theming works without multiplying the effort for every new brand. The second brand uses a made-up colour palette with no real branding.
 - **Brand lives in its own Figma collection.** Light and dark are separate from brand, so adding a brand later does not touch the existing modes.
