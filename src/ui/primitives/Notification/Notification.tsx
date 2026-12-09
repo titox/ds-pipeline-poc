@@ -6,9 +6,10 @@ import "./notification.css";
 
 type NotificationVariant = "message" | "alert";
 
-// TODO: notification still needs an onDismiss handler or something
 export type NotificationProps = React.ComponentPropsWithoutRef<"div"> & {
   isDismissible?: boolean;
+  /** Called when the close button is pressed (mouse, Enter or Space). */
+  onDismiss?: () => void;
   icon?: ReactNode;
   variant?: NotificationVariant;
 };
@@ -16,6 +17,7 @@ export function Notification({
   children,
   className,
   isDismissible,
+  onDismiss,
   icon,
   variant = "message",
   ...props
@@ -35,6 +37,7 @@ export function Notification({
             size="small"
             variant="danger-subtle"
             aria-label="Dismiss notification"
+            onPress={onDismiss}
           >
             <IconX />
           </DestructiveIconButton>
@@ -43,6 +46,7 @@ export function Notification({
             size="small"
             variant="subtle"
             aria-label="Dismiss notification"
+            onPress={onDismiss}
           >
             <IconX />
           </IconButton>

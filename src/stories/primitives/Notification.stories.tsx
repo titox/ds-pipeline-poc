@@ -23,6 +23,7 @@ type NotificationStoryArgs = {
   hasButton: boolean;
   title: string;
   body: string;
+  onDismiss?: () => void;
 };
 
 // Figma defaults (Notification 124:8256): Message, Dismissible, Has Icon and
@@ -35,11 +36,13 @@ const renderNotification = ({
   hasButton,
   title,
   body,
+  onDismiss,
 }: NotificationStoryArgs) => (
   <div style={{ width: 300 }}>
     <Notification
       variant={variant}
       isDismissible={isDismissible}
+      onDismiss={onDismiss}
       icon={hasIcon ? <IconInfo size="20" /> : undefined}
     >
       <TextStrong>{title}</TextStrong>
@@ -70,6 +73,7 @@ export const StoryNotification: StoryObj<NotificationStoryArgs> = {
   args: defaults,
   argTypes: {
     variant: { control: { type: "select" }, options: ["message", "alert"] },
+    onDismiss: { action: "dismissed" },
   },
   render: renderNotification,
 };

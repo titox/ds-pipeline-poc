@@ -27,6 +27,11 @@
     > .button {
       margin-top: var(--sds-size-space-400);
     }
+    /* Figma uses Body Base (line height 140%) for the body text; Text adds the
+       longer reading line height, so the token's own value is restored here. */
+    > .text-body-base {
+      font: var(--sds-font-body-base);
+    }
   }
 
   > .notification-icon > .icon {
