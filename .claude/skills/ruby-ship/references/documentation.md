@@ -86,7 +86,7 @@ What the export carries: the JSON export of contract version 4 has the key `illu
 
 The two commands, both in SKILL.md:
 
-- Step 3b checks the export: `node .claude/skills/ship-component-v2/scripts/illustrations-from-contract.mjs <the JSON export> --check`. It prints `Illustrations complete: N pairs, anatomy with M parts` and exits with 0, or prints one line per gap and exits with 1. It writes nothing. A contract of version 3, an `illustrations` of `null` or a `complete` of false stops the run.
+- Step 3b checks the export: `node .claude/skills/ruby-ship/scripts/illustrations-from-contract.mjs <the JSON export> --check`. It prints `Illustrations complete: N pairs, anatomy with M parts` and exits with 0, or prints one line per gap and exits with 1. It writes nothing. A contract of version 3, an `illustrations` of `null` or a `complete` of false stops the run.
 - Step 4a converts it: the same command on `docs/components/<Name>.contract.json`, without `--check`, writes `docs/pages/<Name>.illustrations.md` in the format the source file uses (the `do-dont` table with the source of each pair, the anatomy `image` block with its parts, the `## Images` table).
 
 Export: `scripts/export-illustrations.mjs docs/pages/<Name>.illustrations.md` (command in SKILL.md step 4a) writes one PNG per frame at 4x (2560 by 1600) to `docs/pages/img/<Name>/`. It exports every frame id the list names (the last column of the `do-dont` table, the id after `Figma frame` on the anatomy line, the first column of the `## Images` table), whatever the frame is called, so a frame the designer drew by hand and linked in the plugin is exported too. It records each file in `docs/pages/img/index.json`. It uses the Figma REST API with `FIGMA_ACCESS_TOKEN` from `.env` and the file key from `site.config.json`; a `FIGMA_FILE_KEY` set in the environment wins over it (pilot mode uses that for the pilot copy). The `FIGMA_FILE_KEY` in `.env` names another file, so the command in SKILL.md step 4a runs `unset FIGMA_FILE_KEY` after loading `.env`; in pilot mode the pilot copy's key is then given in front of `node`. The preview shows these files, and so does Docusaurus: `npm run docs:pages` copies `docs/pages/img/<Name>/` into the site. Supernova links to the Figma frames instead, so it needs no upload. After any new export from the plugin, the run starts again from SKILL.md step 3 (the checks of 3a and 3b, the copy into `docs/components/`, then step 4a), so the list and the images are made again from the copied contract.
@@ -123,7 +123,7 @@ The designer reviews and edits the text before it goes anywhere. The preview is 
 1. Build the preview from the source file with the bundled script. It renders the tabs, sections and blocks, embeds the live Storybook story, and marks the text that can be edited:
 
    ```bash
-   node .claude/skills/ship-component-v2/scripts/build-preview.mjs docs/pages/<Name>.md
+   node .claude/skills/ruby-ship/scripts/build-preview.mjs docs/pages/<Name>.md
    ```
 
    It writes `docs/pages/<Name>.preview.html`. Do not write this file by hand: it is regenerated after every change to the source. Plain text is editable; code, token names and bold labels are not, because those come from the code and Figma.
@@ -143,7 +143,7 @@ Before any write, read `supernova://skills/use-supernova/SKILL.md` and `referenc
 Build the page bodies with the bundled converter, never by hand, so the page is exactly the agreed source:
 
 ```bash
-node .claude/skills/ship-component-v2/scripts/to-supernova.mjs docs/pages/<Name>.md docs/pages/supernova.config.json <scratch>/<Name>.supernova.json
+node .claude/skills/ruby-ship/scripts/to-supernova.mjs docs/pages/<Name>.md docs/pages/supernova.config.json <scratch>/<Name>.supernova.json
 ```
 
 The script is a thin wrapper: it reads the source with the parser the Docusaurus site uses (`scripts/lib/doc-source.mjs`) and converts it with `scripts/lib/doc-to-supernova.mjs`, which takes the rules for cards, contact, do and don't, status and changelog rows from `scripts/lib/doc-rules.mjs`, shared with the Docusaurus converter. So both destinations hold the same data by construction, and `scripts/lib/parity.test.mjs` (part of `npm run test:scripts`) checks it on every page: it reads the data back from both outputs and fails on any difference. The status block shows the health chips (`SNComponentHealth`) and, below them, every row with its Detail text as a table, in source order under its "Status" heading, like every other section.

@@ -174,7 +174,7 @@ Still to do for the pilot: re-run RubyLint (manual, in Figma) to regenerate the 
 
 Repeat this for every new or changed component. Names in `<>` are placeholders.
 
-The `ship-component-v2` skill differs in two places: it syncs the Figma variables through the bridge at the start of every run (`scripts/tokens/bridge/README.md`), and it ends with one pull request instead of a push to `main`.
+The `ruby-ship (formerly ship-component-v2)` skill differs in two places: it syncs the Figma variables through the bridge at the start of every run (`scripts/tokens/bridge/README.md`), and it ends with one pull request instead of a push to `main`.
 
 1. **Design in Figma.** Use token variables only (no raw colours or sizes). Follow the state standard: Default, Hover, Focus, Disabled, plus Error for form fields and Loading for buttons.
 2. **Audit with RubyLint, by hand.** The designer runs the plugin in Figma, reviews the result and fixes what it flags. Export the Markdown spec and the JSON contract for each component into one folder (file names `<component-name>-markdown.md` and `<component-name>-json.json`). They are then copied into `docs/components/` as `<Name>.md` and `<Name>.contract.json` and committed. A terminal runner exists (`npm run rubylint`, see `scripts/rubylint/README.md`) but it is not used for audits: the manual run is the standard.

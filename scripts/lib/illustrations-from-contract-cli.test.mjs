@@ -1,4 +1,4 @@
-// The command line wrapper .claude/skills/ship-component-v2/scripts/illustrations-from-contract.mjs,
+// The command line wrapper .claude/skills/ruby-ship/scripts/illustrations-from-contract.mjs,
 // run on the fixture and on temporary copies of it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const cli = path.resolve(import.meta.dirname, "..", "..", ".claude", "skills", "ship-component-v2", "scripts", "illustrations-from-contract.mjs");
+const cli = path.resolve(import.meta.dirname, "..", "..", ".claude", "skills", "ruby-ship", "scripts", "illustrations-from-contract.mjs");
 const fixture = path.resolve(import.meta.dirname, "fixtures", "Sample-Field.contract.json");
 const run = (args, cwd) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", cwd });
 

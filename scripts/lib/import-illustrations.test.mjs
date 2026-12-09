@@ -1,4 +1,4 @@
-// .claude/skills/ship-component-v2/scripts/import-illustrations.mjs: the zip from
+// .claude/skills/ruby-ship/scripts/import-illustrations.mjs: the zip from
 // "Download images" in RubyLint Local goes into docs/pages/img/<Name>/.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const cli = path.resolve(import.meta.dirname, "..", "..", ".claude", "skills", "ship-component-v2", "scripts", "import-illustrations.mjs");
+const cli = path.resolve(import.meta.dirname, "..", "..", ".claude", "skills", "ruby-ship", "scripts", "import-illustrations.mjs");
 const hasZip = spawnSync("zip", ["-v"]).status === 0 && spawnSync("unzip", ["-v"]).status === 0;
 
 const md = `# Sample Field: illustrations
