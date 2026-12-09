@@ -13,7 +13,13 @@ const icon = instance.getBoolean("Has Icon", {
   false: undefined,
 });
 const isDismissible = instance.getBoolean("Dismissible");
-const button = figma.properties.children(["Button"]);
+// "Has Button" shows the action button. "Title2" is the Figma slot that holds the
+// icon, the text, the action button and the close button; in code that is the
+// Notification itself and its children, so it has no prop of its own.
+const button = instance.getBoolean("Has Button", {
+  true: figma.properties.children(["Button"]),
+  false: undefined,
+});
 const body = instance.getString("Body");
 const variant = instance.getEnum("Variant", {
   Message: "message",
