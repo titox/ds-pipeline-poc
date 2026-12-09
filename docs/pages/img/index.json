@@ -370,6 +370,41 @@
       "file": "img/Avatar-Block/anatomy-avatar-block.png",
       "frame": "Anatomy / Avatar Block",
       "scale": 4
+    },
+    "7199:50": {
+      "file": "img/Notification/do-use-alert-when-something-needs-attention-such-as-a-failed-p.png",
+      "frame": "Do / Use Alert when something needs attention, such as a failed p",
+      "scale": 4
+    },
+    "7199:70": {
+      "file": "img/Notification/dont-dont-use-alert-for-a-routine-message-such-as-a-saved-change.png",
+      "frame": "Don't / Don't use Alert for a routine message such as a saved change",
+      "scale": 4
+    },
+    "7199:90": {
+      "file": "img/Notification/do-keep-the-title-short-and-put-the-detail-in-the-body.png",
+      "frame": "Do / Keep the title short and put the detail in the body",
+      "scale": 4
+    },
+    "7199:110": {
+      "file": "img/Notification/dont-dont-put-the-whole-message-in-the-title.png",
+      "frame": "Don't / Don't put the whole message in the title",
+      "scale": 4
+    },
+    "7199:130": {
+      "file": "img/Notification/do-turn-off-the-button-when-there-is-nothing-to-do-next.png",
+      "frame": "Do / Turn off the button when there is nothing to do next",
+      "scale": 4
+    },
+    "7199:150": {
+      "file": "img/Notification/dont-dont-add-a-button-that-leads-nowhere.png",
+      "frame": "Don't / Don't add a button that leads nowhere",
+      "scale": 4
+    },
+    "7199:170": {
+      "file": "img/Notification/anatomy-notification.png",
+      "frame": "Anatomy / Notification",
+      "scale": 4
     }
   }
 }
