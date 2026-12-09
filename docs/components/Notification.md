@@ -87,8 +87,8 @@ Keywords: message, alert, feedback, callout, banner
 
 | Metric | Count |
 |--------|-------|
-| Total items | 31 |
-| Design tokens | 31 |
+| Total items | 29 |
+| Design tokens | 29 |
 | Hard-coded values | 0 |
 
 ### Colours
@@ -117,8 +117,6 @@ Keywords: message, alert, feedback, callout, banner
 - `Space/300` → 12px (Using Space/300 token)
 - `Space/100` → 4px (Using Space/100 token)
 - `Space/200` → 8px (Using Space/200 token)
-- `Padding/md` → 12px (Using Padding/md token)
-- `Scale 07` → 40px (Using Scale 07 token)
 
 ### Typography
 
@@ -184,7 +182,7 @@ What reaches AI coding tools through Figma's MCP server. Not part of the audit s
 
 | Check | Status | Result | Details |
 |-------|--------|--------|---------|
-| Variables mapped to code | ✅ Pass | 22 of 22 | Every variable has code syntax, so AI tools get your real token names |
+| Variables mapped to code | ✅ Pass | 20 of 20 | Every variable has code syntax, so AI tools get your real token names |
 | Auto layout | ✅ Pass | 6 of 6 | Every container uses auto layout, which AI tools turn into flexbox |
 | Property names | ✅ Pass | Clean | Property and value names carry cleanly into the generated props |
 | Usage guidance | ✅ Pass | 1262 chars | The description says when and how to use it, and AI tools receive it as instructions |

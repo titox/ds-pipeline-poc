@@ -95,7 +95,7 @@ Keywords: message, alert, feedback, callout, banner
 
 ## Tokens
 
-**31 tokens in use · 0 hard-coded values to map**
+**29 tokens in use · 0 hard-coded values to map**
 
 ### Tokens in use
 
@@ -120,8 +120,6 @@ Keywords: message, alert, feedback, callout, banner
 | Spacing | `Space/300` | 12px | item spacing | Variable |
 | Spacing | `Space/100` | 4px | item spacing | Variable |
 | Spacing | `Space/200` | 8px | padding top | Variable |
-| Spacing | `Padding/md` | 12px | padding top | Variable |
-| Spacing | `Scale 07` | 40px | width | Variable |
 | Typography | `Body Strong` | unresolved | text | Style |
 | Typography | `Body/Font Family` | Inter | font family | Variable |
 | Typography | `Body/Font Weight Strong` | 600 | font weight | Variable |
