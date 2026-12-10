@@ -33,7 +33,7 @@ A component goes back a step by itself: a new contract export after the last rev
 | Search | Built | 88% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Select Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Slider Field | Built | 91% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
-| Textarea Field | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
+| Textarea Field | Built | 97% (v4) | 2026-12-10 | Yes | Yes | Yes | None | 9 | No |  |
 | Checkbox Group | Audited | 82% | 2026-11-24 | No | No | No | None | None | No |  |
 | Date Input Field | Audited | 96% | 2026-11-24 | No | No | No | None | None | No |  |
 | Date Picker Field | Audited | 97% | 2026-11-24 | No | No | No | None | None | No |  |

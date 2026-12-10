@@ -405,6 +405,51 @@
       "file": "img/Notification/anatomy-notification.png",
       "frame": "Anatomy / Notification",
       "scale": 4
+    },
+    "3283:1260": {
+      "file": "img/Textarea-Field/do-give-the-field-a-label-that-says-what-to-write.png",
+      "frame": "Do / Give the field a label that says what to write",
+      "scale": 4
+    },
+    "3283:1270": {
+      "file": "img/Textarea-Field/dont-leave-the-field-without-a-label.png",
+      "frame": "Don't / Leave the field without a label",
+      "scale": 4
+    },
+    "3283:1280": {
+      "file": "img/Textarea-Field/do-use-the-placeholder-for-an-example-with-a-label-above.png",
+      "frame": "Do / Use the placeholder for an example, with a label above",
+      "scale": 4
+    },
+    "3283:1296": {
+      "file": "img/Textarea-Field/dont-put-the-label-in-the-placeholder.png",
+      "frame": "Don't / Put the label in the placeholder",
+      "scale": 4
+    },
+    "3283:1312": {
+      "file": "img/Textarea-Field/do-put-help-people-need-before-typing-in-the-description.png",
+      "frame": "Do / Put help people need before typing in the description",
+      "scale": 4
+    },
+    "3283:1328": {
+      "file": "img/Textarea-Field/dont-hide-that-help-in-the-placeholder-where-it-disappears-on-ty.png",
+      "frame": "Don't / Hide that help in the placeholder, where it disappears on ty",
+      "scale": 4
+    },
+    "3283:1344": {
+      "file": "img/Textarea-Field/do-say-what-went-wrong-and-how-to-fix-it.png",
+      "frame": "Do / Say what went wrong and how to fix it",
+      "scale": 4
+    },
+    "3283:1360": {
+      "file": "img/Textarea-Field/dont-give-a-hint-that-does-not-say-how-to-fix-it.png",
+      "frame": "Don't / Give a hint that does not say how to fix it",
+      "scale": 4
+    },
+    "3283:1376": {
+      "file": "img/Textarea-Field/anatomy-textarea-field.png",
+      "frame": "Anatomy / Textarea Field",
+      "scale": 4
     }
   }
 }

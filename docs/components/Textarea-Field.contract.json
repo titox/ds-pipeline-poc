@@ -1,29 +1,25 @@
 {
+  "contractVersion": 4,
   "component": "Textarea Field",
-  "description": "A multi-line text input with an optional label, description and hint line, plus a drag handle for resizing. Ten variants cover five states (Default, Hover, Focus, Error, Disabled) crossed with two value types (Default and Placeholder). PURPOSE: Collects longer free-form text such as comments, notes or addresses, with supporting copy above and below the field. The Label, Description, Value and Error strings are all editable text properties, and Has Label, Has Description and Has Error toggle each element independently. BEHAVIOUR: Hover and Focus are separate variants, so pointer and keyboard states are handled distinctly. Focus uses the Stroke/Focus Ring and Border/Focus/Default tokens. Error swaps the border to Border/Danger/Default and the hint text to Text/Danger/Default. Disabled greys the background, border, text and drag icon using the Disabled token set. Value Type switches the Value text between real content (Text/Default/Default) and placeholder copy (Text/Default/Tertiary). COMPOSITION: No nested component instances. Children are plain text layers (Label, Description, Value, Hint), a Textarea frame and a Drag vector. Code generators should still check the codebase for an existing field wrapper, label and helper-text component before building new ones. USAGE: Use for input longer than one line. For single-line entry use the text input component instead. Keep Description for persistent guidance and Error for validation feedback. CODE GENERATION NOTES: Render as a label element bound to a textarea, with the description and error text linked by aria-describedby and aria-invalid set when Has Error is true. Hover and Focus should be CSS states, not separate markup. The Drag vector represents the native resize affordance, so map it to CSS resize rather than drawing a custom icon. Disabled should set the disabled attribute, and placeholder text should use the placeholder attribute rather than a prefilled value.",
-  "readinessScore": 93,
+  "description": "input with 9 properties",
+  "auditScore": 97,
   "adoption": {
     "scores": {
-      "reuse": 3,
+      "reuse": 1,
       "patternStrength": 3,
-      "systemFit": 3,
-      "value": 3,
-      "evidence": 3
+      "systemFit": 3
     },
     "sources": {
-      "reuse": "manual",
+      "reuse": "suggested",
       "patternStrength": "suggested",
-      "systemFit": "suggested",
-      "value": "manual",
-      "evidence": "manual"
+      "systemFit": "suggested"
     },
-    "total": 15,
-    "decision": "Add to the design system"
+    "total": null,
+    "decision": null
   },
-  "mcpScore": 97,
   "metadata": {
     "component": "Textarea Field",
-    "description": "A multi-line text input with an optional label, description and hint line, plus a drag handle for resizing. Ten variants cover five states (Default, Hover, Focus, Error, Disabled) crossed with two value types (Default and Placeholder). PURPOSE: Collects longer free-form text such as comments, notes or addresses, with supporting copy above and below the field. The Label, Description, Value and Error strings are all editable text properties, and Has Label, Has Description and Has Error toggle each element independently. BEHAVIOUR: Hover and Focus are separate variants, so pointer and keyboard states are handled distinctly. Focus uses the Stroke/Focus Ring and Border/Focus/Default tokens. Error swaps the border to Border/Danger/Default and the hint text to Text/Danger/Default. Disabled greys the background, border, text and drag icon using the Disabled token set. Value Type switches the Value text between real content (Text/Default/Default) and placeholder copy (Text/Default/Tertiary). COMPOSITION: No nested component instances. Children are plain text layers (Label, Description, Value, Hint), a Textarea frame and a Drag vector. Code generators should still check the codebase for an existing field wrapper, label and helper-text component before building new ones. USAGE: Use for input longer than one line. For single-line entry use the text input component instead. Keep Description for persistent guidance and Error for validation feedback. CODE GENERATION NOTES: Render as a label element bound to a textarea, with the description and error text linked by aria-describedby and aria-invalid set when Has Error is true. Hover and Focus should be CSS states, not separate markup. The Drag vector represents the native resize affordance, so map it to CSS resize rather than drawing a custom icon. Disabled should set the disabled attribute, and placeholder text should use the placeholder attribute rather than a prefilled value.",
+    "description": "input with 9 properties",
     "props": [
       {
         "name": "Has Label",
@@ -34,7 +30,6 @@
         ],
         "default": "true",
         "defaultValue": "true",
-        "description": "Shows or hides the label above the field.",
         "required": false
       },
       {
@@ -46,7 +41,6 @@
         ],
         "default": "false",
         "defaultValue": "false",
-        "description": "Shows or hides the hint line used for validation messages.",
         "required": false
       },
       {
@@ -57,7 +51,6 @@
         ],
         "default": "Label",
         "defaultValue": "Label",
-        "description": "Label text content.",
         "required": false
       },
       {
@@ -68,7 +61,6 @@
         ],
         "default": "Hint",
         "defaultValue": "Hint",
-        "description": "Hint or error message shown below the field.",
         "required": false
       },
       {
@@ -79,7 +71,6 @@
         ],
         "default": "Description",
         "defaultValue": "Description",
-        "description": "Supporting text content under the label.",
         "required": false
       },
       {
@@ -91,7 +82,6 @@
         ],
         "default": "false",
         "defaultValue": "false",
-        "description": "Shows or hides the supporting description under the label.",
         "required": false
       },
       {
@@ -102,7 +92,6 @@
         ],
         "default": "Value",
         "defaultValue": "Value",
-        "description": "Text inside the textarea, used for both content and placeholder.",
         "required": false
       },
       {
@@ -117,7 +106,6 @@
         ],
         "default": "Default",
         "defaultValue": "Default",
-        "description": "Visual state of the field, driving border, text, background and icon colour.",
         "required": false
       },
       {
@@ -129,7 +117,6 @@
         ],
         "default": "Default",
         "defaultValue": "Default",
-        "description": "Whether the field shows entered content or placeholder text.",
         "required": false
       }
     ],
@@ -159,15 +146,16 @@
         "Text/Default/Default",
         "Text/Default/Secondary",
         "Background/Default/Default",
-        "Border/Default/Default",
-        "Text/Default/Tertiary",
-        "Icon/Default/Tertiary",
+        "Border/Default/Secondary",
+        "Icon/Default/Secondary",
         "Border/Danger/Default",
         "Text/Danger/Default",
         "Text/Disabled/Default",
         "Background/Disabled/Default",
-        "Border/Disabled/default",
+        "Border/Disabled/Default",
         "Icon/Disabled/On Disabled",
+        "Icon/Default/Tertiary",
+        "Border/Default/Tertiary",
         "Border/Focus/Default"
       ],
       "spacing": [
@@ -188,16 +176,11 @@
         "Stroke/Focus Ring"
       ]
     },
-    "accessibility": {
-      "keyboardNavigation": "Standard keyboard navigation support",
-      "screenReader": "Screen reader accessible"
-    },
+    "accessibility": {},
     "audit": {
       "designIssues": [],
       "tokenOpportunities": [],
-      "structureIssues": [
-        "Component lacks description - Add a description in component properties to help MCP and AI understand the component's purpose and usage"
-      ]
+      "structureIssues": []
     },
     "propertyCheatSheet": [
       "🎨 Variants: Value Type(2)",
@@ -206,15 +189,12 @@
     ],
     "mcpReadiness": {
       "strengths": [
+        "Has component description for better MCP/AI context",
         "Has 9 configurable properties",
         "Uses design tokens for consistency"
       ],
-      "gaps": [
-        "Missing component description - AI cannot understand component purpose and intent"
-      ],
-      "recommendations": [
-        "Add a descriptive explanation in component properties to help AI understand the component's purpose, behavior, and usage patterns"
-      ]
+      "gaps": [],
+      "recommendations": []
     }
   },
   "tokens": {
@@ -250,34 +230,24 @@
         "recommendation": "Using Background/Default/Default token"
       },
       {
-        "name": "Border/Default/Default",
-        "value": "#d9d9d9",
+        "name": "Border/Default/Secondary",
+        "value": "#757575",
         "unit": "hex",
         "type": "strokes-variable",
         "isToken": true,
         "isActualToken": true,
         "source": "figma-variable",
-        "recommendation": "Using Border/Default/Default token"
+        "recommendation": "Using Border/Default/Secondary token"
       },
       {
-        "name": "Text/Default/Tertiary",
-        "value": "#b3b3b3",
-        "unit": "hex",
-        "type": "fills-variable",
-        "isToken": true,
-        "isActualToken": true,
-        "source": "figma-variable",
-        "recommendation": "Using Text/Default/Tertiary token"
-      },
-      {
-        "name": "Icon/Default/Tertiary",
-        "value": "#b3b3b3",
+        "name": "Icon/Default/Secondary",
+        "value": "#757575",
         "unit": "hex",
         "type": "strokes-variable",
         "isToken": true,
         "isActualToken": true,
         "source": "figma-variable",
-        "recommendation": "Using Icon/Default/Tertiary token"
+        "recommendation": "Using Icon/Default/Secondary token"
       },
       {
         "name": "Border/Danger/Default",
@@ -320,14 +290,14 @@
         "recommendation": "Using Background/Disabled/Default token"
       },
       {
-        "name": "Border/Disabled/default",
+        "name": "Border/Disabled/Default",
         "value": "#b3b3b3",
         "unit": "hex",
         "type": "strokes-variable",
         "isToken": true,
         "isActualToken": true,
         "source": "figma-variable",
-        "recommendation": "Using Border/Disabled/default token"
+        "recommendation": "Using Border/Disabled/Default token"
       },
       {
         "name": "Icon/Disabled/On Disabled",
@@ -338,6 +308,26 @@
         "isActualToken": true,
         "source": "figma-variable",
         "recommendation": "Using Icon/Disabled/On Disabled token"
+      },
+      {
+        "name": "Icon/Default/Tertiary",
+        "value": "#b3b3b3",
+        "unit": "hex",
+        "type": "strokes-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Icon/Default/Tertiary token"
+      },
+      {
+        "name": "Border/Default/Tertiary",
+        "value": "#383838",
+        "unit": "hex",
+        "type": "strokes-variable",
+        "isToken": true,
+        "isActualToken": true,
+        "source": "figma-variable",
+        "recommendation": "Using Border/Default/Tertiary token"
       },
       {
         "name": "Border/Focus/Default",
@@ -455,14 +445,14 @@
       }
     ],
     "summary": {
-      "totalTokens": 23,
-      "actualTokens": 23,
+      "totalTokens": 24,
+      "actualTokens": 24,
       "hardCodedValues": 0,
       "aiSuggestions": 0,
       "byCategory": {
         "colors": {
-          "total": 13,
-          "tokens": 13,
+          "total": 14,
+          "tokens": 14,
           "hardCoded": 0,
           "suggestions": 0
         },
@@ -523,16 +513,17 @@
         "suggestion": "Component has configurable properties"
       },
       {
-        "check": "Component description",
-        "status": "warning",
-        "suggestion": "Add a component description to help MCP and AI understand the component purpose and usage"
+        "check": "Text may wrap",
+        "status": "fail",
+        "value": "40",
+        "suggestion": "40 text layers have a fixed width and a text property, so a longer string wraps and pushes the layout: \"Label\" (Label, layer 280:14974), \"Description\" (Description, layer 611:27409), \"Value\" (Value, layer 565:15352), \"Hint\" (Error, layer 280:15121), \"Label\" (Label, layer 589:17839) and 35 more. Hug the width, or truncate or cap the lines."
       }
     ],
     "accessibility": [
       {
         "check": "Touch target size",
         "status": "pass",
-        "suggestion": "Target size 120×110px meets recommended 44px minimum (smallest variant: \"State=Default, Value Type=Placeholder\")"
+        "suggestion": "120×110px meets the 44×44 touch size as well as the WCAG minimum (smallest variant: \"State=Default, Value Type=Placeholder\")"
       },
       {
         "check": "Focus state",
@@ -546,11 +537,55 @@
       },
       {
         "check": "Color contrast",
-        "status": "fail",
-        "suggestion": "\"Value\" has 1.5:1 contrast, below WCAG AA minimum of 3:1. 30 text layers not measurable: \"Label\" (no solid fill behind the text), \"Description\" (no solid fill behind the text), \"Hint\" (no solid fill behind the text), …. Check manually"
+        "status": "pass",
+        "suggestion": "Lowest contrast ratio is 4.6:1, meets WCAG AA (4.5:1). 8 text layers measured, disabled variants excluded. 8 text layers sit on a transparent background, so they depend on where the component is placed and weren't measured."
       }
     ],
     "detachedInstances": [],
+    "aiHandoff": [
+      {
+        "check": "Variables mapped to code",
+        "status": "pass",
+        "value": "24 of 24",
+        "suggestion": "Every variable has code syntax, so AI tools get your real token names"
+      },
+      {
+        "check": "Auto layout",
+        "status": "pass",
+        "value": "20 of 20",
+        "suggestion": "Every container uses auto layout, which AI tools turn into flexbox"
+      },
+      {
+        "check": "Property names",
+        "status": "pass",
+        "value": "Clean",
+        "suggestion": "Property and value names carry cleanly into the generated props"
+      },
+      {
+        "check": "Usage guidance",
+        "status": "pass",
+        "value": "1355 chars",
+        "suggestion": "The description says when and how to use it, and AI tools receive it as instructions"
+      },
+      {
+        "check": "Annotations",
+        "status": "warning",
+        "value": "None",
+        "suggestion": "No annotations. Behaviour like keyboard use, focus order or what happens on click isn't visible in the design, so AI tools have to guess it."
+      },
+      {
+        "check": "Detached copies",
+        "status": "pass",
+        "value": "None",
+        "suggestion": "No detached copies on this page"
+      },
+      {
+        "check": "Code Connect",
+        "status": "info",
+        "value": "Not checked",
+        "suggestion": "Figma ranks linking components to your code first: it is what makes AI tools reuse your real component. Plugins can't see these links, so check it in Dev Mode."
+      }
+    ],
     "platformGuidelines": {
       "hig": {
         "platform": "hig",
@@ -563,9 +598,9 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "hig.contrast",
             "status": "fail",
-            "suggestion": "6 text layers below contrast minimum: 'Value' 2.1:1, 'Value' 2.1:1, 'Value' 1.49:1, …",
+            "suggestion": "2 text layers below contrast minimum: 'Value' 1.49:1, 'Value' 1.49:1",
             "source": "local",
-            "nodeId": "565:15352",
+            "nodeId": "565:15433",
             "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
           },
           {
@@ -662,34 +697,6 @@
             "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/buttons",
             "status": "na",
             "suggestion": "Not a button, nav bar or tab bar"
-          },
-          {
-            "check": "Clear visual hierarchy",
-            "ruleId": "hig.ai.hierarchy",
-            "status": "pass",
-            "suggestion": "The input area dominates, with label and hint as smaller secondary text.",
-            "source": "ai"
-          },
-          {
-            "check": "Uses iOS patterns",
-            "ruleId": "hig.ai.native-patterns",
-            "status": "pass",
-            "suggestion": "No Android-only patterns appear; the bordered field reads as a standard iOS text view.",
-            "source": "ai"
-          },
-          {
-            "check": "Content-first, minimal chrome",
-            "ruleId": "hig.ai.deference",
-            "status": "pass",
-            "suggestion": "Decoration is limited to a border and radius, so the typed content stays the focus.",
-            "source": "ai"
-          },
-          {
-            "check": "Right control for the job",
-            "ruleId": "hig.ai.control-choice",
-            "status": "pass",
-            "suggestion": "A multi-line text view is the right control for free-form longer answers.",
-            "source": "ai"
           }
         ]
       },
@@ -704,9 +711,9 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "m3.contrast",
             "status": "fail",
-            "suggestion": "6 text layers below contrast minimum: 'Value' 2.1:1, 'Value' 2.1:1, 'Value' 1.49:1, …",
+            "suggestion": "2 text layers below contrast minimum: 'Value' 1.49:1, 'Value' 1.49:1",
             "source": "local",
-            "nodeId": "565:15352",
+            "nodeId": "565:15433",
             "guidelineUrl": "https://m3.material.io/foundations/designing/color-contrast"
           },
           {
@@ -801,34 +808,6 @@
             "suggestion": "Corner radii follow the M3 shape scale",
             "source": "local",
             "guidelineUrl": "https://m3.material.io/styles/shape/corner-radius-scale"
-          },
-          {
-            "check": "Button emphasis hierarchy",
-            "ruleId": "m3.ai.emphasis",
-            "status": "pass",
-            "suggestion": "The outlined treatment matches the M3 outlined text field emphasis level.",
-            "source": "ai"
-          },
-          {
-            "check": "Colour roles used correctly",
-            "ruleId": "m3.ai.color-roles",
-            "status": "pass",
-            "suggestion": "Error, disabled and focus colours map cleanly onto distinct semantic roles.",
-            "source": "ai"
-          },
-          {
-            "check": "Uses Android/M3 patterns",
-            "ruleId": "m3.ai.native-patterns",
-            "status": "pass",
-            "suggestion": "Nothing iOS-specific is used; keep supporting text below the field as M3 expects.",
-            "source": "ai"
-          },
-          {
-            "check": "Clear visual hierarchy",
-            "ruleId": "m3.ai.hierarchy",
-            "status": "pass",
-            "suggestion": "Label, field and hint follow a clear top-to-bottom reading order.",
-            "source": "ai"
           }
         ]
       },
@@ -843,9 +822,9 @@
             "check": "Text contrast ≥ 4.5:1 (3:1 large)",
             "ruleId": "web.contrast",
             "status": "fail",
-            "suggestion": "6 text layers below contrast minimum: 'Value' 2.1:1, 'Value' 2.1:1, 'Value' 1.49:1, …",
+            "suggestion": "2 text layers below contrast minimum: 'Value' 1.49:1, 'Value' 1.49:1",
             "source": "local",
-            "nodeId": "565:15352",
+            "nodeId": "565:15433",
             "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
           },
           {
@@ -954,34 +933,6 @@
             "suggestion": "Label \"Label\" can be the <label>",
             "source": "local",
             "guidelineUrl": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
-          },
-          {
-            "check": "Works at narrow widths",
-            "ruleId": "web.ai.responsive",
-            "status": "warning",
-            "suggestion": "Confirm the textarea fills its container width and the hint wraps rather than truncating at 320px.",
-            "source": "ai"
-          },
-          {
-            "check": "Not colour alone",
-            "ruleId": "web.ai.color-only",
-            "status": "warning",
-            "suggestion": "The error state changes border and text colour only; add an error icon or prefix so it does not rely on red alone.",
-            "source": "ai"
-          },
-          {
-            "check": "Clear headings and structure",
-            "ruleId": "web.ai.structure",
-            "status": "pass",
-            "suggestion": "Label, description, field and hint sit in a logical order; bind them with for and aria-describedby.",
-            "source": "ai"
-          },
-          {
-            "check": "Links vs buttons",
-            "ruleId": "web.ai.link-vs-button",
-            "status": "pass",
-            "suggestion": "No links or buttons are present, so there is nothing to confuse.",
-            "source": "ai"
           }
         ]
       }
@@ -1014,7 +965,7 @@
         "missing": [
           {
             "state": "Filled",
-            "why": "Has a value — shows the entered text and how the label/placeholder moves."
+            "why": "Has a value: shows the entered text and how the label/placeholder moves."
           }
         ],
         "aria": {
@@ -1128,10 +1079,358 @@
     }
   ],
   "namingIssues": null,
-  "existingDescription": null,
+  "existingDescription": "Textarea Field lets people type text that runs over several lines. It has an optional label, description and hint, five states (Default, Hover, Focus, Error, Disabled) and shows either a value or a placeholder.\n\nPURPOSE: A form field for longer text, such as a message or a note. The text box has a drag handle, so the box can be made taller.\n\nBEHAVIOUR: Focus gives the text box a thicker focus border. Hover looks the same as Default. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.\n\nCOMPOSITION: A label, a description, a text box with the value and a drag handle, and a hint below the box. There are no nested component instances.\n\nUSAGE: Always give the field a label, so people know what to write. Use the description for extra help that people need before they start typing. Use the placeholder for an example of the text, never in place of the label. In the Error state, write a hint that says what went wrong and how to fix it.\n\nCODE GENERATION NOTES: Build it on a native textarea element. Connect the label to the textarea, and connect the description and the hint with aria-describedby. Set aria-invalid in the Error state and the disabled attribute in the Disabled state. The drag handle stands for the browser's own vertical resize.",
   "aiOpinions": {
-    "available": true
+    "available": true,
+    "source": "aiRequest.answer"
+  },
+  "aiRequest": {
+    "version": 1,
+    "instructions": "Answer \"prompt\" with JSON only, in the format the prompt gives, using only the component data in it. Put the parsed JSON in \"answer\", set \"answeredBy\" and \"answeredAt\" (ISO date). Do not change any other part of this export.",
+    "prompt": "WRITING STYLE (applies to every sentence you write):\n- British English spelling and register (BBC style): behaviour, colour, organise.\n- Short sentences. Everyday words. Friendly and direct, never gushing.\n- No em dashes (—). Use full stops or commas instead.\n- No emoji.\n- Never use: delve, intricate, tapestry, pivotal, underscore, landscape, foster, testament, enhance, crucial, encompassing, \"valuable insight\", \"key turning point\", \"plays a vital role\", \"seamless\".\n- Avoid \"Not X, but Y\" constructions, lists forced into groups of three, vague \"from X to Y\" phrases, unattributed claims (\"experts say\"), and closing summaries (\"Overall\", \"In summary\").\n- Say concrete things about this component. No filler, no hype.\n\nAnalyze this Figma component and extract its structure and patterns.\n\n**Component Details:**\n- Name: Textarea Field\n- Type: COMPONENT_SET\n- Family: input\n- Existing Figma Description: Textarea Field lets people type text that runs over several lines. It has an optional label, description and hint, five states (Default, Hover, Focus, Error, Disabled) and shows either a value or a placeholder.\n\nPURPOSE: A form field for longer text, such as a message or a note. The text box has a drag handle, so the box can be made taller.\n\nBEHAVIOUR: Focus gives the text box a thicker focus border. Hover looks the same as Default. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.\n\nCOMPOSITION: A label, a description, a text box with the value and a drag handle, and a hint below the box. There are no nested component instances.\n\nUSAGE: Always give the field a label, so people know what to write. Use the description for extra help that people need before they start typing. Use the placeholder for an example of the text, never in place of the label. In the Error state, write a hint that says what went wrong and how to fix it.\n\nCODE GENERATION NOTES: Build it on a native textarea element. Connect the label to the textarea, and connect the description and the hint with aria-describedby. Set aria-invalid in the Error state and the disabled attribute in the Disabled state. The drag handle stands for the browser's own vertical resize.\n- Nested Component Instances: None detected\n\n**Actual Figma Properties (9 total):**\n- Has Label: true, false (default: true)\n- Has Error: true, false (default: false)\n- Label: Label (default: Label)\n- Error: Hint (default: Hint)\n- Description: Description (default: Description)\n- Has Description: true, false (default: false)\n- Value: Value (default: Value)\n- State: Default, Error, Disabled, Hover, Focus (default: Default)\n- Value Type: Default, Placeholder (default: Default)\n\n\n**Detected States:** Default, Error, Disabled, Hover, Focus\n\n**Token Analysis:**\n- Total token opportunities: 24\n- Actual tokens used: 24\n- Hard-coded values: 0\n- AI suggestions: 0\n\n**Real design tokens used by this component (by type):**\n- colors: Text/Default/Default, Text/Default/Secondary, Background/Default/Default, Border/Default/Secondary, Icon/Default/Secondary, Border/Danger/Default, Text/Danger/Default, Text/Disabled/Default, Background/Disabled/Default, Border/Disabled/Default, Icon/Disabled/On Disabled, Icon/Default/Tertiary, Border/Default/Tertiary, Border/Focus/Default\n- spacing: Space/200, Space/300, Space/400\n- typography: Body Base, Body/Font Family, Body/Font Weight Regular, Body/Size Medium\n- effects: (none)\n- borders: Stroke/Border, Radius/200, Stroke/Focus Ring\n\n**Token rule:** Use only names from the list. Do not invent or rename tokens. If one is missing, leave it out. Put each name only under its own type.\n\n**Component Structure:**\nCOMPONENT_SET \"Textarea Field\"\n  COMPONENT \"State=Default, Value Type=Placeholder\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Default, Value Type=Default\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Error, Value Type=Placeholder\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Error, Value Type=Default\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Disabled, Value Type=Default\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Disabled, Value Type=Placeholder\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Hover, Value Type=Placeholder\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Hover, Value Type=Default\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Focus, Value Type=Placeholder\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n  COMPONENT \"State=Focus, Value Type=Default\"\n    TEXT \"Label\"\n    TEXT \"Description\"\n    FRAME \"Textarea\"\n      TEXT \"Value\"\n      VECTOR \"Drag\"\n    TEXT \"Hint\"\n\n**TASK:** Analyze this Figma component and provide:\n1. Component name and description based on actual structure\n2. All properties with their actual values from Figma\n3. All states detected in the component\n4. Token usage analysis\n5. Structural patterns and variants\n6. Recommended properties this component SHOULD have but currently LACKS\n\nReturn JSON in this exact format. Set \"component\" to the Figma node name exactly as given (Textarea Field). Do not add the node type, variant counts or a description to it.\n{\n  \"component\": \"Textarea Field\",\n  \"description\": \"Start with a brief 1-2 sentence summary of what this component is and its key variants/capabilities. Then provide structured sections: PURPOSE: What this component is and its primary function. BEHAVIOUR: Interactive behavior patterns (skip if not interactive). COMPOSITION: List all nested/child component instances used — note that AI code generators should check the development codebase for these sub-components before creating new ones. USAGE: When and how to use this component vs alternatives. CODE GENERATION NOTES: Implementation considerations including leveraging existing sub-components and interaction details not visible from design specs alone. Use only what appears in the existing description and in the component data. Do not describe elements that do not exist.\",\n  \"props\": [\n    {\n      \"name\": \"property name from Figma\",\n      \"type\": \"type\",\n      \"description\": \"what this property controls\",\n      \"values\": [\"actual\", \"values\", \"from\", \"figma\"],\n      \"default\": \"default value\"\n    }\n  ],\n  \"states\": [\"actual\", \"states\", \"detected\"],\n  \"variants\": {\n    \"property\": [\"values\"]\n  },\n  \"tokens\": {\n    \"colors\": [\"names from the real colors list only\"],\n    \"spacing\": [\"names from the real spacing list only\"],\n    \"typography\": [\"names from the real typography list only\"],\n    \"effects\": [\"names from the real effects list only\"],\n    \"borders\": [\"names from the real borders list only\"]\n  },\n  \"structure\": {\n    \"layers\": 1,\n    \"hasSlots\": false,\n    \"complexity\": \"low|medium|high\"\n  },\n  \"recommendedProperties\": [\n    {\n      \"name\": \"Figma property name to add\",\n      \"type\": \"VARIANT|BOOLEAN|TEXT|INSTANCE_SWAP\",\n      \"description\": \"Why this property improves the component\",\n      \"examples\": [\"specific example values\"]\n    }\n  ]\n}\n\nFor \"recommendedProperties\": Compare the EXISTING properties listed above against design system best practices (Material Design, Carbon, Ant Design, Polaris, etc.). Only recommend Figma component properties that do NOT already exist. Use Figma property types (VARIANT, BOOLEAN, TEXT, INSTANCE_SWAP). If the component already has comprehensive properties, return an empty array.\n\nFocus ONLY on what's actually in the Figma component for existing data. Recommendations should draw from your knowledge of design system best practices.\n\nPLATFORM GUIDELINE REVIEW (Apple Human Interface Guidelines, Material 3 and Web/WCAG 2.2):\nAlso include a top-level key \"platformGuidelines\" in your JSON response:\n\"platformGuidelines\": {\n  \"hig\": [{ \"ruleId\": \"hig.ai.hierarchy\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }],\n  \"m3\":  [{ \"ruleId\": \"m3.ai.emphasis\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }],\n  \"web\": [{ \"ruleId\": \"web.ai.structure\", \"status\": \"pass|warning|fail\", \"suggestion\": \"one short, specific sentence\" }]\n}\nReturn exactly one entry per ruleId below. Status must be pass, warning or fail. Keep it design-level, not code.\nApple HIG rules:\n  - hig.ai.hierarchy: Is the most important content/action visually dominant?\n  - hig.ai.native-patterns: Does it follow iOS idioms and avoid Android-only ones (FAB, ripple, snackbar)?\n  - hig.ai.deference: Does the UI defer to content with restrained decoration?\n  - hig.ai.control-choice: Is the iOS control appropriate (e.g. switch vs checkbox, segmented control vs tabs)?\nMaterial 3 rules:\n  - m3.ai.emphasis: Are filled/tonal/outlined/text emphasis levels used correctly?\n  - m3.ai.color-roles: Are primary/secondary/tertiary/surface roles used for the right purpose?\n  - m3.ai.native-patterns: Does it follow M3 idioms and avoid iOS-only ones (iOS switches, bottom action sheets styled as iOS)?\n  - m3.ai.hierarchy: Is the most important content/action visually dominant?\nWeb (WCAG 2.2 AA) rules:\n  - web.ai.structure: Would the content map to clear headings, landmarks and a logical reading/focus order (WCAG 1.3.1, 2.4.3)?\n  - web.ai.link-vs-button: Do navigation elements look like links and actions look like buttons, with descriptive labels (WCAG 2.4.4)?\n  - web.ai.responsive: Would the layout reflow to a 320px-wide viewport without losing content or needing horizontal scroll (WCAG 1.4.10)?\n  - web.ai.color-only: Is meaning (errors, status, selection, links) shown by more than colour alone (WCAG 1.4.1)?\nDo not judge sizes, touch targets, contrast, fonts, type scale, spacing, corner radius, icon size, label case or missing states — those are measured separately.",
+    "answer": {
+      "component": "Textarea Field",
+      "description": "Textarea Field lets people type text that runs over several lines. It has an optional label, description and hint, five states (Default, Hover, Focus, Error, Disabled) and shows either a value or a placeholder.\n\nPURPOSE: A form field for longer text, such as a message or a note. The text box has a drag handle, so the box can be made taller.\n\nBEHAVIOUR: Focus gives the text box a thicker focus border. Hover looks the same as Default. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.\n\nCOMPOSITION: A label, a description, a text box with the value and a drag handle, and a hint below the box. There are no nested component instances.\n\nUSAGE: Always give the field a label, so people know what to write. Use the description for extra help that people need before they start typing. Use the placeholder for an example of the text, never in place of the label. In the Error state, write a hint that says what went wrong and how to fix it.\n\nCODE GENERATION NOTES: Build it on a native textarea element. Connect the label to the textarea, and connect the description and the hint with aria-describedby. Set aria-invalid in the Error state and the disabled attribute in the Disabled state. The drag handle stands for the browser's own vertical resize.",
+      "props": [
+        {
+          "name": "Has Label",
+          "type": "BOOLEAN",
+          "description": "Shows or hides the label above the text box.",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "Label",
+          "type": "TEXT",
+          "description": "The text of the label.",
+          "values": [
+            "Label"
+          ],
+          "default": "Label"
+        },
+        {
+          "name": "Has Description",
+          "type": "BOOLEAN",
+          "description": "Shows or hides the description between the label and the text box.",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Description",
+          "type": "TEXT",
+          "description": "The text of the description.",
+          "values": [
+            "Description"
+          ],
+          "default": "Description"
+        },
+        {
+          "name": "Value",
+          "type": "TEXT",
+          "description": "The text inside the text box, either the value or the placeholder.",
+          "values": [
+            "Value"
+          ],
+          "default": "Value"
+        },
+        {
+          "name": "Value Type",
+          "type": "VARIANT",
+          "description": "Shows the text inside the box as a typed value or as a placeholder.",
+          "values": [
+            "Default",
+            "Placeholder"
+          ],
+          "default": "Default"
+        },
+        {
+          "name": "Has Error",
+          "type": "BOOLEAN",
+          "description": "Shows or hides the hint below the text box.",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Error",
+          "type": "TEXT",
+          "description": "The text of the hint below the text box.",
+          "values": [
+            "Hint"
+          ],
+          "default": "Hint"
+        },
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "description": "The interaction state of the field.",
+          "values": [
+            "Default",
+            "Error",
+            "Disabled",
+            "Hover",
+            "Focus"
+          ],
+          "default": "Default"
+        }
+      ],
+      "states": [
+        "Default",
+        "Error",
+        "Disabled",
+        "Hover",
+        "Focus"
+      ],
+      "variants": {
+        "State": [
+          "Default",
+          "Error",
+          "Disabled",
+          "Hover",
+          "Focus"
+        ],
+        "Value Type": [
+          "Default",
+          "Placeholder"
+        ]
+      },
+      "tokens": {
+        "colors": [
+          "Text/Default/Default",
+          "Text/Default/Secondary",
+          "Background/Default/Default",
+          "Border/Default/Default",
+          "Text/Default/Tertiary",
+          "Icon/Default/Tertiary",
+          "Border/Danger/Default",
+          "Text/Danger/Default",
+          "Text/Disabled/Default",
+          "Background/Disabled/Default",
+          "Border/Disabled/Default",
+          "Icon/Disabled/On Disabled",
+          "Border/Focus/Default"
+        ],
+        "spacing": [
+          "Space/200",
+          "Space/300",
+          "Space/400"
+        ],
+        "typography": [
+          "Body Base",
+          "Body/Font Family",
+          "Body/Font Weight Regular",
+          "Body/Size Medium"
+        ],
+        "effects": [],
+        "borders": [
+          "Stroke/Border",
+          "Radius/200",
+          "Stroke/Focus Ring"
+        ]
+      },
+      "structure": {
+        "layers": 6,
+        "hasSlots": false,
+        "complexity": "medium"
+      },
+      "recommendedProperties": [
+        {
+          "name": "Has Character Count",
+          "type": "BOOLEAN",
+          "description": "Shows how many characters are used out of a limit, which helps when the text has a maximum length.",
+          "examples": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Required",
+          "type": "BOOLEAN",
+          "description": "Marks the field as required next to the label, so people know before they submit.",
+          "examples": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "platformGuidelines": {
+        "hig": [
+          {
+            "ruleId": "hig.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "The text box is the largest element and the label sits clearly above it."
+          },
+          {
+            "ruleId": "hig.ai.native-patterns",
+            "status": "pass",
+            "suggestion": "A bordered multi-line field with a label above it fits iOS forms."
+          },
+          {
+            "ruleId": "hig.ai.deference",
+            "status": "pass",
+            "suggestion": "Decoration is limited to a thin border and a small drag handle."
+          },
+          {
+            "ruleId": "hig.ai.control-choice",
+            "status": "warning",
+            "suggestion": "iOS text views do not show a drag handle, so hide it on iOS."
+          }
+        ],
+        "m3": [
+          {
+            "ruleId": "m3.ai.emphasis",
+            "status": "pass",
+            "suggestion": "The field matches the outlined text field style of Material 3."
+          },
+          {
+            "ruleId": "m3.ai.color-roles",
+            "status": "pass",
+            "suggestion": "Danger colours are kept for the Error state and its hint."
+          },
+          {
+            "ruleId": "m3.ai.native-patterns",
+            "status": "warning",
+            "suggestion": "Material 3 puts the label inside the outline, so the label above the box is a departure on Android."
+          },
+          {
+            "ruleId": "m3.ai.hierarchy",
+            "status": "pass",
+            "suggestion": "The typed value is the most visible text in the field."
+          }
+        ],
+        "web": [
+          {
+            "ruleId": "web.ai.structure",
+            "status": "pass",
+            "suggestion": "Label, description, box and hint follow a clear top to bottom reading order."
+          },
+          {
+            "ruleId": "web.ai.link-vs-button",
+            "status": "pass",
+            "suggestion": "The field has no links or buttons, so nothing can be mistaken for one."
+          },
+          {
+            "ruleId": "web.ai.responsive",
+            "status": "warning",
+            "suggestion": "The text layers have a fixed width, so check that the field reflows at 320 px wide."
+          },
+          {
+            "ruleId": "web.ai.color-only",
+            "status": "pass",
+            "suggestion": "The Error state shows a hint as text, so the error is not shown by colour alone."
+          }
+        ]
+      }
+    },
+    "answeredBy": "Claude in VS Code",
+    "answeredAt": "2026-12-10T06:16:01.003Z"
+  },
+  "illustrations": {
+    "page": "Docs / Textarea Field",
+    "sectionId": "3283:1259",
+    "pairs": [
+      {
+        "source": "Always give the field a label, so people know what to write.",
+        "do": {
+          "text": "Give the field a label that says what to write",
+          "nodeId": "3283:1260",
+          "alt": "One Textarea Field: Has Label on, Label Message, Value The side gate is locked after 6 pm.",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Leave the field without a label",
+          "nodeId": "3283:1270",
+          "alt": "One Textarea Field: Has Label off, Value The side gate is locked after 6 pm.",
+          "madeBy": "plugin"
+        }
+      },
+      {
+        "source": "Use the placeholder for an example of the text, never in place of the label.",
+        "do": {
+          "text": "Use the placeholder for an example, with a label above",
+          "nodeId": "3283:1280",
+          "alt": "One Textarea Field: Has Label on, Label Message, Value Type Placeholder, Value For example, ring twice",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Put the label in the placeholder",
+          "nodeId": "3283:1296",
+          "alt": "One Textarea Field: Has Label off, Value Type Placeholder, Value Message",
+          "madeBy": "plugin"
+        }
+      },
+      {
+        "source": "Use the description for extra help that people need before they start typing.",
+        "do": {
+          "text": "Put help people need before typing in the description",
+          "nodeId": "3283:1312",
+          "alt": "One Textarea Field: Has Label on, Label Message, Has Description on, Description Keep it under 200 characters., Value Type Placeholder, Value For example, ring twice",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Hide that help in the placeholder, where it disappears on typing",
+          "nodeId": "3283:1328",
+          "alt": "One Textarea Field: Has Label on, Label Message, Has Description off, Value Type Placeholder, Value Keep it under 200 characters.",
+          "madeBy": "plugin"
+        }
+      },
+      {
+        "source": "In the Error state, write a hint that says what went wrong and how to fix it.",
+        "do": {
+          "text": "Say what went wrong and how to fix it",
+          "nodeId": "3283:1344",
+          "alt": "One Textarea Field: State Error, Has Label on, Label Message, Has Error on, Error Message is too long. Use 200 characters or fewer., Value The side gate is locked after 6 pm.",
+          "madeBy": "plugin"
+        },
+        "dont": {
+          "text": "Give a hint that does not say how to fix it",
+          "nodeId": "3283:1360",
+          "alt": "One Textarea Field: State Error, Has Label on, Label Message, Has Error on, Error Invalid, Value The side gate is locked after 6 pm.",
+          "madeBy": "plugin"
+        }
+      }
+    ],
+    "anatomy": {
+      "nodeId": "3283:1376",
+      "alt": "A Textarea Field with four numbered markers: 1 label, 2 description, 3 textarea, 4 hint",
+      "parts": [
+        {
+          "number": 1,
+          "name": "Label",
+          "optional": true,
+          "description": "Says what to write in the field."
+        },
+        {
+          "number": 2,
+          "name": "Description",
+          "optional": true,
+          "description": "Optional help shown before people start typing."
+        },
+        {
+          "number": 3,
+          "name": "Textarea",
+          "optional": false,
+          "description": "The text box people type in."
+        },
+        {
+          "number": 4,
+          "name": "Hint",
+          "optional": true,
+          "description": "Optional text below the box; in the Error state it says what went wrong."
+        }
+      ]
+    },
+    "complete": true,
+    "missing": []
   },
   "figmaUrl": "https://www.figma.com/design/huu1as0pMzvGdqqDpQ5JyE/?node-id=9762-3088",
-  "exportedAt": "2026-11-24T20:31:41.416Z"
+  "exportedAt": "2026-12-10T06:25:09.913Z"
 }
