@@ -112,8 +112,8 @@
   --sds-color-background-brand-secondary-hover: var(--sds-color-brand-300);
   --sds-color-background-brand-tertiary: var(--sds-color-brand-100);
   --sds-color-background-brand-tertiary-hover: var(--sds-color-brand-200);
-  --sds-color-background-danger-default: var(--sds-color-red-500);
-  --sds-color-background-danger-hover: var(--sds-color-red-600);
+  --sds-color-background-danger-default: var(--sds-color-red-600);
+  --sds-color-background-danger-hover: var(--sds-color-red-700);
   --sds-color-background-danger-secondary: var(--sds-color-red-200);
   --sds-color-background-danger-secondary-hover: var(--sds-color-red-300);
   --sds-color-background-danger-tertiary: var(--sds-color-red-100);
@@ -131,8 +131,8 @@
   --sds-color-background-neutral-secondary-hover: var(--sds-color-slate-400);
   --sds-color-background-neutral-tertiary: var(--sds-color-slate-200);
   --sds-color-background-neutral-tertiary-hover: var(--sds-color-slate-300);
-  --sds-color-background-positive-default: var(--sds-color-green-500);
-  --sds-color-background-positive-hover: var(--sds-color-green-600);
+  --sds-color-background-positive-default: var(--sds-color-green-700);
+  --sds-color-background-positive-hover: var(--sds-color-green-800);
   --sds-color-background-positive-secondary: var(--sds-color-green-200);
   --sds-color-background-positive-secondary-hover: var(--sds-color-green-300);
   --sds-color-background-positive-tertiary: var(--sds-color-green-100);

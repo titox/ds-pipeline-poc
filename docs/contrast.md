@@ -17,7 +17,7 @@ The pairs are built from the token names. A pair listed here may not be used by 
 
 | Mode | Pairs | Pass | Fail | Exempt |
 |---|---|---|---|---|
-| Light | 178 | 143 | 27 | 8 |
+| Light | 178 | 147 | 23 | 8 |
 | Dark | 178 | 164 | 10 | 4 |
 
 ## Light: below the minimum
@@ -35,16 +35,12 @@ The pairs are built from the token names. A pair listed here may not be used by 
 | border-positive-tertiary | background-default-secondary | border | 2.66:1 | 3:1 | #14ae5c on #f5f5f5 |
 | icon-positive-tertiary | background-default-secondary | icon | 2.66:1 | 3:1 | #14ae5c on #f5f5f5 |
 | text-positive-tertiary | background-default-secondary | text | 2.66:1 | 4.5:1 | #14ae5c on #f5f5f5 |
-| icon-positive-on-positive | background-positive-default | icon | 2.77:1 | 3:1 | #ebffee on #14ae5c |
-| text-positive-on-positive | background-positive-default | text | 2.77:1 | 4.5:1 | #ebffee on #14ae5c |
 | border-positive-tertiary | background-default-default | border | 2.90:1 | 3:1 | #14ae5c on #ffffff |
 | icon-positive-tertiary | background-default-default | icon | 2.90:1 | 3:1 | #14ae5c on #ffffff |
 | text-positive-tertiary | background-default-default | text | 2.90:1 | 4.5:1 | #14ae5c on #ffffff |
 | text-positive-secondary | background-default-secondary | text | 3.39:1 | 4.5:1 | #009951 on #f5f5f5 |
-| text-positive-on-positive | background-positive-hover | text | 3.54:1 | 4.5:1 | #ebffee on #009951 |
 | text-warning-tertiary | background-default-secondary | text | 3.65:1 | 4.5:1 | #bf6a02 on #f5f5f5 |
 | text-positive-secondary | background-default-default | text | 3.70:1 | 4.5:1 | #009951 on #ffffff |
-| text-danger-on-danger | background-danger-default | text | 3.74:1 | 4.5:1 | #fee9e7 on #ec221f |
 | text-warning-tertiary | background-default-default | text | 3.98:1 | 4.5:1 | #bf6a02 on #ffffff |
 | text-danger-tertiary | background-default-secondary | text | 4.00:1 | 4.5:1 | #ec221f on #f5f5f5 |
 | text-neutral-tertiary | background-default-secondary | text | 4.17:1 | 4.5:1 | #767676 on #f5f5f5 |
@@ -189,9 +185,9 @@ The pairs are built from the token names. A pair listed here may not be used by 
 | Dark | icon-danger-default | background-default-default | 12.23:1 | 3:1 |
 | Light | icon-danger-default | background-default-secondary | 8.61:1 | 3:1 |
 | Dark | icon-danger-default | background-default-secondary | 10.24:1 | 3:1 |
-| Light | icon-danger-on-danger | background-danger-default | 3.74:1 | 3:1 |
+| Light | icon-danger-on-danger | background-danger-default | 5.44:1 | 3:1 |
 | Dark | icon-danger-on-danger | background-danger-default | 5.44:1 | 3:1 |
-| Light | icon-danger-on-danger | background-danger-hover | 5.44:1 | 3:1 |
+| Light | icon-danger-on-danger | background-danger-hover | 8.05:1 | 3:1 |
 | Dark | icon-danger-on-danger | background-danger-hover | 8.05:1 | 3:1 |
 | Light | icon-danger-on-danger-secondary | background-danger-secondary | 6.88:1 | 3:1 |
 | Dark | icon-danger-on-danger-secondary | background-danger-secondary | 11.00:1 | 3:1 |
@@ -250,8 +246,9 @@ The pairs are built from the token names. A pair listed here may not be used by 
 | Dark | icon-positive-default | background-default-default | 14.21:1 | 3:1 |
 | Light | icon-positive-default | background-default-secondary | 8.34:1 | 3:1 |
 | Dark | icon-positive-default | background-default-secondary | 11.90:1 | 3:1 |
+| Light | icon-positive-on-positive | background-positive-default | 4.81:1 | 3:1 |
 | Dark | icon-positive-on-positive | background-positive-default | 4.81:1 | 3:1 |
-| Light | icon-positive-on-positive | background-positive-hover | 3.54:1 | 3:1 |
+| Light | icon-positive-on-positive | background-positive-hover | 8.69:1 | 3:1 |
 | Dark | icon-positive-on-positive | background-positive-hover | 8.69:1 | 3:1 |
 | Light | icon-positive-on-positive-secondary | background-positive-secondary | 7.75:1 | 3:1 |
 | Dark | icon-positive-on-positive-secondary | background-positive-secondary | 8.69:1 | 3:1 |
@@ -317,8 +314,9 @@ The pairs are built from the token names. A pair listed here may not be used by 
 | Dark | text-danger-default | background-default-default | 12.23:1 | 4.5:1 |
 | Light | text-danger-default | background-default-secondary | 8.61:1 | 4.5:1 |
 | Dark | text-danger-default | background-default-secondary | 10.24:1 | 4.5:1 |
+| Light | text-danger-on-danger | background-danger-default | 5.44:1 | 4.5:1 |
 | Dark | text-danger-on-danger | background-danger-default | 5.44:1 | 4.5:1 |
-| Light | text-danger-on-danger | background-danger-hover | 5.44:1 | 4.5:1 |
+| Light | text-danger-on-danger | background-danger-hover | 8.05:1 | 4.5:1 |
 | Dark | text-danger-on-danger | background-danger-hover | 8.05:1 | 4.5:1 |
 | Light | text-danger-on-danger-secondary | background-danger-secondary | 6.88:1 | 4.5:1 |
 | Dark | text-danger-on-danger-secondary | background-danger-secondary | 11.00:1 | 4.5:1 |
@@ -367,7 +365,9 @@ The pairs are built from the token names. A pair listed here may not be used by 
 | Dark | text-positive-default | background-default-default | 14.21:1 | 4.5:1 |
 | Light | text-positive-default | background-default-secondary | 8.34:1 | 4.5:1 |
 | Dark | text-positive-default | background-default-secondary | 11.90:1 | 4.5:1 |
+| Light | text-positive-on-positive | background-positive-default | 4.81:1 | 4.5:1 |
 | Dark | text-positive-on-positive | background-positive-default | 4.81:1 | 4.5:1 |
+| Light | text-positive-on-positive | background-positive-hover | 8.69:1 | 4.5:1 |
 | Dark | text-positive-on-positive | background-positive-hover | 8.69:1 | 4.5:1 |
 | Light | text-positive-on-positive-secondary | background-positive-secondary | 7.75:1 | 4.5:1 |
 | Dark | text-positive-on-positive-secondary | background-positive-secondary | 8.69:1 | 4.5:1 |
