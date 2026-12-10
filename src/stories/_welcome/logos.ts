@@ -22,6 +22,8 @@ export const LOGOS: Record<string, Logo> = {
   },
   // A plain book glyph drawn for this project, not the Docusaurus logo.
   docusaurus: { title: "Docusaurus", color: "#2E8555", path: "M3 4.5h6.2c1.1 0 2.1.5 2.8 1.3.7-.8 1.7-1.3 2.8-1.3H21v14.2h-6.4c-.9 0-1.7.4-2.1 1.1h-1c-.4-.7-1.2-1.1-2.1-1.1H3zm1.8 1.8v10.6h4.6c.6 0 1.2.1 1.7.4V7.6c0-.7-.6-1.3-1.3-1.3zm14.4 0h-4.6c-.7 0-1.3.6-1.3 1.3v9.7c.5-.3 1.1-.4 1.7-.4h4.2z" },
+  // A plain phone-with-cursor glyph drawn for this project: the Prototype studio.
+  prototype: { title: "Prototype studio", color: "#2563EB", path: "M7 1.5h10A2.5 2.5 0 0 1 19.5 4v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5zm0 2a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5zm3 15h4v1.5h-4zM9 7l7 3.2-2.9.9 1.9 3.3-1.3.8-1.9-3.3-2 2.2z" },
   // Placeholder mark: a four-point star for Supernova (replace with the official SVG when available).
   supernova: { title: "Supernova", color: "#7C5CFF", path: "M12 1.5l2.4 7.4 7.6 3.1-7.6 3.1L12 22.5l-2.4-7.4L2 12l7.6-3.1z" },
 };

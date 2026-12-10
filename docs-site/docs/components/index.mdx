@@ -1,9 +1,119 @@
 ---
-title: Overview
+title: Overview and Tokens
+description: What this design system is, where each component stands, and every design token.
 slug: /
-sidebar_label: Overview
+sidebar_label: Overview and Tokens
+toc_max_heading_level: 3
 ---
 
-# Components
+# Overview and Tokens
+
+What this design system is, where each component stands, and every design token.
+
+<DocTabs>
+
+<DocTab title="Overview">
+
+<Callout>
+
+This is a living document. It describes a proof of concept, not a finished product, and it changes with every component that ships.
+
+</Callout>
+
+## Latest updates
+
+| Date | What changed |
+|---|---|
+| 30 November 2026 | Documentation site on Docusaurus went live, with a Tokens page. |
+| 29 November 2026 | Switch Field shipped. Button page moved to the current template. |
+| 25 November 2026 | Input Field, Checkbox Field and Radio Field shipped. Button page written. |
+
+Each component page keeps its own full changelog.
+
+## What it is
+
+SDS Design PoC is a small design system built to test one idea: a component can go from Figma to checked code and documentation with very little copying by hand.
+
+It is for the designers and developers who build with these components or review how they are made. It covers web and React only. The Figma file is a modified copy of the Figma Simple Design System.
+
+## Start by role
+
+### For designers
+
+<LinkCards cards={[{"logo":"figma","title":"Figma library","subtitle":"Components, variables and the light and dark modes live in one file.","href":"https://www.figma.com/design/huu1as0pMzvGdqqDpQ5JyE/"}]} />
+
+Component status is in the Components tab and the tokens are in the Tokens tab.
+
+### For developers
+
+<LinkCards cards={[{"logo":"storybook","title":"Storybook","subtitle":"Every component with its stories, props and theme switches.","href":"https://titox.github.io/ds-pipeline-poc/storybook/"},{"logo":"code","title":"Repository","subtitle":"React components, generated tokens, Code Connect files and checks.","href":"https://github.com/titox/ds-pipeline-poc"}]} />
+
+The components are not published as a package yet. To run them locally:
+
+```bash
+git clone https://github.com/titox/ds-pipeline-poc.git
+npm install
+npm run storybook
+```
+
+## Contact and feedback
+
+<ContactCard title="Questions or feedback?" subtitle="Write to the design system team on Microsoft Teams (placeholder link)." href="https://teams.microsoft.com/" />
+
+</DocTab>
+
+<DocTab title="Components">
+
+## Status board
+
+Where each of the 16 audited components of the Buttons and Inputs pages stands, from the Figma audit to published documentation.
 
 <StatusBoard />
+
+- **Design audit:** readiness score from the Figma audit.
+- **React:** whether the component exists in code and matches Figma.
+- **Review:** result of the six review criteria.
+- **Code Connect:** whether the mapping from Figma to code is live.
+- **Documentation:** whether the page is published.
+
+</DocTab>
+
+<DocTab title="Tokens">
+
+The values on this page are read from the Figma variables. They change here after each variable sync, with no manual edit.
+
+## Colour
+
+### Semantic colours
+
+Each semantic colour has a light and a dark value. The first swatch is SDS Light, the second is SDS Dark.
+
+<TokenSection name="semantic" />
+
+### Primitive colours
+
+Each scale runs from 100 to 1000. Black and White are transparency scales. The grid under each opaque scale shows the contrast between its steps.
+
+<TokenSection name="primitives" />
+
+## Typography
+
+The type scale and the numeric font weights are stored as dimension tokens. They are listed under Space and size, in the Dimension tab.
+
+<TokenSection name="typography" />
+
+## Space and size
+
+<TokenSection name="size" />
+
+## Effects
+
+<TokenSection name="effects" />
+
+## Strings
+
+<TokenSection name="strings" />
+
+</DocTab>
+
+</DocTabs>

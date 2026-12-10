@@ -65,6 +65,9 @@ jobs:
       - name: Typecheck the documentation site
         if: steps.docs.outputs.active == 'true'
         run: npm --prefix docs-site run typecheck
+      # The prototype gallery: a read-only build of the local Prototype studio, committed as static files
+      - name: Add the prototype gallery
+        run: cp -R prototypes-site dist/prototypes
       # The Pages steps and the deploy job never run for a pull request
       - name: Setup Pages
         if: github.event_name != 'pull_request'

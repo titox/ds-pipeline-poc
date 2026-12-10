@@ -12,7 +12,7 @@ import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { parseDocSource } from "../lib/doc-source.mjs";
 import { pageHrefOf, slugOf, toMdx } from "../lib/doc-to-mdx.mjs";
-import { boardRow } from "../lib/board.mjs";
+import { boardOrder, boardRow } from "../lib/board.mjs";
 import { isPageSource, splitDrafts } from "../lib/drafts.mjs";
 import { readSiteConfig } from "../lib/site-config.mjs";
 import { tokenData, tokenPage } from "../lib/token-data.mjs";
@@ -61,7 +61,7 @@ if (status.status !== 0) {
   console.error("docs: could not read the component status");
   process.exit(status.status ?? 1);
 }
-const board = JSON.parse(fs.readFileSync(rowsFile, "utf8")).map((row) => boardRow(row, docs.get(row.name) ?? null));
+const board = boardOrder(JSON.parse(fs.readFileSync(rowsFile, "utf8")).map((row) => boardRow(row, docs.get(row.name) ?? null)));
 fs.rmSync(tmp, { recursive: true, force: true });
 const dataDir = path.join(root, "docs-site/src/data");
 fs.mkdirSync(dataDir, { recursive: true });

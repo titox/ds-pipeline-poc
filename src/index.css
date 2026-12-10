@@ -25,9 +25,12 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --global-focus-ring-color: var(--sds-color-border-focus-default);
   }
+}
+:root[data-theme="dark"] {
+  --global-focus-ring-color: var(--sds-color-border-focus-default);
 }
 
 html {

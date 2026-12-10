@@ -162,10 +162,11 @@ function processTokenJSON(data) {
         lines.push(drawCSSPropLines(definitions[scheme], "  "), "}");
       });
       if (settings.colorSchemesDark) {
+        // The computer's setting decides, unless the page sets data-theme="light" or "dark" on <html>
         lines.push("@media (prefers-color-scheme: dark) {");
         settings.colorSchemesDark.forEach((scheme, i) => {
           if (i === 0) {
-            lines.push(...[`  /* ${key}: ${scheme} (default) */`, "  :root {"]);
+            lines.push(...[`  /* ${key}: ${scheme} (default) */`, '  :root:not([data-theme="light"]) {']);
           } else {
             lines.push(
               ...[
@@ -177,6 +178,14 @@ function processTokenJSON(data) {
           lines.push(drawCSSPropLines(definitions[scheme], "    "), "  }");
         });
         lines.push("}");
+        // An explicit choice: data-theme="dark" on <html> gives the dark default scheme on any computer
+        const darkDefault = settings.colorSchemesDark[0];
+        lines.push(
+          `/* ${key}: ${darkDefault} (chosen with data-theme="dark") */`,
+          ':root[data-theme="dark"] {',
+          drawCSSPropLines(definitions[darkDefault], "  "),
+          "}",
+        );
       }
     } else {
       let first;
