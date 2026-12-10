@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship flow versions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font: 17px/1.5 "Fira Sans", system-ui, sans-serif; color: #262626; background: #F7F7F7; }
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+  h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.1; }
+  .lead { margin: 0 0 32px; color: #595959; }
+  .covers { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .cover { background: #ED002F; color: #fff; border-radius: 8px; padding: 22px 24px; display: grid; gap: 8px; }
+  .cover small { font-size: 14px; font-weight: 600; opacity: .9; }
+  .cover b { font-size: 26px; line-height: 1.1; }
+  .cover span { font-size: 15px; }
+  .cover nav { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .cover a { color: #262626; background: #fff; text-decoration: none; border-radius: 4px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .cover a:focus-visible { outline: 3px solid #262626; }
+  h2 { margin: 40px 0 10px; font-size: 22px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  td, th { text-align: left; padding: 10px 12px; border-bottom: 1px solid #D9D9D9; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ship-component flow, Tag</h1>
+  <p class="lead">Five cover proposals, each in three lengths. Storybook (6006) and Docusaurus (3000) must be running. Press space to pause and R to restart.</p>
+  <div class="covers" id="covers"></div>
+  <h2>Lengths</h2>
+  <table>
+    <tr><th>Cut</th><th>About</th><th>What it keeps</th></tr>
+    <tr><td>Short</td><td>4 min</td><td>Every hand-off between Figma and Claude, few explanations, no code snippets</td></tr>
+    <tr><td>Standard</td><td>7 min</td><td>Plain-language notes and the main code snippets</td></tr>
+    <tr><td>Full</td><td>10 min</td><td>Every note, every snippet and the extra cards</td></tr>
+  </table>
+</main>
+<script>
+{
+  const C = [
+    ['a', 'Proof of concept · design system pipeline', 'A component used to take a quarter. Tag took a morning.', 'Figma, Ruby DS and Claude Code, start to finish, with nothing copied or pasted.'],
+    ['b', 'Proof of concept · December 2026', 'From quarters to days', 'How one component gets from the Figma file to published docs with Ruby DS and Claude Code.'],
+    ['c', 'Proof of concept', 'Tag, from Figma to live docs in 48 minutes', 'The designer answers the questions. Claude does the rest, on the designer\'s own computer.'],
+    ['d', 'Proof of concept · design system pipeline', 'What if a new component shipped in days?', 'We tried it with Tag. This is the whole run, from the Figma file to the docs site.'],
+    ['e', 'Proof of concept', 'The designer stays in Figma. Claude writes the code.', 'Tag, from the Figma file to code, Storybook and the docs site, in one run.'],
+  ];
+  document.getElementById('covers').innerHTML = C.map(([id, k, h, p]) => `<div class="cover"><small>${id.toUpperCase()} · ${k}</small><b>${h}</b><span>${p}</span>
+    <nav>${['short', 'standard', 'full'].map(c => `<a href="index.html?cover=${id}&cut=${c}">${c[0].toUpperCase() + c.slice(1)}</a>`).join('')}</nav></div>`).join('');
+}
+</script>
+</body>
+</html>
