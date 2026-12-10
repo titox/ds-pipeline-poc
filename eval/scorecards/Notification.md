@@ -1,6 +1,6 @@
 # Notification scorecard
 
-Round: not given to reviewer  |  Date: 2026-12-10  |  Verdict: Pass
+Round: 3  |  Date: 2026-12-10  |  Verdict: Pass
 
 Measured on the running Storybook (http://localhost:6006, current code) with `playwright-core` headless Chromium and `@axe-core/playwright`. Figma read only, pilot file `28ihPotpwxXSMpDSDmai5v`, set `124:8256` (Message `56:11759`, Alert `124:8257`), through the Desktop Bridge.
 

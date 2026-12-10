@@ -23,13 +23,13 @@ A component goes back a step by itself: a new contract export after the last rev
 | Avatar Group | Documented | 100% (v4) | 2026-12-08 | Yes | Yes | Yes | Pass (round 2, 2026-12-08) | 7 | Yes |  |
 | Button | Documented | 94% | 2026-11-24 | Yes | Yes | Yes | Pass (round 3, 2026-11-24) | 7 | Yes |  |
 | Checkbox Field | Documented | 97% | 2026-11-25 | Yes | Yes | Yes | Pass (round 4, 2026-11-25) | 10 | Yes |  |
+| Notification | Documented | 97% (v4) | 2026-12-10 | Yes | Yes | Yes | Pass (round 3, 2026-12-10) | 7 | Yes |  |
 | Radio Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 1, 2026-11-29) | 10 | Yes |  |
 | Switch Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 2, 2026-11-29) | 10 | Yes |  |
 | Button Danger | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Button Group | Built | 86% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Icon Button | Built | 96% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Input Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | Fail (round 2, 2026-11-25) | 14 | Yes | Has a documentation page without a passing review. |
-| Notification | Built | 97% (v4) | 2026-12-10 | Yes | Yes | Yes | None | 7 | No |  |
 | Search | Built | 88% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Select Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Slider Field | Built | 91% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
