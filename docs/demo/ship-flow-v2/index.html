@@ -6,7 +6,9 @@
 <title>Ship component flow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/theme.css">
+<!-- Colour tokens: the repository file locally; on GitHub Pages the deploy copies it next to this page -->
+<link rel="stylesheet" href="../../../src/theme.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 /* Stage: a 1920 × 1080 desktop with three spaces side by side (Figma, Claude Code, browser).
    Moving between them slides the strip, like a three-finger swipe on a Mac.
@@ -244,6 +246,10 @@ body { font-family: var(--ui); }
 .phase-card .steps-row span { padding-top: 12px; border-top: 3px solid rgba(255,255,255,.45); min-width: 190px; opacity: .7; }
 .phase-card .steps-row span.on { border-top-color: #fff; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #strip, #ptr, .page.scroll iframe { transition-duration: 1ms; } }
+.preload-wrap { position: absolute; left: 160px; bottom: 90px; display: flex; align-items: center; gap: 16px; font-size: 18px; opacity: .85; transition: opacity .6s; }
+.preload-wrap.done { opacity: 0; }
+.preload-track { width: 220px; height: 3px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
+.preload-track i { display: block; height: 100%; width: 0; background: #fff; transition: width .4s; }
 </style>
 </head>
 <body>
@@ -316,9 +322,9 @@ body { font-family: var(--ui); }
         <div class="br-bar"><span>←</span><span>→</span><span>↻</span><div class="url"><span class="lock">ⓘ</span><span id="br-url"></span></div></div>
       </div>
       <div class="br-body">
-        <div class="page" id="p-sb"><iframe id="f-sb" title="Storybook Tag story"></iframe></div>
-        <div class="page" id="p-sb2"><iframe id="f-sb2" title="Storybook Tag states story"></iframe></div>
-        <div class="page scroll" id="p-docs"><iframe id="f-docs" title="Tag documentation, local preview" scrolling="no"></iframe></div>
+        <div class="page" id="p-sb"><iframe id="f-sb" title="Storybook Tag Component story"></iframe></div>
+        <div class="page" id="p-sb2"><iframe id="f-sb2" title="Storybook Tag Component states story"></iframe></div>
+        <div class="page scroll" id="p-docs"><iframe id="f-docs" title="Tag Component documentation, local preview" scrolling="no"></iframe></div>
         <div class="page" id="p-pr"><div class="bb">
           <div class="bb-top"><span class="logo">⛁ Bitbucket</span><span>Your work</span><span>Repositories</span><span>Projects</span><span>Pull requests</span></div>
           <div class="bb-main">
@@ -326,7 +332,7 @@ body { font-family: var(--ui); }
             <div class="bb-content" id="bb-content"></div>
           </div>
         </div></div>
-        <div class="page scroll" id="p-live"><iframe id="f-live" title="Tag documentation, published" scrolling="no"></iframe></div>
+        <div class="page scroll" id="p-live"><iframe id="f-live" title="Tag Component documentation, published" scrolling="no"></iframe></div>
       </div>
     </div></section>
   </div>
@@ -335,7 +341,9 @@ body { font-family: var(--ui); }
   <div class="dock" id="dock">
     <div data-s="0"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="8" cy="19" r="3"/></svg>Figma + Ruby DS</div>
     <div data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Claude Code</div>
-    <div data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</div>
+    <div data-s="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Storybook</div>
+    <div data-s="bb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.5-11 7"/></svg>Bitbucket</div>
+    <div data-s="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Docusaurus</div>
   </div>
   <div class="clock" id="clock"></div>
 
@@ -346,8 +354,9 @@ body { font-family: var(--ui); }
   <div class="title-card" id="title">
     <div class="kicker" id="kicker">Design system pipeline · Ruby DS</div>
     <h1>From Figma to published docs</h1>
-    <p>The Tag component, through the ship-component flow</p>
+    <p>The Tag Component, through the ship-component flow</p>
     <div class="flow"><span>Figma</span><span>Ruby DS</span><span>Claude Code</span><span>Storybook</span><span>Bitbucket</span><span>Docusaurus</span></div>
+    <div class="preload-wrap" id="preload-wrap"><div class="preload-track"><i id="preload-bar"></i></div><span id="preload">Loading…</span></div>
   </div>
   <div class="hint" id="hint">space pause · R restart</div>
 </div>
