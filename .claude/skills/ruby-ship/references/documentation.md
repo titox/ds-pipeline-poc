@@ -47,7 +47,7 @@ Keep the section order. Leave a section out only if there is nothing true to say
 4. When to use it: "Use it for" and "Not for this" lists, from the Figma description's PURPOSE and USAGE parts
 5. Comparison with the nearest component, as a table, if the description supports one
 6. Do and don't (`do-dont`), illustrated with Figma frames
-7. Related components (`cards` with a `Preview` column): each row names a Figma frame `Preview / <Related component>` (240 by 160, the related component centred on the surface fill) on the page "Docs / <Component name>"; the outputs show it as the image on top of the card. The Target of every row is `Page <Component name>`, never a story: the card then links to that component's documentation page on the site it is shown on (Supernova to Supernova, Docusaurus to Docusaurus), and a component with no page on that site is left out of the cards (Supernova does not publish a card without a link, and both sites list the same components); a section left with no card is left out with its heading. Keep the row in the source: when the component gets its page, rebuild the pages that list it as related and its card appears
+7. Related components (`cards` with a `Preview` column): each row names a Figma frame `Preview / <Related component>` (240 by 160, the related component centred on the surface fill) on the page "Docs / <Component name>"; the outputs show it as the image on top of the card. These preview frames are not part of the plugin's Illustrations section. The assistant builds or changes one only after a separate yes for that frame, like any other change in Figma. The Target of every row is `Page <Component name>`, never a story: the card then links to that component's documentation page on the site it is shown on (Supernova to Supernova, Docusaurus to Docusaurus), and a component with no page on that site is left out of the cards (Supernova does not publish a card without a link, and both sites list the same components); a section left with no card is left out with its heading. Keep the row in the source: when the component gets its page, rebuild the pages that list it as related and its card appears
 8. Related reading: only links a person has verified; otherwise leave the section out and tell the designer
 9. Need help? (`callout` and `contact`)
 
@@ -71,17 +71,33 @@ Keep the section order. Leave a section out only if there is nothing true to say
 
 Where each fact comes from: properties, variants and description from Figma; props, defaults and behaviour from the component source; mappings from the Code Connect file; measured values (contrast, sizes, axe result) from `eval/scorecards/<Name>.md`; token names from `docs/components/<Name>.contract.json`.
 
-Illustrations for do and don't and anatomy are frames in Figma on a page `Docs / <Component name>`, built from instances of the real component so they follow design changes. They are mandatory: a page never ships without them (SKILL.md, rule "No illustrations, no documentation, no hand-off" and steps 4a, 4b and 12a). They are generated in step 4a without asking: the designer gave a standing yes on 26 November 2026 for frames on this page only. The designer reviews them in step 4b. The do and don't pairs come from the plugin's Markdown and the Figma description, each with its source.
+Illustrations for do and don't and anatomy are frames in Figma on a page `Docs / <Component name>`, built from instances of the real component so they follow design changes. They are mandatory: a page never ships without them (SKILL.md, rule "No illustrations, no documentation, no hand-off" and steps 3b, 4a, 4b and 12a).
 
-How to build them (model: the pages `Docs / Checkbox Field` and `Docs / Radio Field`; read one live before building):
+Who makes them: the designer, in the RubyLint plugin, in its section Illustrations, before the export. The plugin proposes the do and don't pairs from the component description and the Usage, Behaviour and Accessibility text it has generated, each with the sentence it comes from. The designer edits them, lists the anatomy parts and presses "Build frames". A frame the designer draws by hand can take the place of any built frame. The assistant does not write to Figma for illustrations.
 
-- One section named `<Component name>: do and don't illustrations`, 1400 wide, white fill, at 0,0 on the new page. Check first that the page does not exist. Do not switch the designer's current page.
-- One frame per do and one per don't, 640 by 400, fill `Background/Default/Secondary`, content centred, in two columns (x 40 and 720, rows 440 apart from y 40). Name them `Do / <what it shows>` and `Don't / <what it shows>`.
-- Inside each, a "Card" frame 360 wide: vertical auto layout, gap 12, padding 24, fill `Background/Default/Default`, 1px stroke `Border/Default/Default`, radius 12. It holds instances of the real component with realistic labels set through the instance properties. All fills and strokes are bound to variables.
-- One frame `Anatomy / <Component name>`, same size and fill: one instance scaled three times, with every optional part switched on, and numbered markers (28px circles in `Background/Danger/Default`, numbers in `Text/Danger/On Danger`, Inter Semi Bold 14) joined to each part by a 1.5px line. Place the lines from the measured positions of the layers, not by eye.
-- Take a screenshot of the section and check it: nothing clipped, markers on the right parts, every example reads as the sentence it illustrates.
-- Export: `scripts/export-illustrations.mjs docs/pages/<Name>.illustrations.md` (command in SKILL.md step 4a) writes one PNG per frame at 4x (2560 by 1600) to `docs/pages/img/<Name>/` and records it in `docs/pages/img/index.json`. It uses the Figma REST API with `FIGMA_ACCESS_TOKEN` from `.env` and the file key from `site.config.json`; a `FIGMA_FILE_KEY` set in the environment wins over it (pilot mode uses that for the pilot copy). The `FIGMA_FILE_KEY` in `.env` names another file, so the command in SKILL.md step 4a runs `unset FIGMA_FILE_KEY` after loading `.env`; in pilot mode the pilot copy's key is then given in front of `node`. The preview shows these files, and so does Docusaurus: `npm run docs:pages` copies `docs/pages/img/<Name>/` into the site. Supernova links to the Figma frames instead, so it needs no upload. Run the export again after any change to a frame.
-- Each example shows only what its do or don't sentence says. The sentences come from the Figma description; the example labels are neutral placeholders (delivery options, sizes, notification channels).
+What the export carries: the JSON export of contract version 4 has the key `illustrations`, with the pairs, the anatomy parts, an alternative text and a node id for each frame, and whether the set is complete:
+
+```json
+"illustrations": { "page": "Docs / Switch Field", "sectionId": "3219:723",
+  "pairs": [{ "source": "<sentence>", "do": { "text": "...", "nodeId": "3219:724", "alt": "...", "madeBy": "plugin" }, "dont": { "text": "...", "nodeId": "3219:743", "alt": "...", "madeBy": "designer" } }],
+  "anatomy": { "nodeId": "3219:855", "alt": "...", "parts": [{ "number": 1, "name": "Label", "optional": true, "description": "..." }] },
+  "complete": true, "missing": [] }
+```
+
+The two commands, both in SKILL.md:
+
+- Step 3b checks the export: `node .claude/skills/ruby-ship/scripts/illustrations-from-contract.mjs <the JSON export> --check`. It prints `Illustrations complete: N pairs, anatomy with M parts` and exits with 0, or prints one line per gap and exits with 1. It writes nothing. A contract of version 3, an `illustrations` of `null` or a `complete` of false stops the run.
+- Step 4a converts it: the same command on `docs/components/<Name>.contract.json`, without `--check`, writes `docs/pages/<Name>.illustrations.md` in the format the source file uses (the `do-dont` table with the source of each pair, the anatomy `image` block with its parts, the `## Images` table).
+
+Export: `scripts/export-illustrations.mjs docs/pages/<Name>.illustrations.md` (command in SKILL.md step 4a) writes one PNG per frame at 4x (2560 by 1600) to `docs/pages/img/<Name>/`. It exports every frame id the list names (the last column of the `do-dont` table, the id after `Figma frame` on the anatomy line, the first column of the `## Images` table), whatever the frame is called, so a frame the designer drew by hand and linked in the plugin is exported too. It records each file in `docs/pages/img/index.json`. It uses the Figma REST API with `FIGMA_ACCESS_TOKEN` from `.env` and the file key from `site.config.json`; a `FIGMA_FILE_KEY` set in the environment wins over it (pilot mode uses that for the pilot copy). The `FIGMA_FILE_KEY` in `.env` names another file, so the command in SKILL.md step 4a runs `unset FIGMA_FILE_KEY` after loading `.env`; in pilot mode the pilot copy's key is then given in front of `node`. The preview shows these files, and so does Docusaurus: `npm run docs:pages` copies `docs/pages/img/<Name>/` into the site. Supernova links to the Figma frames instead, so it needs no upload. After any new export from the plugin, the run starts again from SKILL.md step 3 (the checks of 3a and 3b, the copy into `docs/components/`, then step 4a), so the list and the images are made again from the copied contract.
+
+What the plugin builds (model: the pages `Docs / Checkbox Field` and `Docs / Radio Field`). These values describe the frames; they are not instructions for the run:
+
+- One section named `<Component name>: do and don't illustrations`, 1400 wide, white fill, at 0,0 on the page.
+- One frame per do and one per don't, 640 by 400, fill `Background/Default/Secondary`, content centred, in two columns (x 40 and 720, rows 440 apart from y 40). They are named `Do / <what it shows>` and `Don't / <what it shows>`.
+- Inside each, a "Card" frame 360 wide: vertical auto layout, gap 12, padding 24, fill `Background/Default/Default`, 1px stroke `Border/Default/Default`, radius 12. It holds up to four instances of the real component with realistic labels set through the instance properties. All fills and strokes are bound to variables.
+- One frame `Anatomy / <Component name>`, same size and fill: one instance with every optional part switched on, and numbered markers joined to each part.
+- Each example shows only what its do or don't sentence says. The example labels are neutral placeholders (delivery options, sizes, notification channels).
 
 ## 3. Blocks
 
@@ -107,7 +123,7 @@ The designer reviews and edits the text before it goes anywhere. The preview is 
 1. Build the preview from the source file with the bundled script. It renders the tabs, sections and blocks, embeds the live Storybook story, and marks the text that can be edited:
 
    ```bash
-   node .claude/skills/ship-component-v2/scripts/build-preview.mjs docs/pages/<Name>.md
+   node .claude/skills/ruby-ship/scripts/build-preview.mjs docs/pages/<Name>.md
    ```
 
    It writes `docs/pages/<Name>.preview.html`. Do not write this file by hand: it is regenerated after every change to the source. Plain text is editable; code, token names and bold labels are not, because those come from the code and Figma.
@@ -127,7 +143,7 @@ Before any write, read `supernova://skills/use-supernova/SKILL.md` and `referenc
 Build the page bodies with the bundled converter, never by hand, so the page is exactly the agreed source:
 
 ```bash
-node .claude/skills/ship-component-v2/scripts/to-supernova.mjs docs/pages/<Name>.md docs/pages/supernova.config.json <scratch>/<Name>.supernova.json
+node .claude/skills/ruby-ship/scripts/to-supernova.mjs docs/pages/<Name>.md docs/pages/supernova.config.json <scratch>/<Name>.supernova.json
 ```
 
 The script is a thin wrapper: it reads the source with the parser the Docusaurus site uses (`scripts/lib/doc-source.mjs`) and converts it with `scripts/lib/doc-to-supernova.mjs`, which takes the rules for cards, contact, do and don't, status and changelog rows from `scripts/lib/doc-rules.mjs`, shared with the Docusaurus converter. So both destinations hold the same data by construction, and `scripts/lib/parity.test.mjs` (part of `npm run test:scripts`) checks it on every page: it reads the data back from both outputs and fails on any difference. The status block shows the health chips (`SNComponentHealth`) and, below them, every row with its Detail text as a table, in source order under its "Status" heading, like every other section.

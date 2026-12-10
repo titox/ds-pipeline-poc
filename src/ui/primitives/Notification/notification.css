@@ -1,35 +1,38 @@
+/* Layout read from Figma (Notification 124:8256): one row with padding Space/400 and
+   gap Space/300; the text column has Space/100 between title and body and Space/400
+   above the action button; the close button is placed absolutely, Space/200 from the
+   top and right, so it does not narrow the text column. */
 .notification {
-  --border-radius: var(--sds-size-radius-200);
-  align-items: center;
+  align-items: flex-start;
   background-color: var(--notification-background-color);
-  border-radius: var(--border-radius);
+  border-radius: var(--sds-size-radius-200);
   box-shadow: inset 0 0 0 var(--sds-size-stroke-border)
     var(--notification-border-color);
   color: var(--notification-color);
-  display: grid;
-  grid-template-areas: "icon content" "icon content" "icon content";
-  grid-template-columns: min-content 1fr;
-  justify-content: center;
-  padding: var(--sds-size-space-400) var(--sds-size-space-300)
-    var(--sds-size-space-400) var(--sds-size-space-400);
+  display: flex;
+  gap: var(--sds-size-space-300);
+  padding: var(--sds-size-space-400);
   position: relative;
   width: 100%;
 
   > .notification-icon {
-    align-self: flex-start;
-    grid-area: icon;
-    + .notification-content {
-      margin-left: var(--sds-size-space-300);
-    }
+    display: flex;
+    flex: none;
   }
 
   > .notification-content {
-    grid-area: content;
+    flex: 1;
+    min-width: 0;
     > * + * {
       margin-top: var(--sds-size-space-100);
     }
     > .button {
-      margin-top: var(--sds-size-space-300);
+      margin-top: var(--sds-size-space-400);
+    }
+    /* Figma uses Body Base (line height 140%) for the body text; Text adds the
+       longer reading line height, so the token's own value is restored here. */
+    > .text-body-base {
+      font: var(--sds-font-body-base);
     }
   }
 
@@ -47,12 +50,16 @@
 .notification-variant-message {
   --notification-color: var(--sds-color-text-default-default);
   --notification-icon: var(--sds-color-icon-default-default);
-  --notification-border-color: var(--sds-color-border-default-default);
+  --notification-border-color: var(--sds-color-border-default-secondary);
   --notification-background-color: var(--sds-color-background-default-default);
+  /* Figma: the close X in Message uses Icon/Brand/Default. */
+  > .icon-button .icon {
+    --icon-color: var(--sds-color-icon-brand-default);
+  }
 }
 .notification-variant-alert {
   --notification-color: var(--sds-color-text-danger-on-danger-tertiary);
   --notification-icon: var(--sds-color-icon-danger-on-danger-tertiary);
-  --notification-border-color: var(--sds-color-border-danger-default);
+  --notification-border-color: var(--sds-color-border-danger-tertiary);
   --notification-background-color: var(--sds-color-background-danger-tertiary);
 }

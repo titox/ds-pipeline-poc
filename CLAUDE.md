@@ -14,6 +14,9 @@ Code Connect, with Supernova as source of truth. Based on figma/sds (remote: `up
 - Figma source: file key `huu1as0pMzvGdqqDpQ5JyE` (modified copy of Figma SDS).
 
 ## Hard rules
+- Ruby DS: nothing is copied or pasted by the designer. Claude reads exports, writes AI text
+  and proposes pictures through MCP tools only. If a needed tool is missing, the run stops
+  and reports it as a defect; it never falls back to copy and paste.
 - No raw hex/px values in components; use `--sds-*` tokens. `src/theme.css` is generated
   by `npm run script:tokens`; never edit by hand.
 - Never invent a component prop; confirm in Storybook or the `.tsx` source first.
