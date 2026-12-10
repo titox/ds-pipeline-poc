@@ -70,7 +70,7 @@ jobs:
         run: cp -R prototypes-site dist/prototypes
       # The ship-flow demo video: a static page that embeds the Storybook and docs built above
       - name: Add the ship-flow demo
-        run: mkdir -p dist/demo && cp -R docs/demo/ship-flow-v2 dist/demo/ship-flow-v2
+        run: mkdir -p dist/demo && cp -R docs/demo/ship-flow-v2 dist/demo/ship-flow-v2 && cp src/theme.css dist/demo/ship-flow-v2/theme.css
       # The Pages steps and the deploy job never run for a pull request
       - name: Setup Pages
         if: github.event_name != 'pull_request'
