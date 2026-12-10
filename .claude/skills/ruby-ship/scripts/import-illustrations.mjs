@@ -31,7 +31,13 @@ if (unzip.status !== 0) {
   console.error(`Cannot read the zip ${zip}: ${(unzip.stderr || "").trim()}`);
   process.exit(1);
 }
-const zipIndexPath = path.join(tmp, "index.json");
+// index.json sits at the root (RubyLint Local) or in one top-level folder (Ruby DS: images/)
+const entries = fs.readdirSync(tmp, { withFileTypes: true });
+const base =
+  !fs.existsSync(path.join(tmp, "index.json")) && entries.length === 1 && entries[0].isDirectory()
+    ? path.join(tmp, entries[0].name)
+    : tmp;
+const zipIndexPath = path.join(base, "index.json");
 if (!fs.existsSync(zipIndexPath)) {
   console.error("The zip has no index.json. Download the images again from RubyLint Local.");
   process.exit(1);
@@ -45,7 +51,7 @@ for (const [id, img] of Object.entries(images)) {
     process.exit(1);
   }
 }
-const missing = [...needed].filter((id) => !images[id] || !fs.existsSync(path.join(tmp, images[id].file)));
+const missing = [...needed].filter((id) => !images[id] || !fs.existsSync(path.join(base, images[id].file)));
 if (missing.length) {
   console.error(`The zip has no image for ${missing.join(", ")}. Build those frames in RubyLint Local and download the images again.`);
   process.exit(1);
@@ -58,7 +64,7 @@ const index = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, "
 index.note = "Illustrations exported from Figma as PNG at 4x (frames are 640 by 400, files 2560 by 1600; preview frames are 240 by 160, files 960 by 640). Regenerate with export-illustrations.mjs, or with Download images in RubyLint Local and import-illustrations.mjs, after a design change.";
 const scale = zipIndex.scale || 4;
 for (const [id, img] of Object.entries(images)) {
-  const data = fs.readFileSync(path.join(tmp, img.file));
+  const data = fs.readFileSync(path.join(base, img.file));
   fs.writeFileSync(path.join(outDir, img.file), data);
   index.images[id] = { file: `img/${name}/${img.file}`, frame: img.frame, scale };
   console.log(`img/${name}/${img.file} ${Math.round(data.length / 1024)} KB`);
