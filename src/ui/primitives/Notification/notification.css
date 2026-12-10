@@ -1,6 +1,7 @@
 /* Layout read from Figma (Notification 124:8256): one row with padding Space/400 and
    gap Space/300; the text column has Space/100 between title and body and Space/400
-   above the action button; the close button sits in the row, aligned to the top. */
+   above the action button; the close button is placed absolutely, Space/200 from the
+   top and right, so it does not narrow the text column. */
 .notification {
   align-items: flex-start;
   background-color: var(--notification-background-color);
@@ -11,6 +12,7 @@
   display: flex;
   gap: var(--sds-size-space-300);
   padding: var(--sds-size-space-400);
+  position: relative;
   width: 100%;
 
   > .notification-icon {
@@ -39,7 +41,9 @@
   }
 
   > .icon-button {
-    flex: none;
+    position: absolute;
+    right: var(--sds-size-space-200);
+    top: var(--sds-size-space-200);
   }
 }
 
@@ -48,6 +52,10 @@
   --notification-icon: var(--sds-color-icon-default-default);
   --notification-border-color: var(--sds-color-border-default-secondary);
   --notification-background-color: var(--sds-color-background-default-default);
+  /* Figma: the close X in Message uses Icon/Brand/Default. */
+  > .icon-button .icon {
+    --icon-color: var(--sds-color-icon-brand-default);
+  }
 }
 .notification-variant-alert {
   --notification-color: var(--sds-color-text-danger-on-danger-tertiary);
