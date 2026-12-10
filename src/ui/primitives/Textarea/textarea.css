@@ -9,6 +9,10 @@
   box-shadow: inset 0 0 0 var(--text-area-border-width)
     var(--text-area-border-color);
   box-sizing: border-box;
+  /* Forced colours mode drops box-shadow: this transparent outline becomes
+     the visible border there, and is invisible everywhere else. */
+  outline: var(--text-area-border-width) solid transparent;
+  outline-offset: calc(var(--text-area-border-width) * -1);
   color: var(--text-area-text-color);
   font: var(--sds-font-body-base);
   /* Figma: minimum height 80px; there is no size variable for it,

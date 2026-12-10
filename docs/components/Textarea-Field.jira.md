@@ -14,7 +14,7 @@ A form field for longer text, such as a message or a note. The text box has a dr
 
 ### Behaviour
 
-Focus gives the text box a thicker focus border. Hover looks the same as Default. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.
+Focus gives the text box a thicker focus border. Hover gives the text box a darker border. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.
 
 ### Composition
 
@@ -115,15 +115,15 @@ Patterns: [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/pattern
 |---|---|---|---|
 | Web · WCAG 2.2 + Ruby DS | Text contrast ≥ 4.5:1 (3:1 large) | Fail | 2 text layers below contrast minimum: 'Value' 1.49:1, 'Value' 1.49:1 |
 | Web · WCAG 2.2 + Ruby DS | Ruby font (Fira Sans) | Warning | 20 text layers not using Fira Sans: 'Label' Inter, 'Value' Inter, 'Label' Inter, … |
-| Web · WCAG 2.2 + Ruby DS | Icon and control sizes on Ruby size scale | Warning | 10 sizes off the Ruby size scale: 'Drag' icon 7×7, 'Drag' icon 7×7, 'Drag' icon 7×7, … |
+| Web · WCAG 2.2 + Ruby DS | Icon and control sizes on Ruby size scale | Warning | 8 sizes off the Ruby size scale: 'Drag' icon 7×7, 'Drag' icon 7×7, 'Drag' icon 7×7, … |
 | Web · WCAG 2.2 + Ruby DS | Real copy, not placeholders | Warning | 20 text layers use placeholder copy ('Label', 'Value'). Use real words such as "Save profile" so examples read like the product |
 
-## AI opinions (answered by Claude in VS Code, 2026-12-10T06:16:01.003Z)
+## AI opinions (answered by Claude in VS Code, 2026-12-10T06:36:41.365Z)
 
 ```json
 {
   "component": "Textarea Field",
-  "description": "Textarea Field lets people type text that runs over several lines. It has an optional label, description and hint, five states (Default, Hover, Focus, Error, Disabled) and shows either a value or a placeholder.\n\nPURPOSE: A form field for longer text, such as a message or a note. The text box has a drag handle, so the box can be made taller.\n\nBEHAVIOUR: Focus gives the text box a thicker focus border. Hover looks the same as Default. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.\n\nCOMPOSITION: A label, a description, a text box with the value and a drag handle, and a hint below the box. There are no nested component instances.\n\nUSAGE: Always give the field a label, so people know what to write. Use the description for extra help that people need before they start typing. Use the placeholder for an example of the text, never in place of the label. In the Error state, write a hint that says what went wrong and how to fix it.\n\nCODE GENERATION NOTES: Build it on a native textarea element. Connect the label to the textarea, and connect the description and the hint with aria-describedby. Set aria-invalid in the Error state and the disabled attribute in the Disabled state. The drag handle stands for the browser's own vertical resize.",
+  "description": "Textarea Field lets people type text that runs over several lines. It has an optional label, description and hint, five states (Default, Hover, Focus, Error, Disabled) and shows either a value or a placeholder.\n\nPURPOSE: A form field for longer text, such as a message or a note. The text box has a drag handle, so the box can be made taller.\n\nBEHAVIOUR: Focus gives the text box a thicker focus border. Hover gives the text box a darker border. Error gives the box a danger border and shows the hint in danger text. Disabled greys out the label, the box and its text, and the field cannot be typed in.\n\nCOMPOSITION: A label, a description, a text box with the value and a drag handle, and a hint below the box. There are no nested component instances.\n\nUSAGE: Always give the field a label, so people know what to write. Use the description for extra help that people need before they start typing. Use the placeholder for an example of the text, never in place of the label. In the Error state, write a hint that says what went wrong and how to fix it.\n\nCODE GENERATION NOTES: Build it on a native textarea element. Connect the label to the textarea, and connect the description and the hint with aria-describedby. Set aria-invalid in the Error state and the disabled attribute in the Disabled state. The drag handle stands for the browser's own vertical resize.",
   "props": [
     {
       "name": "Has Label",
