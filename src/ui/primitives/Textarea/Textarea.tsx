@@ -22,12 +22,12 @@ export function TextareaField({
   errorMessage,
   ...props
 }: TextareaFieldProps) {
-  const classNames = clsx(className, "field");
+  const classNames = clsx(className, "field", "textarea-field");
   return (
     <RACTextField className={classNames} {...props}>
       {label && <Label>{label}</Label>}
-      <Textarea placeholder={placeholder} />
       {description && <Description>{description}</Description>}
+      <Textarea placeholder={placeholder} />
       <FieldError>{errorMessage}</FieldError>
     </RACTextField>
   );
