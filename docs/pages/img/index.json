@@ -450,6 +450,41 @@
       "file": "img/Textarea-Field/anatomy-textarea-field.png",
       "frame": "Anatomy / Textarea Field",
       "scale": 4
+    },
+    "3285:14712": {
+      "file": "img/Tag/do-use-a-short-label-of-one-or-two-words.png",
+      "frame": "Do / Use a short label of one or two words",
+      "scale": 4
+    },
+    "3285:14719": {
+      "file": "img/Tag/dont-dont-write-a-sentence-in-a-tag.png",
+      "frame": "Don't / Don't write a sentence in a tag",
+      "scale": 4
+    },
+    "3285:14726": {
+      "file": "img/Tag/do-match-the-scheme-to-the-meaning-of-the-label.png",
+      "frame": "Do / Match the Scheme to the meaning of the label",
+      "scale": 4
+    },
+    "3285:14736": {
+      "file": "img/Tag/dont-dont-use-a-scheme-that-contradicts-the-label.png",
+      "frame": "Don't / Don't use a Scheme that contradicts the label",
+      "scale": 4
+    },
+    "3285:14746": {
+      "file": "img/Tag/do-use-one-variant-across-a-group-of-tags.png",
+      "frame": "Do / Use one Variant across a group of tags",
+      "scale": 4
+    },
+    "3285:14762": {
+      "file": "img/Tag/dont-dont-mix-primary-and-secondary-in-one-group.png",
+      "frame": "Don't / Don't mix Primary and Secondary in one group",
+      "scale": 4
+    },
+    "3285:14781": {
+      "file": "img/Tag/anatomy-tag.png",
+      "frame": "Anatomy / Tag",
+      "scale": 4
     }
   }
 }
