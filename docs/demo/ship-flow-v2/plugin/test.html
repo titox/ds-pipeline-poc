@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#ddd">
+<iframe id="f" src="panel.html" style="width:400px;height:820px;border:0;background:#fff"></iframe>
+<script>
+window.log=[];
+addEventListener('message',e=>{ if(e.source===f.contentWindow) log.push(e.data); });
+window.toPanel=(type,data)=>f.contentWindow.postMessage({pluginMessage:{type,data}},'*');
+window.rpc=(method,params)=>f.contentWindow.postMessage({demoRpc:{method,params}},'*');
+</script></body></html>

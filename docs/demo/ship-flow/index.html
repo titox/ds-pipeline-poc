@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship component flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/theme.css">
+<style>
+/* Stage: a 1920 × 1080 desktop with three spaces side by side (Figma, Claude Code, browser).
+   Moving between them slides the strip, like a three-finger swipe on a Mac.
+   One custom pointer acts for the designer. Captions name each step. Everything autoplays. */
+:root {
+  --wall: #262626; --wall2: #3A3A3A; --red: #ED002F; --red-dark: #B3001F; --red-soft: #FDE6EA; --ink: #262626; --grey: #595959;
+  --corp: "Fira Sans", system-ui, sans-serif;
+  --fig-ui: #2C2C2C; --fig-panel: #FFFFFF; --fig-line: #E6E6E6; --fig-canvas: #F0F0F0; --fig-dim: #757575; --fig-blue: #0D99FF; --fig-purple: #9747FF;
+  --cc-bg: #191918; --cc-panel: #232220; --cc-line: #3A3835; --cc-text: #ECE9E1; --cc-dim: #8C877D; --cc-ok: #86C285; --cc-warn: #E2B85C; --cc-claude: #D97757;
+  --ruby: #ED002F; --ruby-soft: #FDE6EA;
+  --ui: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--ui); }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center; background: radial-gradient(120% 90% at 30% 20%, var(--wall2), var(--wall)); cursor: none; }
+
+/* macOS menu bar */
+.menubar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; gap: 22px; padding: 0 18px; background: rgba(20,20,20,.6); backdrop-filter: blur(20px); color: #fff; font-size: 14px; }
+.menubar b { font-weight: 600; }
+.menubar .r { margin-left: auto; opacity: .85; font-variant-numeric: tabular-nums; }
+
+/* Spaces strip */
+#strip { position: absolute; top: 30px; left: 0; height: 1050px; width: 5760px; display: flex; transition: transform 900ms cubic-bezier(.65,0,.25,1); }
+.space { width: 1920px; height: 100%; padding: 22px 34px 118px; }
+.win { width: 100%; height: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.25); position: relative; }
+.lights { display: flex; gap: 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; } .lights i:nth-child(2) { background: #FEBC2E; } .lights i:nth-child(3) { background: #28C840; }
+
+/* ---------- Figma ---------- */
+.fig { display: grid; grid-template-rows: 46px 1fr; background: var(--fig-canvas); }
+.fig-top { background: var(--fig-ui); color: #fff; display: flex; align-items: center; gap: 18px; padding: 0 16px; font-size: 14px; }
+.fig-top .file { margin: 0 auto; color: #ddd; } .fig-top .file b { color: #fff; font-weight: 500; }
+.fig-top .share { background: var(--fig-blue); padding: 6px 14px; border-radius: 6px; font-weight: 500; }
+.fig-body { display: grid; grid-template-columns: 260px 1fr 320px; min-height: 0; }
+.fig-left, .fig-right { background: var(--fig-panel); font-size: 13px; color: #1e1e1e; overflow: hidden; }
+.fig-left { border-right: 1px solid var(--fig-line); }
+.fig-right { border-left: 1px solid var(--fig-line); }
+.ph { padding: 12px 16px 6px; font-weight: 600; font-size: 12px; color: #1e1e1e; }
+.pg, .ly { padding: 6px 16px; display: flex; align-items: center; gap: 8px; }
+.pg.on { background: #E5F4FF; font-weight: 500; }
+.ly { padding-left: 28px; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ly.sub { padding-left: 46px; color: var(--fig-dim); }
+.ly.sel { background: #E5F4FF; color: #000; }
+.ico-c { color: var(--fig-purple); font-weight: 700; }
+.sep { height: 1px; background: var(--fig-line); margin: 8px 0; }
+.tabs { display: flex; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--fig-line); font-weight: 600; } .tabs span:not(:first-child) { color: var(--fig-dim); font-weight: 500; }
+.prop { display: grid; grid-template-columns: 96px 1fr; align-items: center; padding: 6px 16px; }
+.prop span { color: var(--fig-dim); }
+.prop em { font-style: normal; background: #F5F5F5; padding: 5px 8px; border-radius: 5px; }
+.desc { margin: 4px 16px 0; padding: 8px 10px; background: #F5F5F5; border-radius: 6px; min-height: 64px; line-height: 1.45; color: #333; transition: background .4s; }
+.desc.flash { background: #E5F4FF; }
+
+.canvas { position: relative; overflow: hidden; }
+.view { position: absolute; inset: 0; transition: opacity .4s; }
+.view[hidden] { display: block; opacity: 0; pointer-events: none; }
+.cset { zoom: 1.22; position: absolute; left: 40px; top: 60px; padding: 34px 40px; border: 2px dashed var(--fig-purple); border-radius: 6px; background: #fff; }
+.cset.sel { outline: 2px solid var(--fig-blue); outline-offset: 6px; }
+.cset-label { position: absolute; top: -26px; left: 0; color: var(--fig-purple); font-size: 13px; font-weight: 500; }
+.grid { display: grid; grid-template-columns: repeat(4, auto); gap: 22px 30px; align-items: center; }
+.grid .h { font-size: 12px; color: var(--fig-dim); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; font: 400 16px/1 var(--ui); background: var(--bg); color: var(--fg); transition: filter .8s, background .8s; }
+.tag svg { width: 16px; height: 16px; stroke: currentColor; }
+.tag.before { filter: brightness(1.32) saturate(.85); }
+.fixmark { outline: 2px solid var(--ruby); outline-offset: 3px; }
+
+.illus { position: absolute; left: 40px; top: 60px; right: 450px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.pair { background: #fff; border-radius: 6px; padding: 18px; box-shadow: 0 0 0 1px var(--fig-line); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.pair.on { opacity: 1; transform: none; }
+.pair .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair .box { height: 120px; border-radius: 6px; background: #FAFAFA; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px; padding: 8px; border-top: 4px solid #14AE5C; }
+.pair .box.no { border-top-color: #EC221F; }
+.pair p { margin: 10px 0 0; font-size: 13px; color: #444; line-height: 1.4; }
+.pair p b { font-weight: 600; }
+.anat { grid-column: 1 / -1; display: flex; gap: 60px; align-items: center; justify-content: center; height: 180px; }
+.anat .lbl { font-size: 13px; color: var(--fig-dim); position: relative; }
+
+/* Ruby DS plugin window */
+.ruby { position: absolute; right: 24px; top: 20px; width: 400px; bottom: 20px; background: #fff; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.08); display: grid; grid-template-rows: 40px auto 1fr auto; overflow: hidden; font-size: 13px; color: #1e1e1e; }
+.ruby-h { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--fig-line); font-weight: 600; }
+.ruby-h .gem { width: 14px; height: 14px; background: var(--ruby); transform: rotate(45deg); border-radius: 2px; }
+.ruby-h .conn { margin-left: auto; font-weight: 500; font-size: 12px; color: #14AE5C; }
+.score { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 14px; border-bottom: 1px solid var(--fig-line); }
+.ring { width: 92px; height: 92px; }
+.ring text { font: 700 26px var(--ui); fill: #1e1e1e; }
+.checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.checks li::before { content: "✓ "; color: #14AE5C; font-weight: 700; }
+.checks li.bad::before { content: "! "; color: #E8A000; }
+.checks li.wait { color: #bbb; } .checks li.wait::before { content: "· "; color: #bbb; }
+.feed { overflow: hidden; padding: 10px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; background: #FAFAFA; }
+.fline { font-size: 12px; color: var(--fig-dim); animation: up .3s ease-out both; }
+.fline b { color: #1e1e1e; font-weight: 500; }
+.card { background: #fff; border: 1px solid var(--fig-line); border-left: 3px solid var(--ruby); border-radius: 8px; padding: 12px; animation: up .35s ease-out both; }
+.card.ring-in { animation: up .35s ease-out both, ping 1.2s ease-out 1; }
+.card h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ruby); }
+.card p { margin: 0 0 10px; line-height: 1.45; }
+.card textarea { width: 100%; height: 108px; resize: none; border: 1px solid var(--fig-line); border-radius: 6px; padding: 8px; font: 13px/1.45 var(--ui); color: #1e1e1e; }
+.card ul { margin: 0 0 10px; padding-left: 16px; line-height: 1.5; }
+.card .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--fig-line); background: #fff; border-radius: 6px; padding: 6px 12px; font: 500 13px var(--ui); color: #1e1e1e; }
+.btn.pri { background: var(--ruby); border-color: var(--ruby); color: #fff; }
+.btn.pressed { transform: scale(.96); filter: brightness(.9); }
+.card.done { opacity: .55; }
+.card.done .btns { display: none; }
+.card .ans { display: none; font-size: 12px; color: #14AE5C; font-weight: 500; }
+.card.done .ans { display: block; }
+.ruby-f { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--fig-line); }
+.ruby-f .btn { flex: 1; text-align: center; padding: 9px; }
+@keyframes up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(237,0,47,.45); } 100% { box-shadow: 0 0 0 14px rgba(237,0,47,0); } }
+
+/* ---------- Claude Code ---------- */
+.cc { background: var(--cc-bg); color: var(--cc-text); font: 19px/1.6 var(--mono); display: grid; grid-template-rows: 40px 1fr auto; }
+.cc-top { display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--cc-panel); border-bottom: 1px solid var(--cc-line); font: 13px var(--ui); color: var(--cc-dim); }
+.cc-top b { color: var(--cc-text); font-weight: 500; margin: 0 auto; }
+.cc-log { overflow: hidden; padding: 24px 60px 10px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cc-log > * { max-width: 1500px; }
+.row { display: grid; grid-template-columns: 2ch 1fr; gap: 1ch; margin: 0 0 16px; animation: up .25s ease-out both; }
+.row .g { color: var(--cc-claude); }
+.row.me .g, .row.me p { color: var(--cc-dim); }
+.row p { margin: 0; }
+.tool { margin: 0 0 10px 3ch; animation: up .25s ease-out both; }
+.tool .t::before { content: "⏺ "; color: var(--cc-ok); }
+.tool.card-t .t::before { color: var(--cc-warn); }
+.tool .t b { font-weight: 600; }
+.tool .r { color: var(--cc-dim); padding-left: 2ch; }
+.tool .r i { font-style: normal; color: var(--cc-text); }
+.phase { display: flex; align-items: center; gap: 12px; margin: 18px 0 16px; color: var(--cc-dim); font-size: 16px; }
+.phase b { color: var(--cc-claude); font-weight: 600; }
+.phase::after { content: ""; flex: 1; height: 1px; background: var(--cc-line); }
+.spin { color: var(--cc-claude); margin: 0 0 12px; } .spin span { color: var(--cc-dim); }
+.cursor { display: inline-block; width: 10px; height: 20px; background: var(--cc-claude); vertical-align: -3px; margin-left: 2px; }
+.cc-in { margin: 0 60px 26px; border: 1px solid var(--cc-line); border-radius: 8px; padding: 12px 16px; display: grid; grid-template-columns: 2ch 1fr; gap: 1ch; color: var(--cc-dim); }
+.cc-in span:last-child { color: var(--cc-text); min-height: 1.6em; }
+
+/* ---------- Browser ---------- */
+.br { background: #fff; display: grid; grid-template-rows: 82px 1fr; }
+.br-top { background: #DEE1E6; display: grid; grid-template-rows: 40px 42px; }
+.br-tabs { display: flex; align-items: flex-end; gap: 12px; padding: 0 14px; }
+.br-tab { background: #fff; border-radius: 10px 10px 0 0; padding: 8px 16px; font-size: 13px; color: #333; min-width: 260px; display: flex; gap: 8px; align-items: center; }
+.br-tab i { width: 14px; height: 14px; border-radius: 3px; background: var(--fav, #999); }
+.br-bar { background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #5f6368; font-size: 15px; }
+.url { flex: 1; background: #F1F3F4; border-radius: 18px; padding: 7px 16px; color: #202124; font-size: 15px; }
+.url .lock { color: #5f6368; margin-right: 6px; }
+.br-body { position: relative; overflow: hidden; background: #fff; }
+.page { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.page.on { opacity: 1; }
+.page iframe { border: 0; width: 100%; height: 100%; display: block; background: #fff; }
+.page.scroll iframe { height: 3200px; transition: transform 2.4s cubic-bezier(.45,0,.2,1); }
+
+/* Bitbucket (loose) */
+.bb { height: 100%; display: grid; grid-template-rows: 56px 1fr; font-size: 15px; color: #172B4D; }
+.bb-top { background: #0C66E4; color: #fff; display: flex; align-items: center; gap: 22px; padding: 0 22px; font-weight: 500; }
+.bb-top .logo { font-weight: 700; font-size: 18px; }
+.bb-main { display: grid; grid-template-columns: 240px 1fr; min-height: 0; }
+.bb-side { background: #F7F8F9; border-right: 1px solid #DCDFE4; padding: 18px 0; color: #44546F; }
+.bb-side div { padding: 8px 22px; } .bb-side .on { background: #E9F2FF; color: #0C66E4; font-weight: 500; }
+.bb-content { padding: 30px 46px; overflow: hidden; }
+.bb h2 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+.bb .meta { color: #626F86; margin-bottom: 22px; }
+.bb .br-chip { font-family: var(--mono); font-size: 13px; background: #F1F2F4; padding: 2px 8px; border-radius: 4px; }
+.bb-grid { display: grid; grid-template-columns: 1fr 360px; gap: 34px; }
+.bb-box { border: 1px solid #DCDFE4; border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+.bb-box h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--mono); font-size: 14px; }
+.steps li { display: flex; gap: 10px; align-items: center; color: #8590A2; }
+.steps li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #DCDFE4; flex: none; }
+.steps li.run { color: #172B4D; } .steps li.run::before { border-color: #0C66E4; border-top-color: transparent; animation: rot .8s linear infinite; }
+.steps li.ok { color: #172B4D; } .steps li.ok::before { background: #22A06B; border-color: #22A06B; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.merge { display: inline-block; background: #0C66E4; color: #fff; border-radius: 4px; padding: 9px 18px; font-weight: 500; }
+.merge.off { background: #F1F2F4; color: #8590A2; }
+.lozenge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 700; background: #E9F2FF; color: #0C66E4; }
+.lozenge.ok { background: #DCFFF1; color: #216E4E; }
+.files li { font-family: var(--mono); font-size: 14px; color: #44546F; }
+
+/* ---------- Overlay: captions, spaces indicator, pointer ---------- */
+.dock { position: absolute; z-index: 6; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.dock div { font-family: var(--corp); display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; color: rgba(255,255,255,.75); font-size: 15px; font-weight: 500; transition: background .5s, color .5s; }
+.dock div.on { background: var(--red); color: #fff; }
+.dock svg { width: 20px; height: 20px; }
+.caption { font-family: var(--corp); position: absolute; z-index: 6; left: 60px; bottom: 24px; max-width: 580px; color: #fff; font-size: 24px; line-height: 1.25; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); transition: opacity .35s; }
+.caption small { display: table; font-size: 14px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; text-shadow: none; }
+.clock { font-family: var(--corp); position: absolute; z-index: 6; right: 60px; bottom: 34px; color: rgba(255,255,255,.85); font-size: 16px; font-variant-numeric: tabular-nums; }
+#ptr { position: absolute; z-index: 20; left: 0; top: 0; width: 34px; height: 34px; pointer-events: none; transform: translate(960px, 600px); transition: transform 700ms cubic-bezier(.45,0,.2,1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+#ptr .ripple { position: absolute; left: -16px; top: -16px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--red); opacity: 0; }
+#ptr.click .ripple { animation: rip .5s ease-out; }
+@keyframes rip { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.6); } }
+.title-card { font-family: var(--corp); position: absolute; z-index: 30; inset: 0; display: grid; align-content: center; padding: 0 160px; color: #fff; background: var(--red); transition: opacity .8s; }
+.title-card .kicker { font-size: 22px; font-weight: 600; margin-bottom: 26px; opacity: .9; }
+.title-card h1 { margin: 0 0 22px; max-width: 1300px; font-size: 92px; font-weight: 700; letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+.title-card p { margin: 0; font-size: 30px; font-weight: 400; max-width: 1200px; }
+.title-card .flow { margin-top: 70px; display: flex; gap: 0; font-size: 22px; font-weight: 500; }
+.title-card .flow span { padding: 14px 26px 14px 0; margin-right: 26px; border-top: 3px solid #fff; min-width: 170px; }
+.title-card.off { opacity: 0; pointer-events: none; }
+.hint { position: absolute; z-index: 31; right: 16px; top: 40px; color: rgba(255,255,255,.5); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { #strip, #ptr, .page.scroll iframe { transition-duration: 1ms; } }
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+  <div class="menubar"><b id="app-name">Figma</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span class="r" id="wall-clock">Thu 10 Dec 09:12</span></div>
+
+  <div id="strip">
+    <!-- Space 1: Figma with Ruby DS -->
+    <section class="space"><div class="win fig">
+      <div class="fig-top"><div class="lights"><i></i><i></i><i></i></div><span>☰</span><span>▢</span><span>T</span><span class="file">Drafts / <b>Simple Design System</b></span><span class="share">Share</span></div>
+      <div class="fig-body">
+        <aside class="fig-left">
+          <div class="ph">Pages</div>
+          <div class="pg on" id="pg-tags">Tags</div>
+          <div class="pg" id="pg-illus">Illustrations</div>
+          <div class="pg">Docs</div>
+          <div class="sep"></div>
+          <div class="ph">Layers</div>
+          <div class="ly" id="ly-set"><span class="ico-c">❖</span> Tag</div>
+          <div class="ly sub">Scheme=Brand, Variant=Primary…</div>
+          <div class="ly sub">Scheme=Brand, Variant=Secondary…</div>
+          <div class="ly sub">Scheme=Neutral, Variant=Primary…</div>
+          <div class="ly sub">Scheme=Positive, Variant=Primary…</div>
+          <div class="ly sub">Scheme=Danger, Variant=Primary…</div>
+          <div class="ly sub">Scheme=Warning, Variant=Primary…</div>
+          <div class="ly sub">… 14 more</div>
+          <div class="ly"><span class="ico-c">❖</span> Tag Toggle</div>
+          <div class="ly"><span class="ico-c">❖</span> Tag Toggle Group</div>
+        </aside>
+        <main class="canvas">
+          <div class="view" id="v-tags">
+            <div class="cset" id="cset"><div class="cset-label">❖ Tag</div><div class="grid" id="tag-grid"></div></div>
+          </div>
+          <div class="view" id="v-illus" hidden><div class="illus" id="illus"></div></div>
+          <div class="ruby" id="ruby">
+            <div class="ruby-h"><span class="gem"></span>Ruby DS <span class="conn">● Connected to Claude</span></div>
+            <div class="score">
+              <svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="#F0F0F0" stroke-width="9"/><circle id="ring-arc" cx="46" cy="46" r="40" fill="none" stroke="#14AE5C" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 46 46)" style="transition: stroke-dashoffset 1.2s ease-out"/><text id="ring-n" x="46" y="55" text-anchor="middle">–</text></svg>
+              <ul class="checks" id="checks">
+                <li class="wait">Tokens</li><li class="wait">States</li><li class="wait">Setup</li><li class="wait">Accessibility</li><li class="wait">Layer names</li><li class="wait">AI handoff</li><li class="wait">Usage guidance</li>
+              </ul>
+            </div>
+            <div class="feed" id="feed"><div class="fline">Select a component and press <b>Analyse</b>.</div></div>
+            <div class="ruby-f"><span class="btn" id="b-analyse">Analyse</span><span class="btn pri" id="b-send">Send to Claude</span></div>
+          </div>
+        </main>
+        <aside class="fig-right">
+          <div class="tabs"><span>Design</span><span>Prototype</span><span>Dev Mode</span></div>
+          <div class="ph">Component set</div>
+          <div class="prop"><span>Scheme</span><em>Brand</em></div>
+          <div class="prop"><span>Variant</span><em>Primary</em></div>
+          <div class="prop"><span>State</span><em>Default</em></div>
+          <div class="prop"><span>Label</span><em>Tag</em></div>
+          <div class="prop"><span>Removable</span><em>true</em></div>
+          <div class="sep"></div>
+          <div class="ph">Description</div>
+          <div class="desc" id="desc">label, chip, badge</div>
+          <div class="sep"></div>
+          <div class="ph">Variables</div>
+          <div class="prop"><span>Collection</span><em>Color</em></div>
+          <div class="prop"><span>Mode</span><em>SDS Light</em></div>
+        </aside>
+      </div>
+    </div></section>
+
+    <!-- Space 2: Claude Code -->
+    <section class="space"><div class="win cc">
+      <div class="cc-top"><div class="lights"><i></i><i></i><i></i></div><b>sds-company · Claude Code</b><span>main</span></div>
+      <div class="cc-log" id="cc-log"></div>
+      <div class="cc-in"><span>&gt;</span><span id="cc-in"></span></div>
+    </div></section>
+
+    <!-- Space 3: browser -->
+    <section class="space"><div class="win br">
+      <div class="br-top">
+        <div class="br-tabs"><div class="br-tab" id="br-tab"><i></i><span id="br-title">New tab</span></div></div>
+        <div class="br-bar"><span>←</span><span>→</span><span>↻</span><div class="url"><span class="lock">ⓘ</span><span id="br-url"></span></div></div>
+      </div>
+      <div class="br-body">
+        <div class="page" id="p-sb"><iframe id="f-sb" title="Storybook Tag story"></iframe></div>
+        <div class="page" id="p-sb2"><iframe id="f-sb2" title="Storybook Tag states story"></iframe></div>
+        <div class="page scroll" id="p-docs"><iframe id="f-docs" title="Tag documentation, local preview" scrolling="no"></iframe></div>
+        <div class="page" id="p-pr"><div class="bb">
+          <div class="bb-top"><span class="logo">⛁ Bitbucket</span><span>Your work</span><span>Repositories</span><span>Projects</span><span>Pull requests</span></div>
+          <div class="bb-main">
+            <div class="bb-side"><div>Source</div><div>Commits</div><div>Branches</div><div class="on" id="bb-nav-pr">Pull requests</div><div id="bb-nav-pl">Pipelines</div><div>Deployments</div></div>
+            <div class="bb-content" id="bb-content"></div>
+          </div>
+        </div></div>
+        <div class="page scroll" id="p-live"><iframe id="f-live" title="Tag documentation, published" scrolling="no"></iframe></div>
+      </div>
+    </div></section>
+  </div>
+
+  <div class="caption" id="caption"></div>
+  <div class="dock" id="dock">
+    <div data-s="0"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="8" cy="19" r="3"/></svg>Figma + Ruby DS</div>
+    <div data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Claude Code</div>
+    <div data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</div>
+  </div>
+  <div class="clock" id="clock"></div>
+
+  <div id="ptr"><span class="ripple"></span><svg viewBox="0 0 34 34" width="34" height="34"><path d="M4 2 L4 27 L11 20.5 L15.5 31 L20 29 L15.6 18.8 L25 18.8 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+
+  <div class="title-card" id="title">
+    <div class="kicker" id="kicker">Design system pipeline · Ruby DS</div>
+    <h1>From Figma to published docs</h1>
+    <p>The Tag component, through the ship-component flow</p>
+    <div class="flow"><span>Figma</span><span>Ruby DS</span><span>Claude Code</span><span>Storybook</span><span>Bitbucket</span><span>Docusaurus</span></div>
+  </div>
+  <div class="hint" id="hint">space pause · R restart</div>
+</div>
+</div>
+<script src="flow.js"></script>
+</body>
+</html>
