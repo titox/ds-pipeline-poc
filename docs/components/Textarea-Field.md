@@ -29,7 +29,7 @@ Build it on a native textarea element. Connect the label to the textarea, and co
 | Criterion | Score | Basis |
 |-----------|-------|-------|
 | Reuse | 1/3: One-off use | suggested: No instances on this page. |
-| Pattern Strength | 3/3: Clear, reusable pattern with variants | suggested: 2 variant axes and 7 component properties. |
+| Pattern Strength | 3/3: Clear, reusable pattern with variants | suggested: 2 variant axes and 8 component properties. |
 | System Fit | 3/3: Clearly extends and improves the system | suggested: No overlap with the 11 other local components. Library components aren't checked. |
 | Value | - | not scored |
 | Evidence | - | not scored |
@@ -58,6 +58,7 @@ Build it on a native textarea element. Connect the label to the textarea, and co
 <tr><td>Description</td><td><code>TEXT</code></td><td><code>Description</code></td><td>No</td><td>-</td></tr>
 <tr><td>Has Description</td><td><code>BOOLEAN</code></td><td><code>false</code></td><td>No</td><td>-</td></tr>
 <tr><td>Value</td><td><code>TEXT</code></td><td><code>Value</code></td><td>No</td><td>-</td></tr>
+<tr><td>Is Resizable</td><td><code>BOOLEAN</code></td><td><code>true</code></td><td>No</td><td>-</td></tr>
 <tr><td>State</td><td><code>VARIANT</code></td><td><code>Default</code></td><td>No</td><td>-</td></tr>
 <tr><td>Value Type</td><td><code>VARIANT</code></td><td><code>Default</code></td><td>No</td><td>-</td></tr>
 </tbody>
@@ -75,6 +76,7 @@ Build it on a native textarea element. Connect the label to the textarea, and co
 <tr><td>Description</td><td><code>Description</code></td><td><code>Description</code></td></tr>
 <tr><td>Has Description</td><td><code>true</code> <code>false</code></td><td><code>false</code></td></tr>
 <tr><td>Value</td><td><code>Value</code></td><td><code>Value</code></td></tr>
+<tr><td>Is Resizable</td><td><code>true</code> <code>false</code></td><td><code>true</code></td></tr>
 <tr><td>State</td><td><code>Default</code> <code>Error</code> <code>Disabled</code> <code>Hover</code> <code>Focus</code></td><td><code>Default</code></td></tr>
 <tr><td>Value Type</td><td><code>Default</code> <code>Placeholder</code></td><td><code>Default</code></td></tr>
 </tbody>
@@ -196,7 +198,7 @@ _The AI model's read of this component: an opinion, not a measurement._
 
 **What AI reads well:**
 - Has component description for better MCP/AI context
-- Has 9 configurable properties
+- Has 10 configurable properties
 - Uses design tokens for consistency
 
 ## Illustrations

@@ -37,6 +37,7 @@ export const StoryTextareaField: StoryObj<
     valueType: "Default",
     isDisabled: false,
     isInvalid: false,
+    isResizable: true,
   },
   argTypes: {
     hasLabel: {
@@ -69,6 +70,10 @@ export const StoryTextareaField: StoryObj<
     },
     isDisabled: { control: { type: "boolean" } },
     isInvalid: { control: { type: "boolean" } },
+    isResizable: {
+      name: "isResizable (Figma: Is Resizable)",
+      control: { type: "boolean" },
+    },
   },
   render: ({
     hasLabel,
@@ -111,7 +116,7 @@ export const StoryTextareaStates: Story = {
       style={{
         display: "grid",
         gap: "var(--sds-size-space-400)",
-        gridTemplateColumns: `repeat(${states.length}, 14rem)`,
+        gridTemplateColumns: "repeat(auto-fill, 14rem)",
         alignItems: "start",
       }}
     >

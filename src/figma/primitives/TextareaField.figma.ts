@@ -27,6 +27,12 @@ const description = instance.getBoolean("Has Description", {
   false: undefined,
 });
 
+// Is Resizable on is the default in code, so only "off" is written.
+const isResizable = instance.getBoolean("Is Resizable", {
+  true: undefined,
+  false: false,
+});
+
 // Without a visible label the field still needs an accessible name.
 const ariaLabel = hasLabel ? undefined : instance.getString("Label");
 
@@ -44,6 +50,7 @@ export default {
       ${rp("description", description)}
       ${rp("defaultValue", value)}
       ${rp("placeholder", placeholder)}
+      ${rp("isResizable", isResizable)}
     />`,
   metadata: { nestable: true },
 };

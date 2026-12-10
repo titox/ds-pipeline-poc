@@ -31,7 +31,7 @@ Build it on a native textarea element. Connect the label to the textarea, and co
 ## Acceptance criteria
 
 - [ ] Variants: State (Default, Error, Disabled, Hover, Focus) × Value Type (Default, Placeholder)
-- [ ] Properties: Has Label, Has Error, Label, Error, Description, Has Description, Value, State, Value Type with the defaults below
+- [ ] Properties: Has Label, Has Error, Label, Error, Description, Has Description, Value, Is Resizable, State, Value Type with the defaults below
 - [ ] Textarea Field: states Default, Error, Disabled, Hover, Focus, Filled (design missing: Filled)
 - [ ] Textarea Field uses `<input> + <label for>`; keyboard Standard text editing; Tab moves on
 - [ ] Visible focus ring on every interactive element (WCAG 2.4.7)
@@ -49,6 +49,7 @@ Build it on a native textarea element. Connect the label to the textarea, and co
 | Description | Description | Description |
 | Has Description | true, false | false |
 | Value | Value | Value |
+| Is Resizable | true, false | true |
 | State | Default, Error, Disabled, Hover, Focus | Default |
 | Value Type | Default, Placeholder | Default |
 
