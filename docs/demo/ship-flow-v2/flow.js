@@ -67,6 +67,7 @@
     strip.style.transform = `translateX(${-1920 * i}px)`;
     $('#app-name').textContent = NAMES[i];
     if (i < 2) light(i);
+    $('#panel').contentWindow.postMessage({ demoMute: i !== 0 }, '*'); // plugin sounds only while Figma is on screen
     await sleep(1100);
   }
   async function cap(small, text) {
@@ -479,7 +480,7 @@
     await go(1);
     tick(34);
     stageAt(2, 2);
-    await cap('Claude Code · AI', 'A second AI, with no build context, scores the Tag Component. It can\'t mark its own homework.');
+    await cap('Claude Code · AI', 'A second AI scores the Tag Component. It can\'t mark its own homework.');
     await tool('Agent(rubric reviewer)', 'started · follows eval/reviewer-brief.md', L(2) && 'A new agent that has not seen the build measures the Tag Component against six criteria, in light and dark, with a real browser.');
     await think('Reviewing the Tag Component against eval/rubric.md… (about 6 minutes)', L(2) ? 6000 : 3500);
     tick(43);
