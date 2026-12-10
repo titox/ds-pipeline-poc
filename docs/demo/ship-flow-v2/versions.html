@@ -25,7 +25,7 @@
 </head>
 <body>
 <main>
-  <h1>Ship-component flow, Tag</h1>
+  <h1>Ship-component flow, Tag Component</h1>
   <p class="lead">Five cover proposals, each in three lengths. Storybook (6006) and Docusaurus (3000) must be running. Press space to pause and R to restart.</p>
   <div class="covers" id="covers"></div>
   <h2>Lengths</h2>
@@ -39,11 +39,11 @@
 <script>
 {
   const C = [
-    ['a', 'Proof of concept · design system pipeline', 'A component used to take a quarter. Tag took a morning.', 'Figma, Ruby DS and Claude Code, start to finish, with nothing copied or pasted.'],
+    ['a', 'Proof of concept · design system pipeline', 'A component used to take a quarter. The Tag Component took a morning.', 'Figma, Ruby DS and Claude Code, start to finish, with nothing copied or pasted.'],
     ['b', 'Proof of concept · December 2026', 'From quarters to days', 'How one component gets from the Figma file to published docs with Ruby DS and Claude Code.'],
-    ['c', 'Proof of concept', 'Tag, from Figma to live docs in 48 minutes', 'The designer answers the questions. Claude does the rest, on the designer\'s own computer.'],
-    ['d', 'Proof of concept · design system pipeline', 'What if a new component shipped in days?', 'We tried it with Tag. This is the whole run, from the Figma file to the docs site.'],
-    ['e', 'Proof of concept', 'The designer stays in Figma. Claude writes the code.', 'Tag, from the Figma file to code, Storybook and the docs site, in one run.'],
+    ['c', 'Proof of concept', 'The Tag Component, from Figma to live docs in 48 minutes', 'The designer answers the questions. Claude does the rest, on the designer\'s own computer.'],
+    ['d', 'Proof of concept · design system pipeline', 'What if a new component shipped in days?', 'We tried it with the Tag Component. This is the whole run, from the Figma file to the docs site.'],
+    ['e', 'Proof of concept', 'The designer stays in Figma. Claude writes the code.', 'The Tag Component, from the Figma file to code, Storybook and the docs site, in one run.'],
   ];
   document.getElementById('covers').innerHTML = C.map(([id, k, h, p]) => `<div class="cover"><small>${id.toUpperCase()} · ${k}</small><b>${h}</b><span>${p}</span>
     <nav>${['short', 'standard', 'full'].map(c => `<a href="index.html?cover=${id}&cut=${c}">${c[0].toUpperCase() + c.slice(1)}</a>`).join('')}</nav></div>`).join('');

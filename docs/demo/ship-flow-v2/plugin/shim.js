@@ -37,10 +37,24 @@
   const realFetch = window.fetch.bind(window);
   window.fetch = (u, o) => /localhost:92\d\d/.test(String(u)) ? Promise.reject(new Error('demo')) : realFetch(u, o);
 
+  // Sound: the plugin's beeps go through a master volume the stage controls, so they play only
+  // while the Figma scene is on screen. Muted by default; the stage sends { demoMute: false }.
+  const masters = new Set(); let muted = true;
+  const RealAC = window.AudioContext || window.webkitAudioContext;
+  if (RealAC) {
+    const realDest = Object.getOwnPropertyDescriptor(RealAC.prototype, 'destination') || Object.getOwnPropertyDescriptor(Object.getPrototypeOf(RealAC.prototype), 'destination');
+    class DemoAC extends RealAC {
+      constructor(...a) { super(...a); const g = this.createGain(); g.gain.value = muted ? 0 : 1; g.connect(realDest.get.call(this)); this.__master = g; masters.add(g); }
+      get destination() { return this.__master; }
+    }
+    window.AudioContext = DemoAC; window.webkitAudioContext = DemoAC;
+  }
+  window.__demoMuted = () => muted;
   let n = 0;
   window.addEventListener('message', e => {
     const d = e.data;
     if (d && d.demoRpc) conns.forEach(c => c._recv({ id: 'demo' + (++n), method: d.demoRpc.method, params: d.demoRpc.params }));
+    if (d && typeof d.demoMute === 'boolean') { muted = d.demoMute; masters.forEach(g => { g.gain.value = muted ? 0 : 1; }); }
     if (d && d.demoEval === 'click' && d.selector) { const el = document.querySelector(d.selector); if (el) el.click(); }
   });
   // A stored pairing code, as code.js would return it, so the panel opens its socket
