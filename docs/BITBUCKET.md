@@ -26,12 +26,14 @@ Only the host changes. The pipeline sets `DOCS_SITE_URL` (Docusaurus `url`) and
 ## One-time setup
 
 1. In the Bitbucket workspace, create a repository named exactly `<workspace>.bitbucket.io`.
-2. In that repository: Repository settings > Access tokens > create a token with
-   "Repositories: Write".
-3. Import or push this repository to Bitbucket and enable Pipelines (Repository settings > Pipelines).
-4. In this repository: Repository settings > Repository variables > add `PAGES_TOKEN` with the
-   token, marked Secured.
-5. Push to `main`. The site appears at `https://<workspace>.bitbucket.io/ds-pipeline-poc/`.
+2. Push this repository to Bitbucket (an SSH key under Personal settings > SSH keys works with
+   any sign-in, Google included) and enable Pipelines (Repository settings > Pipelines).
+3. Give the deploy write access to the site repository:
+   - Free plan (no access tokens): Repository settings > Pipelines > SSH keys > Generate keys, then
+     add that public key under Personal settings > SSH keys.
+   - Plans with access tokens: a token with "Repositories: Write" on the site repository, saved in
+     this repository as the Secured repository variable `PAGES_TOKEN`.
+4. Push to `main`. The site appears at `https://<workspace>.bitbucket.io/ds-pipeline-poc/`.
 
 ## Limits to know
 
