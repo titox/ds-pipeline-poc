@@ -190,13 +190,13 @@ body { font-family: var(--ui); }
 .files li { font-family: var(--mono); font-size: 14px; color: #44546F; }
 
 /* ---------- Overlay: captions, spaces indicator, pointer ---------- */
-.dock { position: absolute; z-index: 6; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.dock { position: absolute; z-index: 6; bottom: 22px; right: 40px; display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .dock div { font-family: var(--corp); display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; color: rgba(255,255,255,.75); font-size: 15px; font-weight: 500; transition: background .5s, color .5s; }
-.dock div.on { background: var(--red); color: #fff; }
-.dock svg { width: 20px; height: 20px; }
-.caption { font-family: var(--corp); position: absolute; z-index: 6; left: 60px; bottom: 24px; max-width: 580px; color: #fff; font-size: 24px; line-height: 1.25; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); transition: opacity .35s; }
+.dock div.on { background: #fff; color: #1d1d1f; box-shadow: inset 0 -3px 0 var(--red); }
+.dock svg, .dock img { width: 22px; height: 22px; object-fit: contain; }
+.caption { font-family: var(--corp); position: absolute; z-index: 6; left: 250px; bottom: 24px; max-width: 580px; color: #fff; font-size: 24px; line-height: 1.25; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); transition: opacity .35s; }
 .caption small { display: table; font-size: 14px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; text-shadow: none; }
-.clock { font-family: var(--corp); position: absolute; z-index: 6; right: 60px; bottom: 34px; color: rgba(255,255,255,.85); font-size: 16px; font-variant-numeric: tabular-nums; }
+.clock { font-family: var(--corp); position: absolute; z-index: 6; left: 60px; bottom: 30px; width: 170px; color: rgba(255,255,255,.85); font-size: 16px; font-variant-numeric: tabular-nums; }
 #ptr { position: absolute; z-index: 20; left: 0; top: 0; width: 34px; height: 34px; pointer-events: none; transform: translate(960px, 600px); transition: transform 700ms cubic-bezier(.45,0,.2,1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
 #ptr .ripple { position: absolute; left: -16px; top: -16px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--red); opacity: 0; }
 #ptr.click .ripple { animation: rip .5s ease-out; }
@@ -339,11 +339,11 @@ body { font-family: var(--ui); }
 
   <div class="caption" id="caption"></div>
   <div class="dock" id="dock">
-    <div data-s="0"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="8" cy="19" r="3"/></svg>Figma + Ruby DS</div>
-    <div data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Claude Code</div>
-    <div data-s="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Storybook</div>
-    <div data-s="bb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.5-11 7"/></svg>Bitbucket</div>
-    <div data-s="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Docusaurus</div>
+    <div data-s="0"><svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>Figma + Ruby DS</div>
+    <div data-s="1"><svg viewBox="0 0 24 24"><path fill="#D97757" d="M3 4h18v12H3zM7 8v2h2V8zM15 8v2h2V8zM1 10h2v2H1zM21 10h2v2h-2zM5 16h2v4H5zM9 16h2v4H9zM13 16h2v4h-2zM17 16h2v4h-2z"/></svg>Claude Code</div>
+    <div data-s="sb"><img src="logos/storybook.png" alt="">Storybook</div>
+    <div data-s="bb"><img src="logos/bitbucket.png" alt="">Bitbucket</div>
+    <div data-s="docs"><img src="logos/docusaurus.png" alt="">Docusaurus</div>
   </div>
   <div class="clock" id="clock"></div>
 
