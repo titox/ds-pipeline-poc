@@ -1,16 +1,23 @@
 .text-area {
   --text-area-background-color: var(--sds-color-background-default-default);
   --text-area-text-color: var(--sds-color-text-default-default);
-  --text-area-border-color: var(--sds-color-border-default-default);
-  --text-area-placeholder-color: var(--sds-color-text-default-tertiary);
-  align-items: center;
+  --text-area-border-color: var(--sds-color-border-default-secondary);
+  --text-area-border-width: var(--sds-size-stroke-border);
+  --text-area-placeholder-color: var(--sds-color-text-default-secondary);
   background-color: var(--text-area-background-color);
   border-radius: var(--sds-size-radius-200);
-  box-shadow: inset 0 0 0 var(--sds-size-stroke-border)
+  box-shadow: inset 0 0 0 var(--text-area-border-width)
     var(--text-area-border-color);
+  box-sizing: border-box;
+  /* Forced colours mode drops box-shadow: this transparent outline becomes
+     the visible border there, and is invisible everywhere else. */
+  outline: var(--text-area-border-width) solid transparent;
+  outline-offset: calc(var(--text-area-border-width) * -1);
   color: var(--text-area-text-color);
-  display: flex;
-  line-height: var(--global-line-height-paragraph);
+  font: var(--sds-font-body-base);
+  /* Figma: minimum height 80px; there is no size variable for it,
+     so it is built from Space/1600 (64px) and Space/400 (16px). */
+  min-height: calc(var(--sds-size-space-1600) + var(--sds-size-space-400));
   padding: var(--sds-size-space-300) var(--sds-size-space-400);
   position: relative;
   width: 100%;
@@ -22,18 +29,43 @@
   &.text-area-resizable {
     resize: vertical;
   }
+
+  /* Figma State=Disabled */
   &[data-disabled] {
     --text-area-background-color: var(--sds-color-background-disabled-default);
     --text-area-text-color: var(--sds-color-text-disabled-default);
+    --text-area-placeholder-color: var(--sds-color-text-disabled-default);
     --text-area-border-color: var(--sds-color-border-disabled-default);
     resize: none;
   }
 
+  /* Figma State=Hover */
+  &[data-hovered]:not([data-disabled]) {
+    --text-area-border-color: var(--sds-color-border-default-tertiary);
+  }
+
+  /* Figma State=Error */
   &[data-invalid]:not([data-disabled]) {
     --text-area-border-color: var(--sds-color-border-danger-default);
   }
 
-  &[data-focus-visible] {
-    --text-area-border-color: var(--sds-color-border-brand-secondary);
+  /* Figma State=Focus: 2px focus border, wins over hover and error */
+  &[data-focused]:not([data-disabled]) {
+    --text-area-border-color: var(--sds-color-border-focus-default);
+    --text-area-border-width: var(--sds-size-stroke-focus-ring);
+  }
+}
+
+/* Figma layer order of Textarea Field: label, description, text box, hint. */
+.field.textarea-field {
+  grid-template-areas:
+    "field-label field-extra"
+    "field-description field-description"
+    "field-main field-main"
+    "field-error field-error";
+
+  .description {
+    margin-top: 0;
+    margin-bottom: var(--field-row-gap);
   }
 }

@@ -104,3 +104,19 @@ test("a time in an alt text is not taken for a frame id", { skip: !hasZip && "zi
   const r = run([zip, "docs/pages/Sample-Field.illustrations.md"], dir);
   assert.equal(r.status, 0, r.stderr);
 });
+
+test("reads a zip whose files sit in one folder (the Ruby DS export)", { skip: !hasZip && "zip or unzip is missing" }, () => {
+  const { dir, pages, zip } = setup([
+    ["900:101", "Do / One", "do-one.png"],
+    ["900:102", "Don't / One", "dont-one.png"],
+    ["900:103", "Anatomy / Sample Field", "anatomy-sample-field.png"],
+  ]);
+  // Same files, moved into images/ inside the zip
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "import-ill-folder-"));
+  spawnSync("unzip", ["-q", zip, "-d", path.join(tmp, "images")]);
+  fs.rmSync(zip);
+  spawnSync("zip", ["-q", "-r", zip, "images"], { cwd: tmp });
+  const r = run([zip, "docs/pages/Sample-Field.illustrations.md"], dir);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(fs.existsSync(path.join(pages, "img", "Sample-Field", "do-one.png")));
+});

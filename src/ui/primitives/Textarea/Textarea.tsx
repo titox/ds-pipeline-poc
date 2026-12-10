@@ -9,7 +9,13 @@ import {
 } from "react-aria-components";
 import "./textarea.css";
 
-export type SharedTextareaProps = { isResizable?: boolean };
+export type SharedTextareaProps = {
+  /**
+   * Figma property "Is Resizable": lets people drag the box taller (the Drag
+   * handle in Figma). Defaults to true; set false where the layout must not grow.
+   */
+  isResizable?: boolean;
+};
 
 export type TextareaFieldProps = SharedFieldProps &
   RACTextFieldProps &
@@ -20,14 +26,15 @@ export function TextareaField({
   label,
   description,
   errorMessage,
+  isResizable,
   ...props
 }: TextareaFieldProps) {
-  const classNames = clsx(className, "field");
+  const classNames = clsx(className, "field", "textarea-field");
   return (
     <RACTextField className={classNames} {...props}>
       {label && <Label>{label}</Label>}
-      <Textarea placeholder={placeholder} />
       {description && <Description>{description}</Description>}
+      <Textarea placeholder={placeholder} isResizable={isResizable} />
       <FieldError>{errorMessage}</FieldError>
     </RACTextField>
   );
