@@ -151,7 +151,6 @@ Patterns: [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/pattern
 | Platform | Check | Status | Details |
 |---|---|---|---|
 | Web · WCAG 2.2 + Ruby DS | Ruby font (Fira Sans) | Warning | 6 text layers not using Fira Sans: 'Title' Inter, 'Body text.' Inter, 'Button' Inter, … |
-| Web · WCAG 2.2 + Ruby DS | Icon and control sizes on Ruby size scale | Warning | 1 sizes off the Ruby size scale: 'Icon Button' icon 36×36 |
 | Web · WCAG 2.2 + Ruby DS | Real copy, not placeholders | Warning | 4 text layers use placeholder copy ('Title', 'Button'). Use real words such as "Save profile" so examples read like the product |
 
 ## AI opinions (answered by Claude in VS Code, 2026-12-09T20:12:39.876Z)

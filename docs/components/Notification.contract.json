@@ -605,7 +605,7 @@
             "check": "Icons 17–28pt (SF Symbols range)",
             "ruleId": "hig.icon-size",
             "status": "warning",
-            "suggestion": "2 icons outside 17–28pt: 'Icon Button' 36×36, 'Icon Button Danger' 32×32",
+            "suggestion": "2 icons outside 17–28pt: 'Icon Button' 32×32, 'Icon Button Danger' 32×32",
             "source": "local",
             "nodeId": "56:12674",
             "guidelineUrl": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols"
@@ -695,7 +695,7 @@
             "check": "Icons 24dp",
             "ruleId": "m3.icon-size",
             "status": "warning",
-            "suggestion": "4 icons not 24dp: 'Info' 20×20, 'Icon Button' 36×36, 'Info' 20×20, …",
+            "suggestion": "4 icons not 24dp: 'Info' 20×20, 'Icon Button' 32×32, 'Info' 20×20, …",
             "source": "local",
             "nodeId": "56:12667",
             "guidelineUrl": "https://m3.material.io/styles/icons/designing-icons"
@@ -793,7 +793,7 @@
       "web": {
         "platform": "web",
         "score": {
-          "passed": 9.5,
+          "passed": 10,
           "total": 11
         },
         "checks": [
@@ -804,15 +804,6 @@
             "suggestion": "6 text layers not using Fira Sans: 'Title' Inter, 'Body text.' Inter, 'Button' Inter, …",
             "source": "local",
             "nodeId": "280:16147",
-            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
-          },
-          {
-            "check": "Icon and control sizes on Ruby size scale",
-            "ruleId": "web.size",
-            "status": "warning",
-            "suggestion": "1 sizes off the Ruby size scale: 'Icon Button' icon 36×36",
-            "source": "local",
-            "nodeId": "56:12674",
             "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
           },
           {
@@ -869,6 +860,14 @@
             "ruleId": "web.radius",
             "status": "pass",
             "suggestion": "Corner radii use Ruby border-radius tokens",
+            "source": "local",
+            "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
+          },
+          {
+            "check": "Icon and control sizes on Ruby size scale",
+            "ruleId": "web.size",
+            "status": "pass",
+            "suggestion": "Icons and control heights use Ruby size tokens",
             "source": "local",
             "guidelineUrl": "https://www.w3.org/WAI/design-develop/principles-and-practices/"
           },
@@ -1519,5 +1518,5 @@
     "missing": []
   },
   "figmaUrl": "https://www.figma.com/design/28ihPotpwxXSMpDSDmai5v/?node-id=124-8256",
-  "exportedAt": "2026-12-09T21:46:05.641Z"
+  "exportedAt": "2026-12-10T04:33:31.239Z"
 }

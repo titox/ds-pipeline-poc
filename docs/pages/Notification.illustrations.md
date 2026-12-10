@@ -1,6 +1,6 @@
 # Notification: illustrations
 
-Frames on the Figma page "Docs / Notification" (section 7199:49), made by the designer in the RubyLint plugin. Exported on 9 December 2026.
+Frames on the Figma page "Docs / Notification" (section 7199:49), made by the designer in the RubyLint plugin. Exported on 10 December 2026.
 
 ## Do and don't
 
