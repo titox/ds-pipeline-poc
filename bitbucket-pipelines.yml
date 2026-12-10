@@ -52,7 +52,7 @@ pipelines:
           script:
             - PAGES_REPO="${BITBUCKET_WORKSPACE}.bitbucket.io"
             # PAGES_TOKEN when the plan has repository access tokens; otherwise the Pipelines SSH key
-            - if [ -n "${PAGES_TOKEN}" ]; then PAGES_URL="https://x-token-auth:${PAGES_TOKEN}@bitbucket.org/${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; else PAGES_URL="git@bitbucket.org:${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; fi
+            - if [ -n "${PAGES_TOKEN}" ]; then PAGES_URL="https://x-token-auth:${PAGES_TOKEN}@bitbucket.org/${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; else mkdir -p ~/.ssh && ssh-keyscan -t ed25519 ssh.bitbucket.org >> ~/.ssh/known_hosts && PAGES_URL="git@ssh.bitbucket.org:${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; fi
             - git clone --depth 1 "${PAGES_URL}" pages
             - rm -rf pages/ds-pipeline-poc && mkdir -p pages/ds-pipeline-poc
             - cp -R dist/. pages/ds-pipeline-poc/
