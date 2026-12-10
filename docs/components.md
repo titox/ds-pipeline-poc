@@ -26,6 +26,7 @@ A component goes back a step by itself: a new contract export after the last rev
 | Notification | Documented | 97% (v4) | 2026-12-10 | Yes | Yes | Yes | Pass (round 3, 2026-12-10) | 7 | Yes |  |
 | Radio Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 1, 2026-11-29) | 10 | Yes |  |
 | Switch Field | Documented | 97% (v3) | 2026-11-29 | Yes | Yes | Yes | Pass (round 2, 2026-11-29) | 10 | Yes |  |
+| Tag | Documented | 98% (v4) | 2026-12-10 | Yes | Yes | Yes | Pass (round 1, 2026-12-10) | 7 | Yes |  |
 | Textarea Field | Documented | 97% (v4) | 2026-12-10 | Yes | Yes | Yes | Pass (round 3, 2026-12-10) | 9 | Yes |  |
 | Button Danger | Built | 93% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Button Group | Built | 86% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
@@ -34,7 +35,6 @@ A component goes back a step by itself: a new contract export after the last rev
 | Search | Built | 88% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Select Field | Built | 97% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
 | Slider Field | Built | 91% | 2026-11-24 | Yes | Yes | Yes | None | None | No |  |
-| Tag | Built | 98% (v4) | 2026-12-10 | Yes | Yes | Yes | None | 7 | No |  |
 | Checkbox Group | Audited | 82% | 2026-11-24 | No | No | No | None | None | No |  |
 | Date Input Field | Audited | 96% | 2026-11-24 | No | No | No | None | None | No |  |
 | Date Picker Field | Audited | 97% | 2026-11-24 | No | No | No | None | None | No |  |
