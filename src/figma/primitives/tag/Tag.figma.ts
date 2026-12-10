@@ -15,7 +15,7 @@ const label = instance.getString("Label");
 const variant = instance.getEnum("Variant", {
   Secondary: "secondary",
 });
-const scheme = figma.selectedInstance.getEnum("Scheme", {
+const scheme = instance.getEnum("Scheme", {
   Danger: "danger",
   Positive: "positive",
   Warning: "warning",

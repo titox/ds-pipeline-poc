@@ -43,7 +43,13 @@ export function Tag({
     <span {...props} className={classNames}>
       {children}{" "}
       {onRemove && (
-        <RACButton className="tag-remove-button" onPress={onRemove}>
+        <RACButton
+          className="tag-remove-button"
+          aria-label={
+            typeof children === "string" ? `Remove ${children}` : "Remove"
+          }
+          onPress={onRemove}
+        >
           <IconX size="16" />
         </RACButton>
       )}
