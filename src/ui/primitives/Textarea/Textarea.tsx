@@ -11,7 +11,7 @@ import "./textarea.css";
 
 export type SharedTextareaProps = {
   /**
-   * Code only, no Figma property: lets people drag the box taller (the Drag
+   * Figma property "Is Resizable": lets people drag the box taller (the Drag
    * handle in Figma). Defaults to true; set false where the layout must not grow.
    */
   isResizable?: boolean;
