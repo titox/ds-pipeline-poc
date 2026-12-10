@@ -71,9 +71,11 @@
   }
   async function cap(small, text) {
     const c = $('#caption'); c.style.opacity = 0; await sleep(300);
-    c.innerHTML = `<small>${small}</small>${text}`; c.style.opacity = 1;
+    c.innerHTML = `<div class="cap-top"><small>${small}</small><span class="cap-time">${clockText}</span></div>${text}`; c.style.opacity = 1;
   }
-  const tick = m => { $('#clock').textContent = `${m} min into the run`; };
+  // The run time sits next to the red tag of the caption
+  let clockText = '';
+  const tick = m => { clockText = `${m} min into the run`; const t = $('#caption .cap-time'); if (t) t.textContent = clockText; };
 
   // ---------- pointer (works inside the plugin iframe too) ----------
   const pdoc = () => P.contentDocument;
