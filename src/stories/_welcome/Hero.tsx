@@ -32,6 +32,12 @@ const LINKS: { label: string; note: string; href: string; logo: keyof typeof LOG
     href: "https://titox.github.io/ds-pipeline-poc/prototypes/",
     logo: "prototype",
   },
+  {
+    label: "Ship-flow demo video",
+    note: "The Tag component, from Figma to live docs, played end to end",
+    href: "https://titox.github.io/ds-pipeline-poc/demo/ship-flow-v2/versions.html",
+    logo: "video",
+  },
 ];
 
 export function Hero() {

@@ -15,7 +15,10 @@
   const SPEED = Number(Q.get('speed')) || 1;
   const CUT = { short: 1, standard: 2, full: 3 }[Q.get('cut')] || 3;
   const PACE = { 1: 0.85, 2: 1, 3: 1.15 }[CUT];
-  const SB = 'http://localhost:6006', DOCS = 'http://localhost:3000/ds-pipeline-poc/docs/tag?docusaurus-theme=light';
+  // Local: the dev servers. Published (GitHub Pages): the Storybook and docs built next to this page.
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const SB = LOCAL ? 'http://localhost:6006' : new URL('../../storybook', location.href).href.replace(/\/$/, '');
+  const DOCS = (LOCAL ? 'http://localhost:3000/ds-pipeline-poc/docs/tag' : new URL('../../docs/tag', location.href).href) + '?docusaurus-theme=light';
   const LIVE = 'your-workspace.bitbucket.io/ds-pipeline-poc/docs/tag';
   const NODE = '56:8830';
   let scale = 1, paused = false;

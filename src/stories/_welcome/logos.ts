@@ -25,5 +25,6 @@ export const LOGOS: Record<string, Logo> = {
   // A plain phone-with-cursor glyph drawn for this project: the Prototype studio.
   prototype: { title: "Prototype studio", color: "#2563EB", path: "M7 1.5h10A2.5 2.5 0 0 1 19.5 4v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5zm0 2a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5zm3 15h4v1.5h-4zM9 7l7 3.2-2.9.9 1.9 3.3-1.3.8-1.9-3.3-2 2.2z" },
   // Placeholder mark: a four-point star for Supernova (replace with the official SVG when available).
+  video: { title: "Demo video", color: "#ED002F", path: "M4 4.5h16A2.5 2.5 0 0 1 22.5 7v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 17V7A2.5 2.5 0 0 1 4 4.5zm0 2a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h16a.5.5 0 0 0 .5-.5V7a.5.5 0 0 0-.5-.5zM9.5 8.5l6 3.5-6 3.5z" },
   supernova: { title: "Supernova", color: "#7C5CFF", path: "M12 1.5l2.4 7.4 7.6 3.1-7.6 3.1L12 22.5l-2.4-7.4L2 12l7.6-3.1z" },
 };
