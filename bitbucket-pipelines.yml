@@ -1,0 +1,64 @@
+# Bitbucket twin of .github/workflows/main.yml. Both are kept: GitHub deploys to GitHub Pages,
+# Bitbucket deploys to the workspace static site https://<workspace>.bitbucket.io/ds-pipeline-poc/
+#
+# One-time setup (see docs/BITBUCKET.md):
+#   1. Repository <workspace>.bitbucket.io exists in the same workspace (it holds the published files).
+#   2. Write access for the deploy, one of:
+#      - Free plan: this repository > Repository settings > Pipelines > SSH keys > Generate keys,
+#        then add that public key under Personal settings > SSH keys.
+#      - Plans with access tokens: a token with "Repositories: Write" on the site repository,
+#        stored here as the Secured repository variable PAGES_TOKEN.
+image: node:22
+
+clone:
+  depth: full # the documentation versions are built from git tags named docs-v<major>.<minor>
+
+definitions:
+  caches:
+    docsnpm: docs-site/node_modules
+  steps:
+    - step: &build
+        name: Checks and build
+        caches: [node, docsnpm]
+        script:
+          - git fetch --tags --force || true
+          - npm ci
+          - npm run app:lint
+          - npm run lint:tokens
+          - npm run check:contracts
+          - npm run status -- --check
+          - npm run test:scripts
+          # The app build empties dist/, so Storybook and the documentation site are built after it
+          - npm run build
+          - export DOCS_SITE_URL="https://${BITBUCKET_WORKSPACE}.bitbucket.io"
+          - export DOCS_STORYBOOK_BASE="${DOCS_SITE_URL}/ds-pipeline-poc/storybook"
+          - npm ci --prefix docs-site
+          - npm run docs:build
+          - npm --prefix docs-site run typecheck
+          - cp -R prototypes-site dist/prototypes
+        artifacts:
+          - dist/**
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *build
+  branches:
+    main:
+      - step: *build
+      - step:
+          name: Deploy to Bitbucket static site
+          deployment: production
+          script:
+            - PAGES_REPO="${BITBUCKET_WORKSPACE}.bitbucket.io"
+            # PAGES_TOKEN when the plan has repository access tokens; otherwise the Pipelines SSH key
+            - if [ -n "${PAGES_TOKEN}" ]; then PAGES_URL="https://x-token-auth:${PAGES_TOKEN}@bitbucket.org/${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; else mkdir -p ~/.ssh && ssh-keyscan -t ed25519 ssh.bitbucket.org >> ~/.ssh/known_hosts && PAGES_URL="git@ssh.bitbucket.org:${BITBUCKET_WORKSPACE}/${PAGES_REPO}.git"; fi
+            - git clone --depth 1 "${PAGES_URL}" pages
+            - rm -rf pages/ds-pipeline-poc && mkdir -p pages/ds-pipeline-poc
+            - cp -R dist/. pages/ds-pipeline-poc/
+            - cd pages
+            - git config user.name "pipelines" && git config user.email "pipelines@noreply.invalid"
+            - git add -A
+            - git diff --cached --quiet && echo "No changes to publish" && exit 0
+            - git commit -m "Publish ${BITBUCKET_COMMIT}"
+            - git push origin HEAD

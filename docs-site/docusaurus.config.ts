@@ -7,7 +7,8 @@ const hasVersions = fs.existsSync(path.join(__dirname, "versions.json"));
 
 const config: Config = {
   title: "SDS Design PoC",
-  url: "https://titox.github.io",
+  // GitHub Pages by default; the Bitbucket pipeline sets DOCS_SITE_URL to https://<workspace>.bitbucket.io
+  url: process.env.DOCS_SITE_URL || "https://titox.github.io",
   baseUrl: "/ds-pipeline-poc/docs/",
   onBrokenLinks: "throw",
   i18n: { defaultLocale: "en", locales: ["en"] },
