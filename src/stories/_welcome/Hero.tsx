@@ -38,6 +38,18 @@ const LINKS: { label: string; note: string; href: string; logo: keyof typeof LOG
     href: "https://titox.github.io/ds-pipeline-poc/demo/ship-flow-v2/versions.html",
     logo: "video",
   },
+  {
+    label: "iOS components",
+    note: "The button in SwiftUI from the same spec, with its DocC reference",
+    href: "https://titox.github.io/spectacular-pro-account/ios/",
+    logo: "ios",
+  },
+  {
+    label: "Android components",
+    note: "The button in Jetpack Compose from the same spec, with its Dokka reference",
+    href: "https://titox.github.io/spectacular-pro-account/android/",
+    logo: "android",
+  },
 ];
 
 export function Hero() {
