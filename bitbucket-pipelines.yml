@@ -36,6 +36,9 @@ definitions:
           - npm run docs:build
           - npm --prefix docs-site run typecheck
           - cp -R prototypes-site dist/prototypes
+          # iOS and Android trial pages (showcase + DocC/Dokka), built in the workspace repo by
+          # platforms/tools/build_site.sh <sds>/native-site ds-pipeline-poc/native
+          - cp -R native-site dist/native
           # The ship-flow demo video, with the colour tokens next to it (it embeds the Storybook and docs built above)
           - mkdir -p dist/demo && cp -R docs/demo/ship-flow-v2 dist/demo/ship-flow-v2 && cp src/theme.css dist/demo/ship-flow-v2/theme.css
         artifacts:
