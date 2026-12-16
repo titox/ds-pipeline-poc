@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button on iOS · Design system</title>
+<style>
+:root{--fg:#1e1e1e;--muted:#5a5a5a;--line:#e3e3e3;--bg:#fff;--soft:#f5f5f5;--accent:#c4151c}
+@media (prefers-color-scheme:dark){:root{--fg:#f5f5f5;--muted:#b3b3b3;--line:#3a3a3a;--bg:#1e1e1e;--soft:#2c2c2c}}
+*{box-sizing:border-box} body{margin:0;font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:0 24px 64px}
+.hero{background:var(--accent);color:#fff} .hero main{padding-top:40px;padding-bottom:40px}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:12px;opacity:.85;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.kicker svg{width:20px;height:20px}
+h1{font-size:36px;line-height:1.15;margin:0 0 12px} .lead{font-size:18px;max-width:680px;margin:0 0 24px;opacity:.95}
+.btns{display:flex;gap:12px;flex-wrap:wrap} .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;background:#fff;color:var(--accent)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px} .stat b{display:block;font-size:24px} .stat span{color:var(--muted);font-size:14px}
+h2{font-size:22px;margin:40px 0 12px} p{max-width:720px}
+pre{background:var(--soft);border-radius:12px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+code{font:.9em ui-monospace,Menlo,monospace}
+ul.notes li,ol li{margin-bottom:6px;max-width:760px}
+table{border-collapse:collapse;width:100%} th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tbody th{font-weight:500;width:260px} td img{zoom:.5;display:block;background:#fff} .m{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.g{display:flex;gap:16px;flex-wrap:wrap} .g figure{margin:0} .g img{width:300px;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+footer a{color:inherit}
+@media (max-width:700px){.stats{grid-template-columns:1fr} tbody th{width:auto}}
+</style></head>
+<body>
+<div class="hero"><main>
+<p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="3.6" width="4" height="1.6" rx=".8" fill="currentColor"/><rect x="10" y="19.2" width="4" height="1" rx=".5" fill="currentColor"/></svg> iOS · SwiftUI</p>
+<h1>The button works on iOS, built from the same spec as the web</h1>
+<p class="lead">One spec, shared tokens and the same icons and font feed SwiftUI. Every Figma variant renders at the
+right size; what is left is font smoothing.</p>
+<div class="btns"><a class="btn" href="api/documentation/sds/">API reference (DocC)</a>
+<a class="btn ghost" href="../android/">See Android</a>
+<a class="btn ghost" href="../../storybook/">Storybook</a></div>
+</main></div>
+<main>
+<div class="stats">
+<div class="stat"><b>18 of 18</b><span>Figma variants rendered</span></div>
+<div class="stat"><b>Heights exact, widths 0.5 pt narrower</b><span>Size against Figma</span></div>
+<div class="stat"><b>1.5 to 5.3 %</b><span>Pixels that differ (font smoothing)</span></div>
+</div>
+
+<h2>Use it</h2>
+<pre><code>import SDS
+
+SDSButton(&quot;Save&quot;, iconStart: &quot;star&quot;) { save() }
+SDSButton(&quot;Cancel&quot;, variant: .neutral) { dismiss() }
+SDSButton(&quot;Close&quot;, variant: .subtle, iconEnd: &quot;x&quot;) { close() }
+SDSButton(&quot;Sending&quot;, state: .loading)</code></pre>
+
+<h2>What to know</h2>
+<ul class="notes"><li><b>Font.</b> Use Inter 3.19. Inter 4 draws text slightly narrower and makes every button 2 pt narrower.</li><li><b>Text box.</b> The 16 px Figma line height is the whole text box. The label is fixed at 16 pt, or the font spacing makes it taller.</li><li><b>States.</b> Hover is shown while pressed, Focus with keyboard focus, Disabled with <code>.disabled()</code>.</li><li><b>Tokens.</b> <code>Tokens.swift</code> is generated from the shared CSS variables: 129 colours (light and dark) and 41 sizes.</li></ul>
+
+<h2>Figma next to iOS</h2>
+<p>Images at 1:1 points. The number is the share of pixels that differ from the Figma image.</p>
+<table><thead><tr><th>Configuration</th><th>Figma</th><th>iOS</th></tr></thead><tbody><tr><th>Primary · Default · Medium</th><td><img src="img/figma/4185-3779.png" alt=""></td><td><img src="img/ios/4185-3779.png" alt=""><span class="m">3.0 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Primary · Disabled · Medium</th><td><img src="img/figma/4185-3787.png" alt=""></td><td><img src="img/ios/4185-3787.png" alt=""><span class="m">1.5 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Neutral · Default · Medium</th><td><img src="img/figma/4185-3791.png" alt=""></td><td><img src="img/ios/4185-3791.png" alt=""><span class="m">4.0 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Neutral · Disabled · Medium</th><td><img src="img/figma/4185-3799.png" alt=""></td><td><img src="img/ios/4185-3799.png" alt=""><span class="m">1.5 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Subtle · Default · Medium</th><td><img src="img/figma/4185-3803.png" alt=""></td><td><img src="img/ios/4185-3803.png" alt=""><span class="m">1.9 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Subtle · Disabled · Medium</th><td><img src="img/figma/4185-3811.png" alt=""></td><td><img src="img/ios/4185-3811.png" alt=""><span class="m">1.5 % · 149x80 vs 150x80 px</span></td></tr><tr><th>Primary · Default · Small</th><td><img src="img/figma/4185-3815.png" alt=""></td><td><img src="img/ios/4185-3815.png" alt=""><span class="m">4.0 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Primary · Disabled · Small</th><td><img src="img/figma/4185-3823.png" alt=""></td><td><img src="img/ios/4185-3823.png" alt=""><span class="m">1.7 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Neutral · Default · Small</th><td><img src="img/figma/4185-3827.png" alt=""></td><td><img src="img/ios/4185-3827.png" alt=""><span class="m">5.2 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Neutral · Disabled · Small</th><td><img src="img/figma/4185-3835.png" alt=""></td><td><img src="img/ios/4185-3835.png" alt=""><span class="m">1.7 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Subtle · Default · Small</th><td><img src="img/figma/4185-3839.png" alt=""></td><td><img src="img/ios/4185-3839.png" alt=""><span class="m">2.6 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Subtle · Disabled · Small</th><td><img src="img/figma/4185-3847.png" alt=""></td><td><img src="img/ios/4185-3847.png" alt=""><span class="m">1.7 % · 133x64 vs 134x64 px</span></td></tr><tr><th>Primary · Loading · Medium</th><td><img src="img/figma/3065-15695.png" alt=""></td><td><img src="img/ios/3065-15695.png" alt=""><span class="m">2.4 % · 197x80 vs 198x80 px</span></td></tr><tr><th>Neutral · Loading · Medium</th><td><img src="img/figma/3065-15702.png" alt=""></td><td><img src="img/ios/3065-15702.png" alt=""><span class="m">3.2 % · 197x80 vs 198x80 px</span></td></tr><tr><th>Subtle · Loading · Medium</th><td><img src="img/figma/3065-15709.png" alt=""></td><td><img src="img/ios/3065-15709.png" alt=""><span class="m">1.6 % · 197x80 vs 198x80 px</span></td></tr><tr><th>Primary · Loading · Small</th><td><img src="img/figma/3065-15716.png" alt=""></td><td><img src="img/ios/3065-15716.png" alt=""><span class="m">3.1 % · 181x64 vs 182x64 px</span></td></tr><tr><th>Neutral · Loading · Small</th><td><img src="img/figma/3065-15723.png" alt=""></td><td><img src="img/ios/3065-15723.png" alt=""><span class="m">4.0 % · 181x64 vs 182x64 px</span></td></tr><tr><th>Subtle · Loading · Small</th><td><img src="img/figma/3065-15730.png" alt=""></td><td><img src="img/ios/3065-15730.png" alt=""><span class="m">2.1 % · 181x64 vs 182x64 px</span></td></tr></tbody></table>
+
+<h2>Galleries</h2>
+<p>Hover and Focus have no Figma image, so they were checked by eye here.</p>
+<div class="g"><figure><img src="img/ios-gallery.png" alt="Every state, light and dark, iPhone 18 Pro simulator"><figcaption>Every state, light and dark, iPhone 18 Pro simulator</figcaption></figure></div>
+
+<h2>What the spec did not carry</h2>
+<p>Six things had to be decided by hand. The first, second and fifth are spec defects that affect the web too.</p>
+<ol><li>Loading has no spinner in the spec, but Figma shows one.</li><li>Icon Start is never connected in the spec anatomy.</li><li>The font version is not recorded (Inter 3.19 versus 4).</li><li>Hover and Focus are web states; touch screens need a mapping.</li><li>Figma sample text leaked into two configurations.</li><li>Line height means the whole text box, which both platforms had to fix by hand.</li></ol>
+
+<footer>Trial run on iPhone 18 Pro simulator. Source: <code>platforms/</code> in the workspace repository.</footer>
+</main>
+</body></html>
