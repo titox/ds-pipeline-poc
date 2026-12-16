@@ -59,3 +59,6 @@ docs-site/node_modules/
 # Status board data written by npm run docs:pages
 /docs-site/src/data/board.json
 /docs-site/src/data/tokens.json
+
+# Prototype studio build output
+dist-prototype/

@@ -27,7 +27,9 @@
     "rubylint": "node scripts/rubylint/run.mjs",
     "descriptions": "node scripts/rubylint/descriptions.mjs",
     "script:tokens": "cd scripts/tokens; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
-    "script:tokens:rest": "cd scripts/tokens; node --env-file=../../.env app.mjs; cd -;"
+    "script:tokens:rest": "cd scripts/tokens; node --env-file=../../.env app.mjs; cd -;",
+    "studio": "vite --config vite.prototype.config.mjs --port 8010 --strictPort",
+    "studio:static": "vite build --config vite.studio-static.config.mjs"
   },
   "prettier": {
     "plugins": [

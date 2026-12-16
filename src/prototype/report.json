@@ -1,0 +1,771 @@
+{
+  "title": "My installation and Pet Mode: general report",
+  "subtitle": "From a PRD to a working prototype on mobile and desktop, built only from the design system",
+  "date": "2 December 2026",
+  "storybookUrl": "https://titox.github.io/ds-pipeline-poc/storybook/",
+  "facts": [
+    {
+      "value": "3 + 2",
+      "label": "screens on mobile and desktop, approved one by one",
+      "tone": "neutral"
+    },
+    {
+      "value": "45",
+      "label": "design system components used",
+      "tone": "neutral"
+    },
+    {
+      "value": "0",
+      "label": "elements from outside the design system",
+      "tone": "good"
+    },
+    {
+      "value": "65 / 65",
+      "label": "PRD strings found on screen, as written",
+      "tone": "good"
+    },
+    {
+      "value": "11",
+      "label": "gaps found in the design system",
+      "tone": "bad"
+    },
+    {
+      "value": "0",
+      "label": "accessibility violations, at 375 and 1440 px",
+      "tone": "good"
+    }
+  ],
+  "intro": "A PRD for the \"My installation\" screen and the two-step Pet Mode set-up was turned into a clickable React prototype that works on mobile and desktop. It started from a brief saved in the Prototype studio. One rule applied throughout: no component, colour, size or style that the design system does not already have. Where the PRD needed something missing, the part was either composed from existing components and tokens, or listed as a gap.\n\nThe designer reviewed the work at four gates: the mapping of requirements to components, one model screen, each remaining screen, and the motion proposal.\n\nThe pictures are in light mode; the designer reviewed in dark mode.",
+  "screens": [
+    {
+      "name": "My installation, mobile",
+      "screen": "installation",
+      "description": "The installation data and \"Your role\", with the tab bar. Inactive actions are present but do nothing (PRD section 8).",
+      "actions": [
+        {
+          "waitForText": "Your role"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[aria-label=Back]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "`variant=\"subtle\"` `isDisabled` with `IconChevronLeft`. No destination yet.",
+          "story": "sds-primitives-buttons--story-icon-button"
+        },
+        {
+          "selector": "h1",
+          "component": "TextHeading",
+          "origin": "ds",
+          "detail": "`elementType=\"h1\"`",
+          "story": "sds-primitives-text--story-text",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-rows > *",
+          "component": "Data row",
+          "origin": "composition",
+          "detail": "`TextSmall` label, `Text` value, action at the end. Dividers use the border token.",
+          "hasText": "Installation ID"
+        },
+        {
+          "selector": "[aria-label=\"Edit installation name\"]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "`size=\"small\"` `isDisabled` with `IconEdit2`. Inactive (M-15).",
+          "story": "sds-primitives-buttons--story-icon-button",
+          "badge": "right"
+        },
+        {
+          "selector": "a.link",
+          "component": "TextLink, inactive",
+          "origin": "gap",
+          "detail": "`aria-disabled`; does nothing but looks active (gap 5).",
+          "hasText": "Alarm system move",
+          "badge": "right"
+        },
+        {
+          "selector": "a.link",
+          "component": "TextLink",
+          "origin": "ds",
+          "detail": "Opens step 1 of the Pet Mode set-up (M-13).",
+          "story": "sds-primitives-link--story-link",
+          "hasText": "Set up now",
+          "badge": "right"
+        },
+        {
+          "selector": "h2",
+          "component": "TextHeading",
+          "origin": "ds",
+          "detail": "`elementType=\"h2\"`. The role label (M-7) stays hidden until defined.",
+          "story": "sds-primitives-text--story-text",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-rows > *",
+          "component": "Entry row",
+          "origin": "composition",
+          "detail": "`TextStrong` title, `TextSmall` description, inactive chevron `IconButton`.",
+          "hasText": "Emergency contacts"
+        },
+        {
+          "selector": ".proto-tabbar",
+          "component": "Bottom tab bar",
+          "origin": "composition",
+          "detail": "`Navigation` with five `NavigationButton size=\"small\"`; reused from the customer app."
+        },
+        {
+          "selector": ".navigation-button",
+          "component": "NavigationButton",
+          "origin": "ds",
+          "detail": "`isSelected`: \"More\" is the active item (G-3).",
+          "story": "sds-primitives-navigation--story-navigation-button",
+          "hasText": "More",
+          "badge": "right"
+        },
+        {
+          "selector": ".navigation-button",
+          "component": "NavigationButton, disabled",
+          "origin": "gap",
+          "detail": "`isDisabled`; looks the same as the active item (gap 4).",
+          "hasText": "Home"
+        }
+      ]
+    },
+    {
+      "name": "Pet Mode, step 1",
+      "screen": "pet-1",
+      "description": "Name and type. \"Dog\" is selected at the start; \"Continue\" stays off until there is a name, or \"No pets\" is selected.",
+      "actions": [
+        {
+          "click": {
+            "role": "link",
+            "name": "Set up now"
+          }
+        },
+        {
+          "waitForText": "Name and type"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[aria-label=Close]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "`variant=\"subtle\"` with `IconX`. Leaves without saving or asking (P-2).",
+          "story": "sds-primitives-buttons--story-icon-button"
+        },
+        {
+          "selector": ".proto-scroll > .flex > .flex",
+          "component": "Flow header",
+          "origin": "composition",
+          "detail": "`TextSmallStrong` flow name, `TextHeading` step title, progress text.",
+          "badge": "right"
+        },
+        {
+          "selector": "small.text-body-small",
+          "component": "Step indicator",
+          "origin": "gap",
+          "detail": "`TextSmall` \"Step 1 of 2\": there is no progress component (gap 2).",
+          "hasText": "Step 1 of 2",
+          "badge": "right"
+        },
+        {
+          "selector": "img.image",
+          "component": "Image",
+          "origin": "gap",
+          "detail": "`aspectRatio=\"16-9\"`, the grey placeholder: no illustrations (gap 6).",
+          "badge": "right"
+        },
+        {
+          "selector": ".field",
+          "component": "InputField",
+          "origin": "ds",
+          "detail": "`label=\"Your pet's name\"`, no placeholder or hint.",
+          "story": "sds-primitives-inputs--story-input-field",
+          "badge": "right"
+        },
+        {
+          "selector": ".checkbox-group",
+          "component": "CheckboxGroup with five CheckboxField",
+          "origin": "ds",
+          "detail": "Its own label and description carry the question and hint. \"No pets\" clears the others, and the others clear it (P-7).",
+          "story": "sds-primitives-inputs--story-checkbox-group",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-footer",
+          "component": "Fixed action area",
+          "origin": "composition",
+          "detail": "Keeps \"Continue\" in view while the content scrolls (P-8)."
+        },
+        {
+          "selector": ".proto-footer .button",
+          "component": "Button",
+          "origin": "ds",
+          "detail": "`variant=\"primary\"`, `isDisabled` until P-8 is met. Changes colour over 150 ms.",
+          "story": "sds-primitives-buttons--story-button",
+          "badge": "right"
+        }
+      ]
+    },
+    {
+      "name": "Pet Mode, step 2",
+      "screen": "pet-2",
+      "description": "Photo detectors. Both start off; \"Continue\" works with any combination.",
+      "actions": [
+        {
+          "fill": {
+            "label": "Your pet's name",
+            "value": "Rex"
+          }
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Continue"
+          }
+        },
+        {
+          "waitForText": "Photo detectors"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[aria-label=Back]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "`variant=\"subtle\"` with `IconChevronLeft`. Back to step 1, which keeps its values (P-10).",
+          "story": "sds-primitives-buttons--story-icon-button"
+        },
+        {
+          "selector": "p.text-body-base",
+          "component": "Text",
+          "origin": "ds",
+          "detail": "The instruction (D-3).",
+          "story": "sds-primitives-text--story-text",
+          "hasText": "Choose which",
+          "badge": "right"
+        },
+        {
+          "selector": ".notification",
+          "component": "Notification",
+          "origin": "ds",
+          "detail": "`variant=\"message\"` with `IconInfo`, `TextStrong` \"Note\" and `Text`. `role=\"note\"`.",
+          "story": "sds-primitives-notification--story-notification",
+          "badge": "right"
+        },
+        {
+          "selector": ".switch-field",
+          "component": "SwitchGroup with SwitchField",
+          "origin": "ds",
+          "detail": "Room as `label`, \"Photo detector\" as `description`. The switch sits after the label, as the component lays it out.",
+          "story": "sds-primitives-inputs--story-switch-group",
+          "hasText": "Living room",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-footer .button",
+          "component": "Button",
+          "origin": "ds",
+          "detail": "`variant=\"primary\"`, always available (D-8).",
+          "story": "sds-primitives-buttons--story-button",
+          "badge": "right"
+        }
+      ]
+    },
+    {
+      "name": "My installation, Pet Mode set up",
+      "screen": "installation",
+      "description": "After step 2: the pet name and an active edit control fade in on the Pet Mode row.",
+      "actions": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Continue"
+          }
+        },
+        {
+          "waitForText": "Your role"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".proto-rows > *",
+          "component": "Data row",
+          "origin": "composition",
+          "detail": "Pet Mode now shows the pet name (D-7).",
+          "hasText": "Pet Mode"
+        },
+        {
+          "selector": "[aria-label=\"Edit Pet Mode\"]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "Active: opens step 1 with the saved values (M-14).",
+          "story": "sds-primitives-buttons--story-icon-button",
+          "badge": "right"
+        },
+        {
+          "selector": ".navigation-button",
+          "component": "NavigationButton",
+          "origin": "ds",
+          "detail": "`isSelected` \"More\".",
+          "story": "sds-primitives-navigation--story-navigation-button",
+          "hasText": "More",
+          "badge": "right"
+        }
+      ]
+    },
+    {
+      "name": "My installation, desktop",
+      "screen": "installation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "description": "Top bar and side menu (G-4, G-5); both groups side by side on one screen (M-16). Same content as mobile.",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".logo",
+          "component": "Logo",
+          "origin": "gap",
+          "detail": "The generic design system mark stands in for the brand logo (gap 1)."
+        },
+        {
+          "selector": ".proto-topbar .button-variant-subtle:not(.icon-button)",
+          "component": "MenuButton",
+          "origin": "ds",
+          "detail": "`variant=\"subtle\"`, one `MenuItem` \"Main home\"; cannot be made inactive (gap 10).",
+          "story": "sds-primitives-menu--story-menu",
+          "badge": "right"
+        },
+        {
+          "selector": "[aria-label=Help]",
+          "component": "IconButton",
+          "origin": "ds",
+          "detail": "`isDisabled` with `IconHelpCircle`.",
+          "story": "sds-primitives-buttons--story-icon-button"
+        },
+        {
+          "selector": ".avatar-block",
+          "component": "AvatarBlock with Avatar",
+          "origin": "ds",
+          "detail": "`initials=\"AG\"` `size=\"small\"`, title \"Ana García\". Shown as text, not as a menu.",
+          "story": "sds-primitives-avatars--story-avatar-block",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-sidemenu",
+          "component": "Side menu",
+          "origin": "composition",
+          "detail": "`Navigation direction=\"column\"` with twelve `NavigationButton direction=\"row\"` and icons, in the PRD's order.",
+          "badge": "right"
+        },
+        {
+          "selector": ".navigation-button",
+          "component": "NavigationButton",
+          "origin": "ds",
+          "detail": "`isSelected`: \"System Settings\" is active (G-5).",
+          "story": "sds-primitives-navigation--story-navigation-button",
+          "hasText": "System Settings",
+          "badge": "right"
+        },
+        {
+          "selector": ".navigation-button",
+          "component": "NavigationButton, expandable",
+          "origin": "gap",
+          "detail": "`IconChevronDown` after the label; nothing expands (gap 3).",
+          "hasText": "Devices and Features",
+          "badge": "right"
+        },
+        {
+          "selector": ".flex-type-half",
+          "component": "Flex with two FlexItem",
+          "origin": "ds",
+          "detail": "`type=\"half\"` `gap=\"1200\"`: data and \"Your role\" side by side.",
+          "story": "sds-layout-flex--story-flex"
+        }
+      ]
+    },
+    {
+      "name": "Pet Mode, step 1, desktop",
+      "screen": "pet-1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "description": "The focused flow: no side menu; the top bar keeps the logo, help and the user (G-7).",
+      "actions": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Edit Pet Mode"
+          }
+        },
+        {
+          "waitForText": "Name and type"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".proto-topbar",
+          "component": "Focused top bar",
+          "origin": "composition",
+          "detail": "Logo, help and user only (G-7).",
+          "badge": "right"
+        },
+        {
+          "selector": "img.image",
+          "component": "Image",
+          "origin": "gap",
+          "detail": "`size=\"small\"` on desktop so the form stays in view; placeholder (gap 6).",
+          "badge": "right"
+        },
+        {
+          "selector": ".proto-scroll > .flex",
+          "component": "Content width",
+          "origin": "gap",
+          "detail": "Held in by `space-4000` on both sides: no content-width token (gap 8).",
+          "badge": "right"
+        },
+        {
+          "selector": ".checkbox-group",
+          "component": "CheckboxGroup with five CheckboxField",
+          "origin": "ds",
+          "detail": "Saved values are back: \"Dog\" and the name \"Rex\" (M-14).",
+          "story": "sds-primitives-inputs--story-checkbox-group",
+          "badge": "right"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Changes in this version",
+      "intro": "Version 4, 2 December 2026.",
+      "table": {
+        "head": [
+          "#",
+          "Change",
+          "Screen",
+          "Result"
+        ],
+        "rows": [
+          [
+            "1",
+            "Comment \"make this link blue\": the three action links (\"Alarm system move\", \"Change account owner\", \"Set up now\") are blue",
+            "My installation",
+            "Done. The blue-600 theme token in light mode and blue-400 in dark mode (blue-600 gave 3.55:1 on dark); a local override (gap 11)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Departures from the PRD",
+      "intro": "The PRD is unchanged, so departures add up across versions.",
+      "table": {
+        "head": [
+          "Change",
+          "What the PRD says",
+          "Why",
+          "Agreed by, date"
+        ],
+        "rows": [
+          [
+            "Field label \"Your pet's name\"",
+            "P-4: a text field \"Pet name\"; acceptance criterion 2: every string exactly as written",
+            "Designer's change request",
+            "Designer, 2026-12-02 (v2)"
+          ],
+          [
+            "Content block centred and full width on mobile and iPad",
+            "Layout is left to the design (line 145); tablet layout is out of scope",
+            "Designer's change request",
+            "Designer, 2026-12-02 (v3)"
+          ],
+          [
+            "Action links on \"My installation\" are blue",
+            "Link colour is not mentioned (M-3, M-4, M-5 only name the links)",
+            "Designer's comment \"make this link blue\"",
+            "Designer, 2026-12-02 (v4)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "How far the PRD is covered",
+      "table": {
+        "head": [
+          "Acceptance criterion",
+          "Result",
+          "How it was checked"
+        ],
+        "rows": [
+          [
+            "1. The path in section 6 completes on mobile and desktop",
+            "Met",
+            "Walked by script at 390 and 1440 px: set up, back, forward, finish, edit, close, \"No pets\""
+          ],
+          [
+            "2. Every string appears as written",
+            "Met, except one agreed departure",
+            "65 strings tested against the text on screen, 0 missing"
+          ],
+          [
+            "3. Order of items matches section 5",
+            "Met",
+            "Positions of the items compared in the page text"
+          ],
+          [
+            "4. Six data items and five role entries on both viewports",
+            "Met",
+            "Counted at 390 and 1440 px"
+          ],
+          [
+            "5. Tab bar with \"More\" on mobile; top bar and side menu with \"System Settings\" on desktop",
+            "Met",
+            "Selected item read from the page"
+          ],
+          [
+            "6. No tab bar or side menu in the flow; progress advances",
+            "Met",
+            "Checked on both steps and both sizes"
+          ],
+          [
+            "7. Step 1 keeps its values after step 2",
+            "Met",
+            "\"Rex\", Dog and Cat still there after Back"
+          ],
+          [
+            "8. \"Continue\" rules and \"No pets\"",
+            "Met",
+            "Off with no name, on with a name, on with \"No pets\" alone; \"No pets\" clears the others and the reverse"
+          ],
+          [
+            "9. Pet Mode shown as set up with the pet name",
+            "Met",
+            "\"Pet Mode: Rex\" after step 2"
+          ],
+          [
+            "10. No real customer data",
+            "Met",
+            "Only the PRD's invented sample data is used"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Gaps in the design system",
+      "intro": "Each gap is something the PRD needed and the design system could not give as it is. Full detail in the gap report.",
+      "table": {
+        "head": [
+          "#",
+          "Gap",
+          "Kind",
+          "Effect on the prototype",
+          "Suggested action"
+        ],
+        "rows": [
+          [
+            "1",
+            "No brand logo",
+            "Missing asset",
+            "Generic mark stands in",
+            "Add the brand logo or a logo per brand"
+          ],
+          [
+            "2",
+            "No progress or step indicator",
+            "Missing component",
+            "\"Step 1 of 2\" as text",
+            "Add a Stepper or Progress component"
+          ],
+          [
+            "3",
+            "No expandable navigation item",
+            "Missing variant",
+            "Chevron after the label; nothing expands",
+            "Add an expandable state to `NavigationButton`"
+          ],
+          [
+            "4",
+            "`NavigationButton` has no disabled style",
+            "Missing state",
+            "Inactive items look active",
+            "Add a Disabled state"
+          ],
+          [
+            "5",
+            "`TextLink` has no disabled state",
+            "Missing state",
+            "Inactive links look like working ones",
+            "Add a disabled style"
+          ],
+          [
+            "6",
+            "No illustrations",
+            "Missing assets",
+            "Grey placeholder",
+            "Supply neutral illustrations"
+          ],
+          [
+            "7",
+            "No app shell for desktop",
+            "Missing composition",
+            "Top bar and side menu composed",
+            "Consider an App shell composition"
+          ],
+          [
+            "8",
+            "No content-width token",
+            "Missing token",
+            "Form fields about 1,100 px wide on desktop",
+            "Add content-width tokens"
+          ],
+          [
+            "9",
+            "No motion tokens",
+            "Missing tokens",
+            "Four interim values",
+            "Add duration and easing tokens"
+          ],
+          [
+            "10",
+            "`MenuButton` cannot be made inactive",
+            "Component limit",
+            "The selector opens a one-item menu",
+            "Pass `isDisabled` to the trigger"
+          ],
+          [
+            "11",
+            "`TextLink` has no colour option and the theme has no link colour",
+            "Missing token",
+            "The blue-600 palette token is set on the links in the prototype",
+            "Add a link colour token and use it in `TextLink`"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Accessibility",
+      "intro": "axe-core, WCAG 2.0, 2.1 and 2.2 at levels A and AA, five states, light and dark, at 390, 820, 1180 and 1440 px wide, plus a walk through every control with Tab.",
+      "list": [
+        "No violations at either size. Every control was reached with Tab, had a name and showed a focus indicator (32 stops on mobile, 39 on desktop).",
+        "axe could not decide the contrast of 18 elements on \"My installation\", most likely the greyed inactive buttons. A person has to look.",
+        "The first run reported 26 keyboard problems that came from the check script, not the prototype. The script now reads names and focus rings the way design system checkboxes and switches provide them.",
+        "Not tested: Tab order, screen reader wording, touch comfort on a real phone."
+      ]
+    },
+    {
+      "title": "Motion",
+      "intro": "The values approved for the customer app prototype, reused. They stay interim until the design system has motion tokens.",
+      "table": {
+        "head": [
+          "#",
+          "Moment",
+          "Motion"
+        ],
+        "rows": [
+          [
+            "1",
+            "\"Set up now\" opens step 1",
+            "Fade in and rise 24 px, 250 ms, ease-out"
+          ],
+          [
+            "2",
+            "Step 1 → step 2",
+            "From the right, 24 px, 250 ms"
+          ],
+          [
+            "3",
+            "Back to step 1",
+            "From the left, 24 px, 250 ms"
+          ],
+          [
+            "4",
+            "Leaving the flow",
+            "\"My installation\" fades in, 150 ms"
+          ],
+          [
+            "5",
+            "\"Continue\" becomes available",
+            "Colour change, 150 ms, linear"
+          ],
+          [
+            "6",
+            "Pet Mode set up",
+            "Pet name and edit control fade in, 250 ms"
+          ]
+        ]
+      },
+      "list": [
+        "Reduced motion: the slides become fades; fades and colour changes stay. Measured by script, not watched by a person."
+      ]
+    },
+    {
+      "title": "Proof that nothing was invented",
+      "list": [
+        "The design-system-only check passed: 0 errors, 45 design system components, no value outside the tokens except the four interim motion values.",
+        "It caught a plain `header` and `nav` during the build; both were replaced."
+      ]
+    },
+    {
+      "title": "Choices made without a design",
+      "list": [
+        "Language English, as the PRD says (the brief said Español).",
+        "Inactive buttons use the disabled look; inactive links look active.",
+        "Desktop shows the two groups side by side.",
+        "Icons for tabs, menu items and actions."
+      ]
+    },
+    {
+      "title": "Not verified",
+      "list": [
+        "Tab order and screen reader wording.",
+        "Reduced motion watched by a person.",
+        "The 18 elements whose contrast axe could not decide.",
+        "iPad sizes only checked for no sideways scrolling; tablet layout is out of the PRD's scope."
+      ]
+    }
+  ],
+  "appendices": [
+    {
+      "label": "Gap report",
+      "file": "design-system-gaps.md"
+    },
+    {
+      "label": "Design-system-only check",
+      "file": "design-system-check.md"
+    },
+    {
+      "label": "Accessibility, 375 px",
+      "file": "accessibility-check-375.md"
+    },
+    {
+      "label": "Accessibility, 1440 px",
+      "file": "accessibility-check-1440.md"
+    },
+    {
+      "label": "PRD",
+      "file": "prd.md"
+    }
+  ]
+}

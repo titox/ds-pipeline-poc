@@ -1,0 +1,139 @@
+/* Layout only: where things sit on the phone screen.
+   Every value is a design system token; no colours, sizes or type are defined here. */
+
+.proto-app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* An area that stays visible while the content scrolls (notice, banner, fixed action) */
+.proto-notice {
+  padding: var(--sds-size-space-200) var(--sds-size-space-400);
+}
+
+.proto-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sds-size-space-400);
+}
+
+/* The tab bar is always visible */
+.proto-tabbar {
+  border-top: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  padding: var(--sds-size-space-100) var(--sds-size-space-200);
+
+  > .navigation {
+    gap: 0;
+  }
+
+  > .navigation > .navigation-button {
+    flex: 1;
+  }
+}
+
+.proto-fill {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Motion ----------
+   INTERIM: five motion values, to be approved by the designer in gate 4.
+   They are not design system tokens yet: Figma and theme.css do not hold them.
+   When they do, replace each --proto-motion-* with its --sds-* token. */
+:root {
+  --proto-motion-duration-fast: 150ms;
+  --proto-motion-duration-base: 250ms;
+  --proto-motion-duration-loop: 1000ms;
+  --proto-motion-easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --proto-motion-easing-linear: linear;
+}
+
+/* The loader icon has eight identical spokes, so a rotation cannot be seen.
+   It pulses instead. */
+@keyframes proto-pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes proto-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes proto-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes proto-enter-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--sds-size-space-600)));
+  }
+}
+@keyframes proto-leave-down {
+  to {
+    opacity: 0;
+    transform: translateY(var(--sds-size-space-600));
+  }
+}
+
+/* Loader icon pulses continuously */
+.proto-spin {
+  animation: proto-pulse var(--proto-motion-duration-loop)
+    var(--proto-motion-easing-linear) infinite alternate;
+}
+
+/* An icon fades in as it replaces the last one */
+.proto-fade-in {
+  animation: proto-fade-in var(--proto-motion-duration-fast)
+    var(--proto-motion-easing-linear) both;
+}
+
+/* Something that replaces the last content fades in and slides down */
+.proto-appear {
+  animation: proto-enter-down var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) both;
+}
+
+/* Actions fade from disabled to enabled */
+.proto-actions > .button {
+  transition:
+    background-color var(--proto-motion-duration-fast)
+      var(--proto-motion-easing-linear),
+    border-color var(--proto-motion-duration-fast)
+      var(--proto-motion-easing-linear),
+    color var(--proto-motion-duration-fast) var(--proto-motion-easing-linear),
+    opacity var(--proto-motion-duration-fast) var(--proto-motion-easing-linear);
+}
+
+/* A banner fades out and slides down as it leaves */
+.proto-leave {
+  animation: proto-leave-down var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) forwards;
+}
+
+/* New items fade in and slide down, one after the other */
+.proto-enter {
+  animation: proto-enter-down var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) both;
+  animation-delay: calc(
+    var(--proto-enter-index, 0) * var(--proto-motion-duration-fast)
+  );
+}
+
+/* Reduced motion: slides are removed and fades stay; the loader stays static */
+@media (prefers-reduced-motion: reduce) {
+  .proto-spin {
+    animation: none;
+  }
+  .proto-leave {
+    animation-name: proto-fade-out;
+  }
+  .proto-enter,
+  .proto-appear {
+    animation-name: proto-fade-in;
+  }
+}

@@ -1,0 +1,197 @@
+/* Layout only: where things sit on the screen.
+   Every value is a design system token; no colours, sizes or type are defined here. */
+
+.proto-app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.proto-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sds-size-space-400);
+}
+
+/* G-3: the tab bar is always visible */
+.proto-tabbar {
+  border-top: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  padding: var(--sds-size-space-100) var(--sds-size-space-200);
+
+  > .navigation {
+    gap: 0;
+  }
+
+  > .navigation > .navigation-button {
+    flex: 1;
+  }
+}
+
+/* A list of rows divided by a line (installation data, "Your role") */
+.proto-rows {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    padding: var(--sds-size-space-300) 0;
+    border-bottom: var(--sds-size-stroke-border) solid
+      var(--sds-color-border-default-default);
+  }
+}
+
+/* v3: the content block fills the width of the screen on mobile and iPad (rows, headings, role list) */
+.proto-block,
+.proto-rows {
+  align-self: stretch;
+  width: 100%;
+}
+
+/* v4: the action links are blue. Gap 11: TextLink has no colour option and the theme has no
+   link colour, so the blue-600 palette token is set here. Replace it when a link colour exists. */
+a.proto-link {
+  color: var(--sds-color-blue-600);
+}
+/* blue-600 on the dark background is 3.55:1, under the 4.5:1 needed, so dark mode uses blue-400 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) a.proto-link {
+    color: var(--sds-color-blue-400);
+  }
+}
+:root[data-theme="dark"] a.proto-link {
+  color: var(--sds-color-blue-400);
+}
+
+.proto-fill {
+  flex: 1;
+  min-width: 0;
+}
+
+/* P-8, D-7: the action of a step stays visible while the content scrolls */
+.proto-footer {
+  border-top: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+  padding: var(--sds-size-space-400);
+}
+
+/* ---------- Desktop (G-4, G-5, G-7) ---------- */
+.proto-desktop {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.proto-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-size-space-400);
+  padding: var(--sds-size-space-300) var(--sds-size-space-600);
+  border-bottom: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+}
+.proto-desktop-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.proto-sidemenu {
+  flex: none;
+  overflow-y: auto;
+  padding: var(--sds-size-space-400);
+  border-right: var(--sds-size-stroke-border) solid
+    var(--sds-color-border-default-default);
+}
+.proto-desktop-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  > .proto-scroll {
+    padding: var(--sds-size-space-800);
+  }
+}
+/* Gap 8: no content-width token, so the flow is held in from both sides with spacing tokens */
+.proto-desktop-flow {
+  > .proto-scroll,
+  > .proto-footer {
+    padding-inline: var(--sds-size-space-4000);
+  }
+}
+
+/* ---------- Motion ----------
+   INTERIM: the values approved for the customer app on 2026-11-30, reused on 2026-12-01.
+   They are not design system tokens yet: Figma and theme.css do not hold them.
+   When they are, replace each --proto-motion-* with its --sds-* token. */
+:root {
+  --proto-motion-duration-fast: 150ms;
+  --proto-motion-duration-base: 250ms;
+  --proto-motion-easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --proto-motion-easing-linear: linear;
+}
+@keyframes proto-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes proto-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sds-size-space-600));
+  }
+}
+@keyframes proto-enter-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--sds-size-space-600));
+  }
+}
+@keyframes proto-enter-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--sds-size-space-600)));
+  }
+}
+
+/* 1. "Set up now" opens step 1: it fades in and rises */
+[data-enter="up"] .proto-scroll > * {
+  animation: proto-enter-up var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) both;
+}
+/* 2. Forward to step 2: it comes in from the right */
+[data-enter="forward"] .proto-scroll > * {
+  animation: proto-enter-from-right var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) both;
+}
+/* 3. Back to step 1: it comes in from the left */
+[data-enter="back"] .proto-scroll > * {
+  animation: proto-enter-from-left var(--proto-motion-duration-base)
+    var(--proto-motion-easing-out) both;
+}
+/* 4. Leaving the flow: "My installation" fades in, faster than an entrance */
+[data-enter="return"] .proto-scroll > * {
+  animation: proto-fade-in var(--proto-motion-duration-fast)
+    var(--proto-motion-easing-linear) both;
+}
+/* 5. "Continue" changes colour as it becomes available */
+.proto-footer .button {
+  transition:
+    background-color var(--proto-motion-duration-fast)
+      var(--proto-motion-easing-linear),
+    border-color var(--proto-motion-duration-fast)
+      var(--proto-motion-easing-linear),
+    color var(--proto-motion-duration-fast) var(--proto-motion-easing-linear);
+}
+/* 6. Pet Mode set up: the pet name and the edit control fade in */
+.proto-just-set {
+  animation: proto-fade-in var(--proto-motion-duration-base)
+    var(--proto-motion-easing-linear) both;
+}
+
+/* Reduced motion: slides become fades; fades and colour changes stay */
+@media (prefers-reduced-motion: reduce) {
+  [data-enter="up"] .proto-scroll > *,
+  [data-enter="forward"] .proto-scroll > *,
+  [data-enter="back"] .proto-scroll > * {
+    animation-name: proto-fade-in;
+  }
+}

@@ -1,0 +1,7 @@
+[
+  { "name": "My installation", "actions": [{ "waitForText": "Your role" }] },
+  { "name": "Pet Mode, step 1", "actions": [{ "click": { "role": "link", "name": "Set up now" } }, { "waitForText": "Name and type" }, { "wait": 400 }] },
+  { "name": "Pet Mode, step 1 filled", "actions": [{ "fill": { "label": "Your pet's name", "value": "Rex" } }, { "wait": 300 }] },
+  { "name": "Pet Mode, step 2", "actions": [{ "click": { "role": "button", "name": "Continue" } }, { "waitForText": "Photo detectors" }, { "wait": 400 }] },
+  { "name": "My installation, Pet Mode set up", "actions": [{ "click": { "role": "button", "name": "Continue" } }, { "waitForText": "Your role" }, { "wait": 400 }] }
+]

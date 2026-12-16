@@ -1,0 +1,1197 @@
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../prototype/_tools/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../prototype/_tools/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+/* Prototype studio: the same neutral look as the review tools (system colours, no design system token) */
+:root {
+  color-scheme: light dark;
+  --st-paper: light-dark(white, black);
+  --st-ink: light-dark(black, white);
+  --st-line: light-dark(color(srgb 0.902 0.902 0.902), color(srgb 0.204 0.196 0.310));
+  --st-line-soft: light-dark(color(srgb 0.945 0.945 0.945), color(srgb 0.149 0.141 0.247));
+  --st-wash: light-dark(color(srgb 0.969 0.969 0.961), color(srgb 0.122 0.114 0.239));
+  --st-muted: var(--st-ink);
+  --st-accent: light-dark(black, white);
+  --st-on-accent: light-dark(white, black);
+  --st-warn: light-dark(color(srgb 0.769 0.071 0.184), color(srgb 1.000 0.541 0.604));
+  --st-good: light-dark(color(srgb 0.118 0.651 0.290), color(srgb 0.435 0.863 0.549));
+  --st-lime: color(srgb 0.863 0.933 0.694);
+  --st-lilac: color(srgb 0.773 0.690 0.957);
+  --st-mint: color(srgb 0.784 0.902 0.804);
+  --st-coral: color(srgb 0.953 0.788 0.714);
+  --st-cream: color(srgb 0.957 0.925 0.839);
+  --st-sans: "Inter Variable", "SF Pro Display", system-ui, sans-serif;
+  --st-mono: "JetBrains Mono Variable", "SF Mono", Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 330 0.95rem/1.45 var(--st-sans);
+  letter-spacing: -0.01em;
+  font-feature-settings: "kern";
+  color: var(--st-ink);
+  background: var(--st-wash);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+.st {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.st-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--st-paper);
+  border-bottom: 0.0625rem solid var(--st-line);
+}
+.st-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.st-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.25rem -0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  cursor: pointer;
+}
+.st-home:hover {
+  background: var(--st-wash);
+}
+.st-home:focus-visible {
+  outline: 0.125rem solid var(--st-accent);
+  outline-offset: 0.125rem;
+}
+/* "New prototype": the one call to action, on the right of the top bar */
+.st-new {
+  margin-left: auto;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.st-new[aria-current="page"] {
+  box-shadow:
+    0 0 0 0.125rem var(--st-paper),
+    0 0 0 0.25rem var(--st-accent);
+}
+.st-main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.25rem;
+}
+.st-main-viewer {
+  padding: 0;
+  overflow: hidden;
+}
+.st-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.5rem;
+  background: var(--st-paper);
+  color: var(--st-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.st-button:hover {
+  background: var(--st-wash);
+}
+.st-primary {
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+  color: var(--st-on-accent);
+}
+.st-primary:hover {
+  background: var(--st-accent);
+  opacity: 0.9;
+}
+:is(.st-button, input, select, textarea):focus-visible {
+  outline: 0.125rem solid var(--st-accent);
+  outline-offset: 0.125rem;
+}
+.st-meta,
+small {
+  color: var(--st-muted);
+  font-size: 0.8rem;
+}
+.st-error {
+  margin: 0.75rem 1.25rem 0;
+  color: var(--st-warn);
+}
+.st-form .st-error {
+  margin: 0;
+}
+
+/* Library */
+.st-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+.st-card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-paper);
+}
+.st-card p {
+  margin: 0;
+}
+.st-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+.st-chip {
+  flex: none;
+  padding: 0 0.5rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 62rem;
+  color: var(--st-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.st-chip-built {
+  border-color: var(--st-good);
+  color: var(--st-good);
+}
+.st-hint code,
+.st-copy code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--st-wash);
+  font:
+    0.85rem var(--st-mono);
+}
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.st-card .st-actions {
+  margin-top: 0.5rem;
+}
+.st-table .st-actions {
+  flex-wrap: nowrap;
+  justify-content: end;
+}
+
+/* The library: a Cards or Table switch above the list */
+.st-library {
+  display: grid;
+  gap: 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+.st-layout {
+  justify-self: end;
+  display: inline-flex;
+  padding: 0.15rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.6rem;
+  background: var(--st-paper);
+}
+.st-layout-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: none;
+  cursor: pointer;
+}
+.st-layout-option:hover {
+  background: var(--st-wash);
+}
+.st-layout-option[aria-pressed="true"] {
+  background: var(--st-accent);
+  color: var(--st-on-accent);
+}
+.st-layout-option:focus-visible {
+  outline: 0.125rem solid var(--st-accent);
+  outline-offset: 0.125rem;
+}
+
+/* Icons, and icon buttons with a tooltip on hover and on keyboard focus */
+.st-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.st-icon-button {
+  --st-button-paper: var(--st-paper);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.5rem;
+  background: var(--st-button-paper);
+  color: var(--st-ink);
+  cursor: pointer;
+}
+.st-icon-button .st-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.st-icon-button:hover {
+  --st-button-paper: var(--st-wash);
+}
+.st-icon-primary,
+.st-icon-primary:hover {
+  --st-button-paper: var(--st-accent);
+  border-color: var(--st-accent);
+  color: var(--st-on-accent);
+}
+.st-icon-primary:hover {
+  opacity: 0.9;
+}
+.st-icon-button:focus-visible {
+  outline: 0.125rem solid var(--st-accent);
+  outline-offset: 0.125rem;
+}
+/* The letters of the PDF label are cut out of the label, in the button's own colour */
+.st-icon-knockout {
+  fill: var(--st-button-paper, var(--st-paper));
+}
+.st-tip {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--st-ink);
+  color: var(--st-paper);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+.st-icon-button:is(:hover, :focus-visible) .st-tip {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+.st-icon-button:focus-visible .st-tip {
+  transition-delay: 0ms;
+}
+/* The first button's tip starts at its left edge, the last one's ends at its right edge */
+.st-actions > :first-child .st-tip {
+  left: 0;
+  translate: none;
+}
+/* The last button's tip keeps inside the row's right edge */
+.st-actions > :last-child .st-tip {
+  left: auto;
+  right: 0;
+  translate: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-tip {
+    transition: none;
+  }
+}
+
+/* Table view */
+.st-table-wrap {
+  overflow-x: auto;
+  padding-bottom: 2.5rem; /* room for the tooltips of the last row */
+}
+.st-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-paper);
+}
+.st-table :is(th, td) {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 0.0625rem solid var(--st-line);
+  text-align: left;
+  vertical-align: middle;
+}
+.st-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.st-table thead th {
+  color: var(--st-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.st-table tbody th {
+  font-weight: 600;
+}
+.st-table .st-center {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.st-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.st-table .st-end {
+  text-align: right;
+}
+.st-nowrap {
+  white-space: nowrap;
+}
+.st-row-hint {
+  display: block;
+  font-weight: 400;
+}
+.st-row-hint code {
+  font:
+    0.8rem var(--st-mono);
+}
+.st-empty,
+.st-done {
+  max-width: 36rem;
+  margin: 2rem auto;
+  text-align: center;
+}
+.st-copy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Viewer: the prototype's own single file, with its review tools */
+.st-form select {
+  padding: 0.3rem 0.4rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.5rem;
+  background: var(--st-paper);
+}
+.st-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--st-paper);
+}
+
+/* Intake form */
+.st-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.st-form fieldset {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-paper);
+}
+.st-form legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+.st-form p {
+  margin: 0;
+}
+.st-form label {
+  display: grid;
+  gap: 0.25rem;
+}
+.st-form input:not([type="checkbox"], [type="radio"], [type="file"]),
+.st-form textarea {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.4rem;
+  background: var(--st-paper);
+  resize: vertical;
+}
+.st-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.st-form .st-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.st-form > .st-button {
+  justify-self: start;
+}
+.st-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Remove: a red action, confirmed in a dialog */
+.st-danger {
+  background: var(--st-warn);
+  border-color: var(--st-warn);
+  color: var(--st-paper);
+  font-weight: 600;
+}
+.st-danger:hover {
+  background: var(--st-warn);
+  opacity: 0.9;
+}
+.st-dialog {
+  max-width: 28rem;
+  padding: 1.25rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-paper);
+  color: var(--st-ink);
+}
+.st-dialog::backdrop {
+  background: color-mix(in srgb, black 35%, transparent);
+}
+.st-dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+.st-dialog p {
+  margin: 0 0 1rem;
+}
+.st-dialog-actions {
+  display: flex;
+  justify-content: end;
+  gap: 0.5rem;
+}
+
+/* Figma notice: the numbered steps before the command */
+.st-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+/* Actions: the hovered or focused row's tooltips stack above the rows and cards after it */
+.st-actions:is(:hover, :focus-within) {
+  position: relative;
+  z-index: 20;
+}
+
+/* The "More actions" (kebab) menu: icon and label per item, Remove last and in red */
+.st-menu-wrap {
+  display: inline-flex;
+}
+.st-menu {
+  position: fixed;
+  z-index: 30;
+  min-width: 15rem;
+  padding: 0.3rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.6rem;
+  background: var(--st-paper);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, black 18%, transparent);
+  font:
+    0.85rem var(--st-sans);
+  text-align: start;
+}
+.st-menu-group + .st-menu-group {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 0.0625rem solid var(--st-line);
+}
+.st-menu-item {
+  --st-button-paper: var(--st-paper);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--st-ink);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.st-menu-item:is(:hover, :focus-visible) {
+  --st-button-paper: var(--st-wash);
+  background: var(--st-wash);
+  outline: none;
+}
+.st-menu-item:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--st-accent);
+}
+.st-menu-danger {
+  color: var(--st-warn);
+}
+/* While the menu is open, the tooltips beside it stay hidden */
+.st-actions:has(.st-menu) .st-tip {
+  display: none;
+}
+
+/* Versions: "v3 ▾" on the card and in the table, and the note when an older one is on show */
+.st-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.4rem;
+  background: var(--st-paper);
+  color: var(--st-ink);
+  font: 600 0.78rem var(--st-sans);
+  cursor: pointer;
+}
+.st-version:hover {
+  background: var(--st-wash);
+}
+.st-version:focus-visible {
+  outline: 0.125rem solid var(--st-accent);
+  outline-offset: 0.125rem;
+}
+.st-card-head .st-menu-wrap {
+  margin-left: auto;
+}
+.st-version-item {
+  align-items: start;
+  white-space: normal;
+  max-width: 22rem;
+  /* Buttons centre their text by default: keep every line flush left */
+  text-align: start;
+}
+.st-version-item > span:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.st-version-tick {
+  width: 1rem;
+  flex: none;
+}
+.st-behind {
+  margin: 0.25rem 0 0;
+  color: var(--st-warn);
+  font-size: 0.78rem;
+}
+
+/* Viewer: a slim bar (version on show, Changes), the prototype, and the Changes panel beside it */
+.st-viewer {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+/* Files with the version menu in their own toolbar, and unversioned files: no studio bar */
+.st-viewer-nobar {
+  grid-template-rows: 1fr;
+}
+.st-viewer-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 1rem;
+  border-bottom: 0.0625rem solid var(--st-line);
+  background: var(--st-paper);
+}
+.st-viewer .st-frame {
+  min-height: 0;
+}
+.st-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+/* Changes chat: a round button bottom right, and one panel over the viewer's right side */
+.st-viewer {
+  position: relative;
+}
+.st-chat-fab {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--st-accent);
+  color: var(--st-on-accent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, black 28%, transparent);
+  cursor: pointer;
+}
+.st-chat-fab svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.st-chat-fab:focus-visible {
+  outline: 0.1875rem solid var(--st-ink);
+  outline-offset: 0.1875rem;
+}
+.st-chat-badge {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border: 0.125rem solid var(--st-paper);
+  border-radius: 62rem;
+  background: var(--st-ink);
+  color: var(--st-paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+.st-chat {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  width: min(26rem, calc(100% - 1.5rem));
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-paper);
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, black 25%, transparent);
+  overflow: hidden;
+}
+.st-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 0.0625rem solid var(--st-line);
+}
+.st-chat-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-chat-model select {
+  padding: 0.3rem 0.4rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.375rem;
+  background: var(--st-paper);
+}
+.st-chat-mock {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  background: var(--st-wash);
+  color: var(--st-muted);
+  font-size: 0.8rem;
+}
+.st-chat-list {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 0.75rem;
+}
+.st-msg {
+  max-width: 92%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+}
+.st-msg p {
+  margin: 0;
+}
+.st-msg p + p,
+.st-msg p + .st-chat-actions,
+.st-msg table + .st-chat-actions,
+.st-msg table + p {
+  margin-top: 0.5rem;
+}
+.st-msg-you {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--st-accent) 16%, var(--st-paper));
+  border-bottom-right-radius: 0.25rem;
+}
+.st-msg-claude {
+  align-self: flex-start;
+  background: var(--st-wash);
+  border-bottom-left-radius: 0.25rem;
+}
+.st-quote {
+  display: grid;
+  margin: 0 0 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-left: 0.1875rem solid var(--st-accent);
+}
+.st-chat-table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.st-chat-table th,
+.st-chat-table td {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 0.0625rem solid var(--st-line);
+  text-align: left;
+  vertical-align: top;
+}
+.st-warn {
+  color: var(--st-warn);
+  font-weight: 600;
+}
+.st-good {
+  color: var(--st-good);
+}
+.st-chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.st-chat-progress {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-chat-cost {
+  margin-top: 0.5rem !important;
+  font-size: 0.8rem;
+}
+.st-chat-typing {
+  margin: 0;
+}
+.st-chat-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border-top: 0.0625rem solid var(--st-line);
+}
+.st-chat-review {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.st-chat-form textarea {
+  resize: none;
+  padding: 0.45rem 0.6rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.5rem;
+  background: var(--st-paper);
+}
+.st-chat-form button[type="submit"] {
+  align-self: end;
+}
+.st-gate-change {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.st-gate-change textarea {
+  resize: vertical;
+  padding: 0.45rem 0.6rem;
+  border: 0.0625rem solid var(--st-line);
+  border-radius: 0.5rem;
+  background: var(--st-paper);
+}
+.st-gate-change textarea:focus-visible {
+  outline: 0.125rem solid var(--st-ink);
+  outline-offset: 0;
+}
+.st-gate .st-chat-where {
+  display: block;
+}
+.st-chat-steps {
+  margin-bottom: 0.35rem !important;
+  font-size: 0.8rem;
+}
+.st-msg ol,
+.st-msg ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+.st-msg p + ol,
+.st-msg p + ul,
+.st-msg ol + p,
+.st-msg ul + p {
+  margin-top: 0.4rem;
+}
+.st-msg code {
+  font-size: 0.85em;
+  padding: 0 0.2rem;
+  border-radius: 0.25rem;
+  background: var(--st-line);
+}
+.st-chat-where {
+  display: block;
+  font-size: 0.78rem;
+}
+
+/* ── Editorial look (2026-12-02): black and white, pill buttons, pastel blocks ── */
+body {
+  background: var(--st-paper);
+}
+.st-bar {
+  min-height: 3.5rem;
+  padding: 0.5rem 1.5rem;
+}
+.st-name {
+  font-weight: 540;
+  letter-spacing: -0.02em;
+}
+.st-main {
+  padding: 1.5rem;
+}
+.st-button,
+.st-layout,
+.st-layout-option,
+.st-version,
+.st-home {
+  border-radius: 3.125rem;
+}
+.st-button {
+  padding: 0.4rem 1.1rem 0.45rem;
+  font-weight: 480;
+}
+.st-button:not(.st-primary, .st-danger) {
+  border-color: var(--st-ink);
+}
+.st-primary,
+.st-primary:hover {
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+}
+.st-icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border-color: transparent;
+  --st-button-paper: var(--st-wash);
+}
+.st-icon-button:hover {
+  --st-button-paper: var(--st-line);
+}
+.st-icon-primary,
+.st-icon-primary:hover {
+  --st-button-paper: var(--st-accent);
+}
+.st-tip {
+  border-radius: 3.125rem;
+  padding: 0.25rem 0.65rem;
+}
+.st-meta,
+small,
+.st-table thead th,
+.st-chip,
+.st-version,
+.st-behind,
+.st-chat-cost,
+.st-chat-where {
+  font-weight: 320;
+}
+/* Mono labels: uppercase, open tracking */
+.st-eyebrow,
+.st-chip,
+.st-table thead th,
+.st-version,
+.st-chat-badge {
+  font-family: var(--st-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+.st-chip {
+  border-color: var(--st-ink);
+  color: var(--st-ink);
+}
+.st-chip-built {
+  background: var(--st-mint);
+  border-color: var(--st-mint);
+  color: black;
+}
+/* Cards, table, form, dialog, chat: 24px corners, hairline, no shadow */
+.st-card,
+.st-table,
+.st-form fieldset,
+.st-dialog,
+.st-chat {
+  border-radius: 1.5rem;
+  border-color: var(--st-line);
+}
+.st-card {
+  padding: 1.5rem;
+  gap: 0.5rem;
+}
+.st-card-head {
+  font-size: 1.15rem;
+  font-weight: 540;
+  letter-spacing: -0.015em;
+}
+.st-table :is(th, td) {
+  border-bottom-color: var(--st-line-soft);
+  padding: 0.75rem 1rem;
+}
+.st-table tbody th,
+.st-form legend {
+  font-weight: 540;
+}
+.st-form input:not([type="checkbox"], [type="radio"], [type="file"]),
+.st-form textarea,
+.st-form select,
+.st-chat-form textarea,
+.st-chat-model select {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+}
+.st-menu {
+  border-radius: 1rem;
+  padding: 0.4rem;
+}
+.st-menu-item {
+  border-radius: 0.6rem;
+}
+/* Library hero: one lime block */
+.st-hero {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 0.5rem 0 0;
+  color: var(--st-ink);
+}
+.st-hero .st-primary {
+  background: black;
+  border-color: black;
+  color: white;
+}
+.st-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+}
+.st-display {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 340;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 48rem) {
+  .st-hero {
+    padding: 0.25rem 0 0;
+  }
+}
+/* Chat */
+.st-chat {
+  box-shadow: 0 0.25rem 1rem color(srgb 0.000 0.000 0.000 / 0.059);
+}
+.st-chat-fab {
+  box-shadow: none;
+}
+.st-msg {
+  border-radius: 1.25rem;
+}
+.st-msg-you {
+  background: var(--st-lilac);
+  color: black;
+}
+.st-quote {
+  border-left-color: currentColor;
+}
+.st-chat-mock {
+  background: var(--st-cream);
+  color: black;
+}
+/* New prototype form: sections as cards, mono section labels, pill file button */
+.st-form {
+  gap: 1.25rem;
+}
+.st-form fieldset {
+  gap: 1rem;
+  padding: 1.5rem;
+}
+.st-form legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-family: var(--st-mono);
+  font-weight: 400;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.st-form legend + * {
+  clear: both;
+}
+.st-form label {
+  gap: 0.4rem;
+  font-weight: 480;
+}
+.st-form label small,
+.st-form .st-option {
+  font-weight: 330;
+}
+.st-form input,
+.st-form textarea,
+.st-form select {
+  font-weight: 330;
+}
+.st-form input:not([type="checkbox"], [type="radio"], [type="file"]):focus-visible,
+.st-form textarea:focus-visible,
+.st-form select:focus-visible {
+  outline: 0.125rem solid var(--st-ink);
+  outline-offset: 0;
+}
+.st-form input[type="checkbox"],
+.st-form input[type="radio"] {
+  accent-color: var(--st-ink);
+  width: 1rem;
+  height: 1rem;
+}
+.st-form input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.35rem 1rem 0.4rem;
+  border: 0.0625rem solid var(--st-ink);
+  border-radius: 3.125rem;
+  background: var(--st-paper);
+  color: var(--st-ink);
+  font: 480 0.9rem var(--st-sans);
+  cursor: pointer;
+}
+.st-form input[type="file"]::file-selector-button:hover {
+  background: var(--st-wash);
+}
+.st-form > .st-button {
+  padding: 0.55rem 1.4rem 0.6rem;
+}
+.st-form > .st-hero {
+  padding-top: 0;
+}
+/* Chat: mono header label, rounder input, pill controls */
+.st-chat-head {
+  padding: 0.75rem 1rem;
+}
+.st-chat-title {
+  font-weight: 540;
+}
+.st-chat-model select {
+  border-radius: 3.125rem;
+  padding: 0.35rem 0.75rem;
+}
+.st-chat-list {
+  padding: 1rem;
+}
+.st-chat-form {
+  padding: 0.75rem 1rem 1rem;
+}
+.st-chat-form textarea {
+  border-radius: 1rem;
+  padding: 0.6rem 0.85rem;
+}
+.st-chat-form textarea:focus-visible {
+  outline: 0.125rem solid var(--st-ink);
+  outline-offset: 0;
+}
+.st-chat-table th {
+  font-family: var(--st-mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* The legend no longer cuts the card's top border (all browsers): draw the border as a shadow */
+.st-form fieldset {
+  border: 0;
+  box-shadow: inset 0 0 0 0.0625rem var(--st-line);
+}
+/* Viewer: the file's toolbar and canvas run edge to edge, right under the studio bar */
+.st-main.st-main-viewer {
+  padding: 0;
+}
+/* Library: title and the Cards/Table switch on one line */
+.st-library {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.st-library > * {
+  grid-column: 1 / -1;
+}
+.st-library > .st-hero {
+  grid-column: 1;
+}
+.st-library > .st-layout {
+  grid-column: 2;
+  align-self: end;
+}
+/* Cards and rows open the prototype on click: soft fill and a lilac outline on hover */
+.st-openable {
+  cursor: pointer;
+  transition:
+    background-color 120ms linear,
+    box-shadow 120ms linear;
+}
+.st-card.st-openable:hover {
+  background: var(--st-wash);
+  box-shadow: 0 0 0 0.125rem var(--st-lilac);
+}
+.st-table tr.st-openable:hover > * {
+  background: var(--st-wash);
+}
+.st-table tr.st-openable:hover > :first-child {
+  box-shadow: inset 0.1875rem 0 0 var(--st-lilac);
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-openable {
+    transition: none;
+  }
+}
+
+/* Intake form: the fold with the less common answers */
+.st-more > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.25rem 0;
+}
+.st-more[open] > summary {
+  margin-bottom: 0.75rem;
+}
