@@ -199,6 +199,6 @@ The plugin checks a design system component in Figma before it is built. It find
 | Main source folders | `src/code.ts` (entry), `src/core/` (analysis, tokens, accessibility, platform reviews, states, adoption, hand-off pictures), `src/fixes/` (token, naming, code syntax), `src/ui/message-handler.ts`, `ui-enhanced.html` (panel) |
 | Tests | `tests/` (`npm test`) |
 | Ruby DS design and plans | On branch `ruby-ds`: `docs/superpowers/specs/2026-12-08-ruby-ds-plugin-design.md`, `docs/superpowers/plans/2026-12-08-bridge-2.5.1-update.md`, `docs/superpowers/plans/2026-12-09-ruby-ds-plugin.md`. Progress ledger: kept locally (not in git). |
-| Local bridge (plugin and server) | Repository `figma-desktop-bridge-local` (GitHub), branch `ruby-ds/server` (not pushed on 16 December 2026; a built copy of the bridge is in `rubylint3/vendor/bridge`). Patch and verify scripts in `scripts/local-patches/`; Ruby DS tools in `scripts/local-patches/files/rubyds-tools.js`. |
+| Local bridge (plugin and server) | Repository `figma-desktop-bridge-local` (GitHub), branch `ruby-ds/server` (on GitHub since 16 December 2026; a built copy of the bridge is also in `rubylint3/vendor/bridge`). Patch and verify scripts in `scripts/local-patches/`; Ruby DS tools in `scripts/local-patches/files/rubyds-tools.js`. |
 | Feature description of RubyLint 2.11.4 | `rubylint-plugin-specification.md` in the PoC workspace folder |
 | Claude side (skill) | `ds-pipeline-poc/.claude/skills/ruby-ship/` (see `ship-component-requirements.md`) |
