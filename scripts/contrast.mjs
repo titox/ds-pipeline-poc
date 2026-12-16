@@ -17,7 +17,8 @@ const theme = fs.readFileSync(path.join(root, "src/theme.css"), "utf8");
 
 // --- Read the tokens of each mode ------------------------------------------------
 
-// The dark values sit inside one @media (prefers-color-scheme: dark) block; everything else is light.
+// The dark values sit inside one @media (prefers-color-scheme: dark) block (and again under
+// :root[data-theme="dark"]); everything else is light.
 function splitModes(css) {
   const start = css.indexOf("@media (prefers-color-scheme: dark)");
   if (start === -1) return { light: css, dark: "" };
@@ -30,7 +31,9 @@ function splitModes(css) {
       break;
     }
   }
-  return { light: css.slice(0, start) + css.slice(end + 1), dark: css.slice(start, end + 1) };
+  // The :root[data-theme="dark"] block repeats the dark values for a page that chooses dark: not light
+  const light = (css.slice(0, start) + css.slice(end + 1)).replace(/:root\[data-theme="dark"\]\s*\{[^}]*\}/g, "");
+  return { light, dark: css.slice(start, end + 1) };
 }
 const declarations = (css) =>
   new Map([...css.matchAll(/(--sds-[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));

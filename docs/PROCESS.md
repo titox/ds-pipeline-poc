@@ -170,6 +170,59 @@ Done so far:
 
 Still to do for the pilot: re-run RubyLint (manual, in Figma) to regenerate the handoff text, then update Code Connect and Storybook.
 
+## Everyday scenarios: what the design team does
+
+The design team owns this process. In every scenario the designer does three things only: says in the Claude session what changed, reads the preview, and says in their own words that it is right. Claude does the technical work (exports, code, page files, publishing). Nothing is written to Supernova or Docusaurus before the designer has seen the preview of exactly that version. The sections after this one hold the technical detail.
+
+| # | Scenario | Starts when | Designer does | Claude does | The run stops at |
+|---|---|---|---|---|---|
+| 1 | Add a new component | A new component exists in Figma | Sends the Figma link and the RubyLint exports | The full ship run (see "a component is created or updated") | Questions where code and Figma disagree; the preview |
+| 2 | Update an existing component | See 2a, 2b, 2c | See below | See below | See below |
+| 3 | Change a token value | A variable changes in Figma | Changes the variable, says so in the chat, reads one preview, runs the Supernova plugin | Re-exports tokens, regenerates, checks only the affected components, publishes Docusaurus | Contrast failures; any component that now looks wrong |
+| 4 | Change documentation | A text needs rewording, sections merge, or a page with no component is added | Edits the text in the preview, or describes the change in words | Applies it to the neutral source, publishes both sites | The preview |
+
+### Scenario 2: update an existing component
+
+| Trigger | Designer does | Claude does | The run stops at |
+|---|---|---|---|
+| **2a. Figma changed** | Says "update X" and sends the new RubyLint export | Compares the old and new contract, rebuilds only what differs, re-runs checks and the rubric, updates the documentation source, adds a changelog line | Questions where code and Figma disagree; the preview |
+| **2b. Code or bug fix only** (Figma unchanged) | Describes the problem | Fixes code and stories, re-runs the checks. No new export. Documentation is untouched unless behaviour changed | Nothing, unless behaviour changes (then the preview) |
+| **2c. Documentation only** | Goes to scenario 4 | | |
+
+Rule: if the contract in the repository is older than Figma, the run asks for a new export first. A stale contract makes every later check compare against the wrong design.
+
+### Scenario 3: change a token value (example: focus ring red to blue)
+
+Figma variables are the source. Our own token script feeds the code and the Docusaurus Tokens tab from one export. The Supernova plugin feeds Supernova. The two paths are separate, so the process checks that they agree.
+
+1. **Designer** changes the variable in Figma (Light and Dark) and tells Claude in the session: "tokens changed, the focus ring is now blue".
+2. **Claude** re-exports the variables through the Figma bridge. This regenerates `src/theme.css` and the Docusaurus Tokens data together, then runs the contrast check.
+3. **Claude** lists the components that use the token (Figma gives the full list; the code does not) and re-checks only those, in light and dark.
+4. **Claude** finds every document that prints the old value or names the old colour, and corrects them. A sentence such as "focus and error are both red" is deleted, not reworded.
+5. **Designer** reads one HTML preview, opened in the browser pane like the documentation previews: old and new values, the affected components, contrast results, the corrected documents. Says in the session that it is right.
+6. **Designer** runs the Supernova Variables Sync plugin in Figma. This is the one manual step.
+7. **Claude** publishes Docusaurus, compares a few values on Supernova against the export, and adds the "latest updates" row and a changelog line on each affected page.
+
+Open question, settled in the first real token run: does the Supernova plugin update only the token store, or also page text? After that run, Claude compares Supernova's pages and tokens with the export and records the answer here. Until then Claude assumes tokens only and updates the Overview text separately.
+
+Two risks and their guards:
+- Step 6 is easy to forget. The preview in step 5 ends with "Supernova plugin still to run", and the run is not closed until the designer confirms it.
+- The plugin reads Figma directly while Docusaurus reads our export, so the sites can differ. Step 7 compares values to catch that.
+
+### Scenario 4: change documentation
+
+The neutral page source in `docs/pages/` is the truth. Supernova and Docusaurus are both published from it, so they always hold the same data. The designer never edits MDX or pushes to GitHub.
+
+| Change | Designer does | Claude does |
+|---|---|---|
+| **Reword a description or fix a sentence** | Opens the editable preview, clicks the text, "Save edits" | Applies the edits to the source, shows the list of changes, publishes both sites |
+| **Merge or reorder sections** (for example Overview and Components) | Describes the change in words | Restructures the source, shows a before and after preview of the page, waits, then publishes both sites and re-checks links and block layout |
+| **Add a static page** (foundations, accessibility, design principles) | Says what the page should cover, and for whom | Drafts it from the template, shows the preview, waits, then publishes both sites |
+
+After any of these, Claude updates the "latest updates" row on the Overview page and adds a changelog line where a component page changed.
+
+**To do before static pages work.** Today "Overview and Tokens" is a hand-written file (`docs-site/docs/components/index.mdx`) that the page build never touches, and only its Tokens tab is generated. So its text and its "latest updates" row depend on Claude remembering, and Supernova holds a separate copy. Static pages need the same path as component pages: a neutral source in `docs/pages/`, a template, the preview, and generated blocks (status board, tokens) embedded in them. The build script has to learn to read them. Estimate: half a day. Decision on 3 December 2026: left as a documented to-do, because the PoC scope is a few more components and then the Docusaurus test. Until then, static pages are edited by Claude by hand in both places, with the same preview rule.
+
 ## Workflow: a component is created or updated in Figma
 
 Repeat this for every new or changed component. Names in `<>` are placeholders.

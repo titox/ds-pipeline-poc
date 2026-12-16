@@ -11,7 +11,17 @@ const preview: Preview = {
     options: {
       // Plugins goes last in the sidebar; everything else keeps its order.
       storySort: {
-        order: ["SDS", "*", "Plugins"],
+        order: [
+          "SDS",
+          "*",
+          "Plugins",
+          [
+            "Figma Desktop Bridge",
+            ["Overview", "Set up and run", "In our workflow", "Tools", "Security"],
+            "RubyLint",
+            ["Overview", "Set up and run", "In our workflow", "How the code works", "Security"],
+          ],
+        ],
       },
     },
   },
