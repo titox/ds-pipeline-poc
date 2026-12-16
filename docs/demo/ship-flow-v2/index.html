@@ -190,13 +190,14 @@ body { font-family: var(--ui); }
 .files li { font-family: var(--mono); font-size: 14px; color: #44546F; }
 
 /* ---------- Overlay: captions, spaces indicator, pointer ---------- */
-.dock { position: absolute; z-index: 6; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.dock { position: absolute; z-index: 6; bottom: 22px; right: 40px; display: flex; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .dock div { font-family: var(--corp); display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; color: rgba(255,255,255,.75); font-size: 15px; font-weight: 500; transition: background .5s, color .5s; }
-.dock div.on { background: var(--red); color: #fff; }
-.dock svg { width: 20px; height: 20px; }
-.caption { font-family: var(--corp); position: absolute; z-index: 6; left: 60px; bottom: 24px; max-width: 580px; color: #fff; font-size: 24px; line-height: 1.25; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); transition: opacity .35s; }
-.caption small { display: table; font-size: 14px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; text-shadow: none; }
-.clock { font-family: var(--corp); position: absolute; z-index: 6; right: 60px; bottom: 34px; color: rgba(255,255,255,.85); font-size: 16px; font-variant-numeric: tabular-nums; }
+.dock div.on { background: #fff; color: #1d1d1f; box-shadow: inset 0 -3px 0 var(--red); }
+.dock svg, .dock img { width: 22px; height: 22px; object-fit: contain; }
+.caption { font-family: var(--corp); position: absolute; z-index: 6; left: 60px; bottom: 22px; max-width: 980px; color: #fff; font-size: 24px; line-height: 1.25; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); transition: opacity .35s; }
+.cap-top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.caption small { font-size: 14px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 4px; text-shadow: none; }
+.cap-time { font-size: 15px; font-weight: 400; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; text-shadow: none; }
 #ptr { position: absolute; z-index: 20; left: 0; top: 0; width: 34px; height: 34px; pointer-events: none; transform: translate(960px, 600px); transition: transform 700ms cubic-bezier(.45,0,.2,1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
 #ptr .ripple { position: absolute; left: -16px; top: -16px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--red); opacity: 0; }
 #ptr.click .ripple { animation: rip .5s ease-out; }
@@ -209,6 +210,35 @@ body { font-family: var(--ui); }
 .title-card .flow span { padding: 14px 26px 14px 0; margin-right: 26px; border-top: 3px solid #fff; min-width: 170px; }
 .title-card.off { opacity: 0; pointer-events: none; }
 .hint { position: absolute; z-index: 31; right: 16px; top: 40px; color: rgba(255,255,255,.5); font-size: 13px; }
+
+/* Section dock: hidden presenter control on the right edge (D, arrows, 1-9, mouse at the edge) */
+body.ff #stage *, body.ff #stage { transition: none !important; animation: none !important; }
+body.dock-open #stage { cursor: default; }
+.sd-edge { position: fixed; z-index: 99; right: 0; top: 0; bottom: 0; width: 10px; }
+.sdock { --w: 112px; position: fixed; z-index: 100; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding: 11px; border-radius: 22px;
+  visibility: hidden; font-family: var(--ui); }
+.sdock.open, .sdock.closing { visibility: visible; }
+/* Opening: the thumbnails slide in from the right edge one after another; closing reverses it */
+.sdock .sd-item { opacity: 0; transform: translateX(150px); }
+.sdock.open .sd-item { animation: sd-in .42s cubic-bezier(.2,.85,.25,1) forwards; animation-delay: calc(var(--k) * 28ms); }
+.sdock.closing .sd-item { animation: sd-out .26s cubic-bezier(.6,0,.85,.25) forwards; animation-delay: calc((8 - var(--k)) * 16ms); }
+@keyframes sd-in { from { opacity: 0; transform: translateX(150px); } to { opacity: 1; transform: none; } }
+@keyframes sd-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(150px); } }
+.sd-item { position: relative; display: block; width: var(--w); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 9px; cursor: pointer; background: #2a2a2e center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 6px 18px rgba(0,0,0,.5); transition: width .12s ease-out; }
+.sd-item:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.sd-label { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 14px 8px 5px; font: 600 13px/1 var(--ui); white-space: nowrap; color: #fff; text-align: left; border-radius: 0 0 9px 9px; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+.sd-label b { min-width: 16px; height: 16px; border-radius: 8px; font-size: 10px; line-height: 16px; text-align: center; background: var(--red); }
+.sd-item.now { box-shadow: 0 0 0 2px var(--red), 0 4px 14px rgba(0,0,0,.4); }
+.sd-item.now::after { content: ''; position: absolute; right: -8px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #fff; }
+.sd-tip { position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 8px; font-size: 14px; color: #fff; background: rgba(30,30,34,.85); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.sd-item:hover .sd-tip, .sd-item:focus-visible .sd-tip { opacity: 1; }
+/* Veil while the run fast-forwards to the chosen section */
+.ff-veil { position: absolute; z-index: 60; inset: 0; display: grid; place-content: center; gap: 22px; text-align: center; color: #fff; font: 600 34px var(--corp); background: #141416; opacity: 0; pointer-events: none; transition: opacity .5s; }
+.ff-veil.on { opacity: 1; transition: none; }
+.ff-veil i { display: block; width: 420px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+.ff-veil i b { display: block; height: 100%; width: 0; background: var(--red); transition: width .3s; }
 
 /* Real Ruby DS panel (plugin/panel.html) in a Figma plugin window */
 .pwin { position: absolute; right: 22px; top: 18px; bottom: 18px; width: 470px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 44px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.1); display: grid; grid-template-rows: 38px 1fr; }
@@ -246,6 +276,10 @@ body { font-family: var(--ui); }
 .phase-card .steps-row span { padding-top: 12px; border-top: 3px solid rgba(255,255,255,.45); min-width: 190px; opacity: .7; }
 .phase-card .steps-row span.on { border-top-color: #fff; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #strip, #ptr, .page.scroll iframe { transition-duration: 1ms; } }
+.preload-wrap { position: absolute; left: 160px; bottom: 90px; display: flex; align-items: center; gap: 16px; font-size: 18px; opacity: .85; transition: opacity .6s; }
+.preload-wrap.done { opacity: 0; }
+.preload-track { width: 220px; height: 3px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
+.preload-track i { display: block; height: 100%; width: 0; background: #fff; transition: width .4s; }
 </style>
 </head>
 <body>
@@ -318,9 +352,9 @@ body { font-family: var(--ui); }
         <div class="br-bar"><span>←</span><span>→</span><span>↻</span><div class="url"><span class="lock">ⓘ</span><span id="br-url"></span></div></div>
       </div>
       <div class="br-body">
-        <div class="page" id="p-sb"><iframe id="f-sb" title="Storybook Tag story"></iframe></div>
-        <div class="page" id="p-sb2"><iframe id="f-sb2" title="Storybook Tag states story"></iframe></div>
-        <div class="page scroll" id="p-docs"><iframe id="f-docs" title="Tag documentation, local preview" scrolling="no"></iframe></div>
+        <div class="page" id="p-sb"><iframe id="f-sb" title="Storybook Tag Component story"></iframe></div>
+        <div class="page" id="p-sb2"><iframe id="f-sb2" title="Storybook Tag Component states story"></iframe></div>
+        <div class="page scroll" id="p-docs"><iframe id="f-docs" title="Tag Component documentation, local preview" scrolling="no"></iframe></div>
         <div class="page" id="p-pr"><div class="bb">
           <div class="bb-top"><span class="logo">⛁ Bitbucket</span><span>Your work</span><span>Repositories</span><span>Projects</span><span>Pull requests</span></div>
           <div class="bb-main">
@@ -328,18 +362,19 @@ body { font-family: var(--ui); }
             <div class="bb-content" id="bb-content"></div>
           </div>
         </div></div>
-        <div class="page scroll" id="p-live"><iframe id="f-live" title="Tag documentation, published" scrolling="no"></iframe></div>
+        <div class="page scroll" id="p-live"><iframe id="f-live" title="Tag Component documentation, published" scrolling="no"></iframe></div>
       </div>
     </div></section>
   </div>
 
   <div class="caption" id="caption"></div>
   <div class="dock" id="dock">
-    <div data-s="0"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="8" cy="19" r="3"/></svg>Figma + Ruby DS</div>
-    <div data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Claude Code</div>
-    <div data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Browser</div>
+    <div data-s="0"><svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>Figma + Ruby DS</div>
+    <div data-s="1"><svg viewBox="0 0 24 24"><path fill="#D97757" d="M3 4h18v12H3zM7 8v2h2V8zM15 8v2h2V8zM1 10h2v2H1zM21 10h2v2h-2zM5 16h2v4H5zM9 16h2v4H9zM13 16h2v4h-2zM17 16h2v4h-2z"/></svg>Claude Code</div>
+    <div data-s="sb"><img src="logos/storybook.png" alt="">Storybook</div>
+    <div data-s="bb"><img src="logos/bitbucket.png" alt="">Bitbucket</div>
+    <div data-s="docs"><img src="logos/docusaurus.png" alt="">Docusaurus</div>
   </div>
-  <div class="clock" id="clock"></div>
 
   <div id="ptr"><span class="ripple"></span><svg viewBox="0 0 34 34" width="34" height="34"><path d="M4 2 L4 27 L11 20.5 L15.5 31 L20 29 L15.6 18.8 L25 18.8 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
 
@@ -348,10 +383,12 @@ body { font-family: var(--ui); }
   <div class="title-card" id="title">
     <div class="kicker" id="kicker">Design system pipeline · Ruby DS</div>
     <h1>From Figma to published docs</h1>
-    <p>The Tag component, through the ship-component flow</p>
+    <p>The Tag Component, through the ship-component flow</p>
     <div class="flow"><span>Figma</span><span>Ruby DS</span><span>Claude Code</span><span>Storybook</span><span>Bitbucket</span><span>Docusaurus</span></div>
+    <div class="preload-wrap" id="preload-wrap"><div class="preload-track"><i id="preload-bar"></i></div><span id="preload">Loading…</span></div>
   </div>
-  <div class="hint" id="hint">space pause · R restart</div>
+  <div class="hint" id="hint">space pause · R restart · D sections</div>
+  <div class="ff-veil" id="ff-veil"><span id="ff-text">Going to the section…</span><i><b id="ff-bar"></b></i></div>
 </div>
 </div>
 <script src="flow.js"></script>

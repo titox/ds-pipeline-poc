@@ -36,7 +36,7 @@ Code Connect, with Supernova as source of truth. Based on figma/sds (remote: `up
   `npm run rubylint` unless asked.
 
 - Demo flow: Figma → RubyLint (Figma docs, JSON contract, Jira spec) → code from spec →
-  CI (contract check, token lint, tests) → Storybook → Supernova. Recorded video, not live.
+  CI (contract check, token lint, tests) → Storybook → Supernova. Live demo to stakeholders, not a recording.
 - Contract check: `npm run check:contracts` (scripts/contract-check.mjs, runs in CI) compares the
   RubyLint JSON to Code Connect, component props and theme.css tokens.
 - Supernova position in the flow: undecided, don't assume.

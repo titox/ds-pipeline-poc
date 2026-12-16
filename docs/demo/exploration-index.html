@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4 · Explorations · What we built</title>
+<style>
+  :root { --red:#d71a28; --ink:#222; --mute:#555; --line:#dcdcdc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eee; font-family:"Fira Sans","Helvetica Neue",Arial,sans-serif; color:var(--ink); }
+  .slide { width:1920px; height:1080px; margin:0 auto; background:#fff; padding:40px 64px; position:relative; zoom:var(--z,1); }
+  header { display:flex; justify-content:space-between; align-items:center; height:80px; border-bottom:2px solid var(--line); }
+  .logo { width:140px; height:56px; border:2px dashed var(--line); display:grid; place-items:center; color:var(--mute); font-size:14px; }
+  .kicker { font-size:22px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+  h2 { margin:28px 0 24px; font-size:24px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+  .head, .row { display:grid; grid-template-columns:230px 330px 800px 1fr; align-items:center; column-gap:24px; }
+  .head { background:#222; color:#fff; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:19px; height:48px; padding:0 16px 0 0; }
+  .head span:nth-child(3){ grid-column:3; } .head span:nth-child(4){ grid-column:4; }
+  .row { min-height:134px; border-bottom:1px solid var(--line); padding:8px 16px 8px 16px; }
+  .thumb { width:210px; height:110px; border:1px solid #bbb; background:#f4f4f4 center/cover no-repeat; display:grid; place-items:center; color:#999; font-size:13px; }
+  .name { font-size:30px; font-weight:600; }
+  .what { font-size:22px; line-height:1.4; color:var(--mute); }
+  .what a { display:block; margin-top:4px; color:var(--red); font-weight:600; text-decoration:underline; }
+  .stand { font-size:23px; font-weight:600; color:var(--red); }
+  .gov { margin-top:8px; border:2px dashed var(--red); background:#fff7f7; }
+  .gov .row { border:0; min-height:150px; }
+  .fill { outline:none; min-height:1.4em; }
+  .fill:empty::before { content:attr(data-hint); color:#b88; font-style:italic; font-weight:400; }
+  .tag { position:absolute; right:64px; bottom:24px; font-size:15px; color:#aaa; }
+  @media print { body{background:#fff} .tag{display:none} }
+</style>
+</head>
+<body>
+<div class="slide" id="s">
+  <header>
+    <div class="logo">logo</div>
+    <div class="kicker">Design system · Agentic infrastructure</div>
+  </header>
+  <h2>4 · Explorations · What we built</h2>
+
+  <div class="head"><span></span><span></span><span>What it does</span><span>Where it stands</span></div>
+
+  <div class="row">
+    <div class="thumb" style="background-image:url(ship-flow-v3/thumbs/proto.jpg)">Prototype</div>
+    <div class="name">Prototyping tool</div>
+    <div class="what">Paste in a requirements document and get a clickable prototype, made only with Ruby parts.<a href="ship-flow-v3/index.html">Link to Prototyping tool ↗</a></div>
+    <div class="stand">3 prototypes, 0 parts from outside</div>
+  </div>
+
+  <div class="row">
+    <div class="thumb" style="background-image:url(ship-flow-v3/thumbs/audit.jpg)">Ruby DS</div>
+    <div class="name">Ruby DS</div>
+    <div class="what">One Figma plugin. With AI, it audits a component, fixes it and gets it ready for code.<a href="#">Link to Ruby DS ↗</a></div>
+    <div class="stand">6 actions to audit a component</div>
+  </div>
+
+  <div class="row">
+    <div class="thumb">Skills</div>
+    <div class="name">Claude Skills</div>
+    <div class="what">Our own skills take a Figma link to checked code and docs. A person approves each step.<a href="#">Link to Claude Skills ↗</a></div>
+    <div class="stand">About 35 minutes per component</div>
+  </div>
+
+  <div class="row">
+    <div class="thumb">Storybook</div>
+    <div class="name">Storybook</div>
+    <div class="what">Every component, built and tested in code, and compared against Figma.<a href="#">Link to Storybook ↗</a></div>
+    <div class="stand">10 components pass the rubric test</div>
+  </div>
+
+  <div class="row">
+    <div class="thumb" style="background-image:url(ship-flow-v3/thumbs/docs.jpg)">Docs site</div>
+    <div class="name">Documentation site</div>
+    <div class="what">Docusaurus. It publishes on merge, has its own search and tracks every change.<a href="#">Link to Documentation site ↗</a></div>
+    <div class="stand">11 pages, live</div>
+  </div>
+
+  <div class="gov">
+    <div class="row">
+      <div class="thumb" style="border-style:dashed;border-color:var(--red)">to fill in</div>
+      <div class="name">Governance model</div>
+      <div class="what fill" contenteditable data-hint="What it does (colleague to fill in). Click to type."></div>
+      <div class="stand fill" contenteditable data-hint="Where it stands"></div>
+    </div>
+  </div>
+  <div class="tag">Governance row: to be completed by a colleague</div>
+</div>
+<script>
+  // scale the 1920x1080 slide to fit the window
+  const fit = () => document.getElementById('s').style.setProperty('--z', Math.min(1, innerWidth / 1920));
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -7,7 +7,8 @@
 // URL options:  ?cut=full | standard | short   (about 10, 7 and 4 minutes)
 //               ?cover=a | b | c | d | e        (cover proposals)
 //               ?speed=4                         (faster, for checking)
-// Keys: space pause / resume, R restart.
+//               ?from=audit                      (start at a section: cover start audit build check docs pr merge end)
+// Keys: space pause / resume, R restart, D sections dock, left / right previous / next section, 1-9 jump.
 {
   const $ = s => document.querySelector(s);
   const stage = $('#stage'), strip = $('#strip'), ptr = $('#ptr'), P = $('#panel');
@@ -25,16 +26,16 @@
 
   // ---------- covers (copy written to the humanizar-texto rules: British English, short, plain) ----------
   const COVERS = {
-    a: { k: 'Proof of concept · design system pipeline', h: 'A component used to take a quarter. Tag took a morning.', p: 'Figma, Ruby DS and Claude Code, start to finish, with nothing copied or pasted.',
-         ek: 'The real Tag run', eh: 'A quarter became a morning', ep: '12 decisions in Ruby DS, a review passed first time and about 48 minutes of work.' },
+    a: { k: 'Proof of concept · design system pipeline', h: 'A component used to take a quarter. The Tag Component took a morning.', p: 'Figma, Ruby DS and Claude Code, start to finish, with nothing copied or pasted.',
+         ek: 'The real Tag Component run', eh: 'A quarter became a morning', ep: '12 decisions in Ruby DS, a review passed first time and about 48 minutes of work.' },
     b: { k: 'Proof of concept · December 2026', h: 'From quarters to days', p: 'How one component gets from the Figma file to published docs with Ruby DS and Claude Code.',
-         ek: 'The real Tag run', eh: 'From quarters to days', ep: 'Tag took about 48 minutes of work. The designer answered 12 questions and never left Figma.' },
-    c: { k: 'Proof of concept', h: 'Tag, from Figma to live docs in 48 minutes', p: 'The designer answers the questions. Claude does the rest, on the designer\'s own computer.',
-         ek: 'The real Tag run', eh: '48 minutes, one pull request', ep: 'Code, stories, Code Connect, a passed review and a page on the docs site.' },
-    d: { k: 'Proof of concept · design system pipeline', h: 'What if a new component shipped in days?', p: 'We tried it with Tag. This is the whole run, from the Figma file to the docs site.',
-         ek: 'The real Tag run', eh: 'It shipped in an afternoon', ep: 'About 48 minutes of work, 12 answers in Ruby DS and a review passed in round one.' },
-    e: { k: 'Proof of concept', h: 'The designer stays in Figma. Claude writes the code.', p: 'Tag, from the Figma file to code, Storybook and the docs site, in one run.',
-         ek: 'The real Tag run', eh: 'Nothing copied, nothing pasted', ep: 'The designer made 12 decisions in Ruby DS. Claude did the rest in about 48 minutes of work.' },
+         ek: 'The real Tag Component run', eh: 'From quarters to days', ep: 'The Tag Component took about 48 minutes of work. The designer answered 12 questions and never left Figma.' },
+    c: { k: 'Proof of concept', h: 'The Tag Component, from Figma to live docs in 48 minutes', p: 'The designer answers the questions. Claude does the rest, on the designer\'s own computer.',
+         ek: 'The real Tag Component run', eh: '48 minutes, one pull request', ep: 'Code, stories, Code Connect, a passed review and a page on the docs site.' },
+    d: { k: 'Proof of concept · design system pipeline', h: 'What if a new component shipped in days?', p: 'We tried it with the Tag Component. This is the whole run, from the Figma file to the docs site.',
+         ek: 'The real Tag Component run', eh: 'It shipped in an afternoon', ep: 'About 48 minutes of work, 12 answers in Ruby DS and a review passed in round one.' },
+    e: { k: 'Proof of concept', h: 'The designer stays in Figma. Claude writes the code.', p: 'The Tag Component, from the Figma file to code, Storybook and the docs site, in one run.',
+         ek: 'The real Tag Component run', eh: 'Nothing copied, nothing pasted', ep: 'The designer made 12 decisions in Ruby DS. Claude did the rest in about 48 minutes of work.' },
   };
   const COVER = COVERS[Q.get('cover')] || COVERS.b;
   $('#kicker').textContent = COVER.k; $('#title h1').textContent = COVER.h; $('#title p').textContent = COVER.p;
@@ -43,14 +44,84 @@
   const fit = () => { scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${scale})`; };
   addEventListener('resize', fit); fit();
   // Real elapsed time, paused while space is held off
-  const sleep = ms => new Promise(res => {
+  const sleep = ms => ff ? new Promise(res => setTimeout(res, ms >= 400 ? 40 : 0)) : new Promise(res => {
     let left = ms * PACE / SPEED, last = performance.now();
     const step = () => { const now = performance.now(); if (!paused) left -= now - last; last = now; if (left <= 0) res(); else setTimeout(step, Math.min(left, 100)); };
     setTimeout(step, Math.min(left, 100));
   });
-  addEventListener('keydown', e => {
-    if (e.code === 'Space') { e.preventDefault(); paused = !paused; $('#hint').textContent = paused ? 'paused · space to resume' : 'space pause · R restart'; }
+  // Keys work even when focus sits inside the plugin panel (same origin), e.g. after it typed an answer
+  const onKeys = f => { addEventListener('keydown', f); const hook = () => { try { P.contentWindow.addEventListener('keydown', f); } catch (e) {} }; P.addEventListener('load', hook); hook(); };
+  onKeys(e => {
+    if (e.code === 'Space') { e.preventDefault(); paused = !paused; $('#hint').textContent = paused ? 'paused · space to resume' : 'space pause · R restart · D sections'; }
     if (e.key === 'r' || e.key === 'R') location.reload();
+  });
+
+  // ---------- sections: a hidden dock to jump back or forward during a live demo ----------
+  // D or the mouse at the right edge opens it; arrows go to the previous or next section; 1-9 jump.
+  // A jump reloads the page with ?from=<id> and replays the run silently at top speed behind a veil,
+  // so the chat, the panel and the phase list are exactly as they would be at that point.
+  // [id, full name for the tooltip and the veil, short label written on the thumbnail]
+  const SECTIONS = [['cover', 'Cover', 'Cover'], ['start', 'Start', 'Start'], ['audit', 'Phase 1 · Audit', 'Audit'], ['build', 'Phase 2 · Build', 'Build'], ['check', 'Phase 3 · Check', 'Check'],
+    ['docs', 'Phase 4 · Documentation', 'Docs'], ['pr', 'Phase 5 · Records and pull request', 'PR'], ['merge', 'Phase 6 · After the merge', 'Merge'], ['end', 'End', 'End']];
+  const FROM = Math.max(0, SECTIONS.findIndex(x => x[0] === Q.get('from')));
+  let ff = FROM > 0, cur = 0;
+  if (ff) { document.body.classList.add('ff'); $('#ff-text').textContent = `Going to ${SECTIONS[FROM][1]}…`; $('#ff-veil').classList.add('on'); }
+  function jump(i) {
+    if (i < 0 || i >= SECTIONS.length) return;
+    const u = new URL(location.href);
+    if (i === 0) u.searchParams.delete('from'); else u.searchParams.set('from', SECTIONS[i][0]);
+    location.href = u.href;
+  }
+  async function mark(id) {
+    cur = SECTIONS.findIndex(x => x[0] === id);
+    window.__section = id;
+    document.querySelectorAll('.sd-item').forEach((b, k) => b.classList.toggle('now', k === cur));
+    if (!ff) return;
+    $('#ff-bar').style.width = (100 * cur / FROM) + '%';
+    if (cur < FROM) return;
+    ff = false;
+    await new Promise(r => setTimeout(r, 250));
+    document.body.classList.remove('ff');
+    P.contentWindow.postMessage({ demoMute: space !== 0 }, '*');
+    $('#ff-veil').classList.remove('on');
+  }
+  const dock = document.createElement('nav'), edge = document.createElement('div');
+  dock.className = 'sdock'; dock.setAttribute('aria-label', 'Sections'); edge.className = 'sd-edge';
+  dock.innerHTML = SECTIONS.map(([id, name, short], k) => `<button class="sd-item" style="--k:${k};background-image:url(thumbs/${id}.jpg)" aria-label="${name}"><span class="sd-label"><b>${k + 1}</b>${short}</span><span class="sd-tip">${name}</span></button>`).join('');
+  document.body.append(edge, dock);
+  const items = [...dock.children];
+  items.forEach((b, k) => b.addEventListener('click', () => jump(k)));
+  let open = false, pinned = false, closeT = 0, wasPaused = false;
+  const sizeDock = () => dock.style.setProperty('--w', Math.round(Math.min(136, (innerHeight * .7 - 9 * 9) / 9 * 16 / 9)) + 'px');
+  addEventListener('resize', sizeDock); sizeDock();
+  function showDock(on, byKey) {
+    clearTimeout(closeT);
+    if (on === open) { if (on && byKey) pinned = true; return; }
+    open = on; pinned = on && !!byKey;
+    document.body.classList.toggle('dock-open', on);
+    // The run holds while the dock is open and carries on when it closes (unless it was already paused)
+    if (on) { wasPaused = paused; paused = true; } else paused = wasPaused;
+    $('#hint').textContent = paused ? (on ? 'paused · sections open' : 'paused · space to resume') : 'space pause · R restart · D sections';
+    dock.classList.remove('open', 'closing'); void dock.offsetWidth;
+    dock.classList.add(on ? 'open' : 'closing');
+    if (!on) { items.forEach(b => { b.style.width = ''; }); closeT = setTimeout(() => dock.classList.remove('closing'), 420); }
+  }
+  edge.addEventListener('mouseenter', () => showDock(true));
+  edge.addEventListener('mouseleave', () => { if (!pinned) closeT = setTimeout(() => showDock(false), 450); });
+  dock.addEventListener('mouseenter', () => { clearTimeout(closeT); pinned = false; });
+  dock.addEventListener('mouseleave', () => { items.forEach(b => { b.style.width = ''; }); if (!pinned) closeT = setTimeout(() => showDock(false), 450); });
+  // Gentle magnify: the thumbnail under the pointer grows a little, its neighbours barely
+  dock.addEventListener('mousemove', e => {
+    const w = parseFloat(dock.style.getPropertyValue('--w'));
+    items.forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(e.clientY - (r.top + r.height / 2)) / (w * .56 + 9); b.style.width = Math.round(w * (1 + .22 * Math.max(0, 1 - d * d / 2.2))) + 'px'; });
+  });
+  onKeys(e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'd' || e.key === 'D') showDock(!open, true);
+    else if (e.key === 'Escape') showDock(false);
+    else if (e.key === 'ArrowLeft') jump(cur - 1);
+    else if (e.key === 'ArrowRight') jump(cur + 1);
+    else if (/^[1-9]$/.test(e.key) && Number(e.key) <= SECTIONS.length) jump(Number(e.key) - 1);
   });
   // L(n): this step plays in cuts of level n and above (1 short, 2 standard, 3 full)
   const L = n => CUT >= n;
@@ -58,19 +129,25 @@
   // ---------- overlay ----------
   const NAMES = ['Figma', 'Claude Code', 'Google Chrome'];
   let space = -1;
-  async function go(i) {
+  // The bottom bar names the scene: Figma + Ruby DS, Claude Code, or the tool open in the browser
+  const light = key => document.querySelectorAll('#dock div').forEach(d => d.classList.toggle('on', d.dataset.s === String(key)));
+  async function go(i, key) {
+    if (i === 2 && key) light(key);
     if (i === space) return;
     space = i;
     strip.style.transform = `translateX(${-1920 * i}px)`;
     $('#app-name').textContent = NAMES[i];
-    document.querySelectorAll('#dock div').forEach(d => d.classList.toggle('on', +d.dataset.s === i));
+    if (i < 2) light(i);
+    $('#panel').contentWindow.postMessage({ demoMute: ff || i !== 0 }, '*'); // plugin sounds only while Figma is on screen
     await sleep(1100);
   }
   async function cap(small, text) {
     const c = $('#caption'); c.style.opacity = 0; await sleep(300);
-    c.innerHTML = `<small>${small}</small>${text}`; c.style.opacity = 1;
+    c.innerHTML = `<div class="cap-top"><small>${small}</small><span class="cap-time">${clockText}</span></div>${text}`; c.style.opacity = 1;
   }
-  const tick = m => { $('#clock').textContent = `${m} min into the run`; };
+  // The run time sits next to the red tag of the caption
+  let clockText = '';
+  const tick = m => { clockText = `${m} min into the run`; const t = $('#caption .cap-time'); if (t) t.textContent = clockText; };
 
   // ---------- pointer (works inside the plugin iframe too) ----------
   const pdoc = () => P.contentDocument;
@@ -157,7 +234,7 @@
 
   // ---------- skill stages (ruby-ship SKILL.md) ----------
   const PHASES = [
-    ['Inputs', 'Read the component from Figma, with Ruby DS', ['Branch ship/tag', 'Figma variables', 'Ruby DS export', 'Contract checks', 'AI text for the description', 'Pictures', 'Contrast fix in Figma']],
+    ['Audit', 'Audit the Tag Component in Figma with Ruby DS, then read it', ['Branch ship/tag', 'Figma variables', 'Ruby DS export', 'Contract checks', 'AI text for the description', 'Pictures', 'Contrast fix in Figma']],
     ['Build', 'Write the code from the contract', ['React component', 'Code Connect', 'Stories']],
     ['Check', 'Prove the code matches Figma', ['Lint, tokens, contract', 'Storybook against Figma', 'Rubric review']],
     ['Documentation', 'Write the page and let the designer read it', ['Documentation source', 'Preview read by the designer', 'Docusaurus page']],
@@ -203,12 +280,50 @@
     $('#br-url').textContent = ''; await sleep(200);
     for (let n = 1; n <= url.length; n += 3) { $('#br-url').textContent = url.slice(0, n); await sleep(16); }
     $('#br-url').textContent = url; $('#br-title').textContent = title; $('#br-tab').style.setProperty('--fav', fav);
-    PAGES.forEach(p => $(p).classList.toggle('on', p === sel)); await sleep(900);
+    PAGES.forEach(p => $(p).classList.toggle('on', p === sel));
+    light({ '#p-sb': 'sb', '#p-sb2': 'sb', '#p-pr': 'bb' }[sel] || 'docs'); await sleep(900);
   }
   const scrollTo = (sel, px) => { $(sel + ' iframe').style.transform = `translateY(${-px}px)`; };
-  $('#f-sb').src = `${SB}/?path=/story/sds-primitives-tags--story-tag`;
-  $('#f-sb2').src = `${SB}/?path=/story/sds-primitives-tags--story-tag-states`;
-  $('#f-docs').src = DOCS; $('#f-live').src = DOCS;
+  // ---------- preloader: the run starts only when the embedded sites have loaded ----------
+  // Online (GitHub Pages) Storybook and the docs are big and come over the network, so the cover
+  // waits for them. Same origin there, so we can also wait for the story itself to render.
+  const withTimeout = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  function frameLoaded(f) {
+    return new Promise(r => {
+      const same = !f.src || f.src.startsWith(location.origin);
+      if (same && f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.URL !== 'about:blank') return r();
+      f.addEventListener('load', () => r(), { once: true });
+    });
+  }
+  async function storyRendered(f) {
+    await frameLoaded(f);
+    if (!f.src.startsWith(location.origin)) return; // local dev servers are another origin: the load event is all we get
+    for (let i = 0; i < 200; i++) {
+      try {
+        const inner = f.contentDocument.querySelector('#storybook-preview-iframe');
+        const root = inner && inner.contentDocument && inner.contentDocument.querySelector('#storybook-root');
+        if (root && root.children.length) return;
+      } catch (e) { return; }
+      await pause(150);
+    }
+  }
+  const PRELOAD = [
+    ['the plugin', frameLoaded($('#panel'))],
+    ['Storybook', storyRendered(set('#f-sb', `${SB}/?path=/story/sds-primitives-tags--story-tag`))],
+    ['the states story', storyRendered(set('#f-sb2', `${SB}/?path=/story/sds-primitives-tags--story-tag-states`))],
+    ['the docs', frameLoaded(set('#f-docs', DOCS))],
+    ['the live docs', frameLoaded(set('#f-live', DOCS))],
+  ];
+  function set(sel, url) { const f = $(sel); f.src = url; return f; }
+  async function preload(extra) {
+    const all = [...PRELOAD, ['the pictures', extra]];
+    let done = 0;
+    const show = () => { $('#preload').textContent = done < all.length ? `Loading ${all.filter(x => !x.ok).map(x => x[0]).join(', ')}…` : 'Ready'; $('#preload-bar').style.width = (100 * done / all.length) + '%'; };
+    show();
+    await withTimeout(Promise.all(all.map(x => Promise.resolve(x[1]).then(() => { x.ok = true; done++; show(); }))), 45000);
+    $('#preload-wrap').classList.add('done');
+  }
   const BUILD = ['npm ci', 'npm run app:lint', 'npm run lint:tokens', 'npm run check:contracts', 'npm run status -- --check', 'npm run test:scripts', 'npm run build', 'npm run docs:build'];
   const stepsHtml = list => `<ul class="steps">${list.map(s => `<li>${s}</li>`).join('')}</ul>`;
   async function runSteps(ul, gap) { for (const li of ul.children) { li.className = 'run'; await sleep(gap); li.className = 'ok'; } }
@@ -219,9 +334,10 @@
 
   // ================= the run =================
   async function main() {
-    const ready = loadData(); // the pictures load while the cover is on screen
+    const ready = preload(loadData()); // the plugin, the sites and the pictures load while the cover is on screen
     const t0 = performance.now();
     tick(0);
+    mark('cover');
     await sleep(3800);
     await ready;
     $('#title').classList.add('off');
@@ -229,11 +345,12 @@
 
     // ---- Start in Claude Code ----
     await go(1);
+    await mark('start');
     await cap('Claude Code', 'The designer starts the skill with one command');
     await you('/ruby-ship Tag');
-    await say('Starting <b>ruby-ship</b> for Tag. I will read the component through the Ruby DS plugin, so nothing needs to be exported or pasted by hand.');
+    await say('Starting <b>ruby-ship</b> for the Tag Component. I will read the component through the Ruby DS plugin, so nothing needs to be exported or pasted by hand.');
     await tool('Ruby DS · listen', 'listening on localhost:9223 for Send to Claude', L(2) && 'Claude and the plugin talk through a local bridge on this computer. Nothing goes to the internet.');
-    await say('Open Ruby DS in Figma, select <b>Tag</b> and press <b>Send to Claude</b>.');
+    await say('Open Ruby DS in Figma, select the <b>Tag Component</b> and press <b>Send to Claude</b>.');
     claude(true, false);
 
     // ---- Figma: select, checks, send ----
@@ -256,19 +373,20 @@
     await cap('Ruby DS', 'Send to Claude hands the whole export to Claude Code');
     await click(pdoc().querySelector('#step-2-body button, #step-2 .rd-send, [data-rubyds-send]') || [...pdoc().querySelectorAll('#step-2 button')].find(b => /Send to Claude/.test(b.textContent)));
     claude(false, true);
-    feedLine('Sent to Claude: Tag, with its JSON contract, Markdown, Jira text and pictures', 'done');
+    feedLine('Sent to Claude: Tag Component, with its JSON contract, Markdown, Jira text and pictures', 'done');
     await sleep(1800);
 
-    // ---- Phase 1: Inputs ----
+    // ---- Phase 1: Audit ----
     await go(1);
-    await phaseCard(0, 'Claude reads Tag through Ruby DS and asks the designer what only a person can decide.');
+    await mark('audit');
+    await phaseCard(0, 'Claude reads the Tag Component through Ruby DS and asks the designer what only a person can decide.');
     tick(1);
     stageAt(0, 0);
     await tool('Bash(git switch -c ship/tag)', 'new branch ship/tag from main', L(2) && 'Everything this run changes goes on one branch, so it ends as one pull request.');
     stageAt(0, 1);
     await tool('figma_execute(export-hashes.js)', 'Figma variables: no change since the last run', L(3) && 'Claude checks first whether any colour or size variable changed in Figma, because a change there reaches every component.');
     stageAt(0, 2);
-    await cap('Claude Code', 'Claude reads the Tag export straight from the plugin');
+    await cap('Claude Code', 'Claude reads the Tag Component export straight from the plugin');
     await tool('get_rubyds_export(56:8830)', 'Tag-json.json, Tag-markdown.md, Tag-jira.md, Tag-images.zip', 'The plugin hands over four files: a JSON contract, the Markdown docs, the Jira story and the pictures.');
     feedLine('Claude read the export: contract version 4', 'done');
     stageAt(0, 3);
@@ -288,12 +406,12 @@
     stageAt(0, 4);
     await cap('Claude Code · AI', 'Claude reads every variant and property, then drafts the usage text');
     await think('Reading 20 variants, 5 properties and the layer names…', L(2) ? 3600 : 2200);
-    await say('Tag has no usage text in Figma, only keywords: <q>label, chip, badge</q>. I have drafted a description from the variants, the properties and the layers. It is on a card in Ruby DS for you to edit.');
+    await say('The Tag Component has no usage text in Figma, only keywords: <q>label, chip, badge</q>. I have drafted a description from the variants, the properties and the layers. It is on a card in Ruby DS for you to edit.');
     await tool('Ruby DS · card', 'description · waiting for the designer', L(2) && 'Claude never writes into Figma on its own. The designer reads the draft first and can change any word.');
 
     await go(0);
     await cap('Ruby DS · card', 'Claude\'s questions arrive as cards in the plugin. The designer answers there.');
-    card({ id: 'c1', kind: 'description', title: 'Usage text for Tag', body: 'Figma has only keywords. This draft comes from the variants, properties and layers. Edit it, then use it.', text: DRAFT() });
+    card({ id: 'c1', kind: 'description', title: 'Usage text for the Tag Component', body: 'Figma has only keywords. This draft comes from the variants, properties and layers. Edit it, then use it.', text: DRAFT() });
     let c = await waitCard();
     await sleep(L(2) ? 5200 : 3200);
     const area = c.querySelector('textarea');
@@ -306,7 +424,7 @@
     await sleep(900);
     await click(cardBtn('Use this text', c));
     $('#desc').textContent = 'Tag is a small label that names a category, keyword or status…'; $('#desc').classList.add('flash');
-    feedLine('Description written to the Tag component set', 'done');
+    feedLine('Description written to the Tag Component in Figma', 'done');
     await cap('Figma', 'The description is written to the component, where coding tools read it');
     await sleep(3000); $('#desc').classList.remove('flash');
 
@@ -316,7 +434,7 @@
     tick(6);
     await cap('Claude Code · AI', 'From that text, Claude proposes the documentation pictures');
     await think('Turning each usage sentence into a do and a don\'t…', L(2) ? 3200 : 2000);
-    await say('Next, the pictures. Each usage sentence becomes a do and don\'t pair, built with the real Tag component, plus an anatomy picture.');
+    await say('Next, the pictures. Each usage sentence becomes a do and don\'t pair, built with the real Tag Component, plus an anatomy picture.');
     if (L(2)) await snip('propose_pictures · Tag', `<span class="c">source:</span> Keep the label short, one or two words.
   <span class="ok">do</span>    Use a short label of one or two words       <span class="c">Brand tag "Design"</span>
   <span class="w">don't</span> Don't write a sentence in a tag              <span class="c">Brand tag, long label</span>
@@ -336,7 +454,7 @@
       `<div class="pair anat"><img src="pics/images/${pics[analysis.illustrations.anatomy.nodeId].file}" alt="" style="height:170px"></div>`;
     for (const p of document.querySelectorAll('.pair')) { await sleep(650); p.classList.add('on'); }
     const items = [...pairs.flatMap((pr, i) => [{ id: 'd' + i, label: 'Do: ' + pr.do.text, nodeId: pr.do.nodeId }, { id: 'n' + i, label: 'Don\'t: ' + pr.dont.text, nodeId: pr.dont.nodeId }]), { id: 'a', label: 'Anatomy', nodeId: analysis.illustrations.anatomy.nodeId }];
-    card({ id: 'c2', kind: 'pictures', title: 'Pictures for Tag', body: 'Three pairs and the anatomy are built on the page Docs / Tag. Do they look right?', items });
+    card({ id: 'c2', kind: 'pictures', title: 'Pictures for the Tag Component', body: 'Three pairs and the anatomy are built on the page Docs / Tag. Do they look right?', items });
     c = await waitCard();
     await sleep(L(2) ? 6000 : 3500);
     await click(cardBtn('Looks right', c));
@@ -346,7 +464,7 @@
     stageAt(0, 6);
     await go(1);
     tick(10);
-    await cap('Claude Code', 'Before any code, Claude measures every Tag colour pair');
+    await cap('Claude Code', 'Before any code, Claude measures every Tag Component colour pair');
     await tool('Bash(npm run contrast -- Tag)', 'Positive and Danger Primary: white text <i>below 4.5:1</i> in SDS Light', 'Two tag colours are too light for their white text, so some people would struggle to read them.');
     await say('Two colours fail contrast in Light mode. The fix belongs in Figma, in four colour variables. Fix them now or later?');
 
@@ -366,7 +484,7 @@
     rpc('RUBYDS_FIX_BEGIN', { nodeId: NODE }); // the plugin keeps a snapshot, so the fix can be undone
     weak().forEach(t => t.classList.remove('before'));
     await sleep(1500); weak().forEach(t => t.classList.remove('fixmark'));
-    card({ id: 'c5', kind: 'fix-check', title: 'Check the fix', body: 'All 10 Tag colours now pass in SDS Light and SDS Dark.', items: ['Positive Primary', 'Positive Primary Hover', 'Danger Primary', 'Danger Primary Hover'].map((l, i) => ({ id: 'f' + i, label: l, nodeId: NODE })) });
+    card({ id: 'c5', kind: 'fix-check', title: 'Check the fix', body: 'All 10 Tag Component colours now pass in SDS Light and SDS Dark.', items: ['Positive Primary', 'Positive Primary Hover', 'Danger Primary', 'Danger Primary Hover'].map((l, i) => ({ id: 'f' + i, label: l, nodeId: NODE })) });
     c = await waitCard();
     await cap('Ruby DS · fix check', 'The designer ticks each fixed colour after looking at it in Figma');
     await sleep(L(2) ? 1800 : 1000);
@@ -376,6 +494,7 @@
 
     // ---- Phase 2: Build ----
     await go(1);
+    await mark('build');
     tick(16);
     await phaseCard(1, 'Claude writes the code from the contract. It never invents a property Figma does not have.');
     await tool('Bash(npm run script:tokens)', 'src/theme.css regenerated · 4 values changed (the contrast fix)', L(2) && 'Colours reach the code from Figma by script. Nobody types a colour value by hand.');
@@ -389,11 +508,12 @@
   <span class="c">// Removable in Figma = onRemove in code: the remove button only renders when it is set</span>`);
     await tool('Write(src/ui/primitives/Tag/tag.css)', '--sds-* tokens only, no raw colours or sizes', L(3) && 'Every colour and size points at a design token, so a brand or dark mode change needs no code change.');
     stageAt(1, 1);
-    await tool('Write(src/figma/primitives/tag/Tag.figma.ts)', 'Code Connect: Removable, Label, Variant, Scheme', 'Code Connect shows developers the real React code when they inspect Tag in Figma.');
+    await tool('Write(src/figma/primitives/tag/Tag.figma.ts)', 'Code Connect: Removable, Label, Variant, Scheme', 'Code Connect shows developers the real React code when they inspect the Tag Component in Figma.');
     stageAt(1, 2);
     await tool('Write(src/stories/primitives/Tag.stories.tsx)', 'all 10 colours and a states story');
 
     // ---- Phase 3: Check ----
+    await mark('check');
     tick(24);
     await phaseCard(2, 'Machines check first, then the designer looks, then a fresh reviewer scores it.');
     await cap('Claude Code', 'The same checks the Bitbucket pipeline runs on every pull request');
@@ -403,15 +523,15 @@
 <span class="ok">contract check: 21 contracts, 0 errors</span>`, L(2) ? 5000 : 3500);
     if (L(2)) await tool('Bash(npm run contrast -- Tag)', '72 pairs measured, <i>0 below the minimum</i>');
     stageAt(2, 1);
-    await say('Storybook is running. Here is Tag with all 10 colours and its states, next to Figma.');
+    await say('Storybook is running. Here is the Tag Component with all 10 colours and its states, next to Figma.');
 
-    await go(2);
-    await cap('Browser · Storybook', 'The real Tag component, built from the Figma contract');
+    await go(2, 'sb');
+    await cap('Storybook', 'The real Tag Component, built from the Figma contract');
     await nav('localhost:6006/?path=/story/sds-primitives-tags--story-tag', 'Tag · Storybook', '#p-sb', '#FF4785');
     await move('#p-sb', .55, .35); await sleep(L(2) ? 6000 : 4000);
     if (L(2)) {
       await nav('localhost:6006/?path=/story/sds-primitives-tags--story-tag-states', 'Tag States · Storybook', '#p-sb2', '#FF4785');
-      await cap('Browser · Storybook', 'Every Scheme and Variant, Default and Hover, as in Figma');
+      await cap('Storybook', 'Every Scheme and Variant, Default and Hover, as in Figma');
       await move('#p-sb2', .5, .5); await sleep(6000);
     }
 
@@ -436,26 +556,27 @@
     await go(1);
     tick(34);
     stageAt(2, 2);
-    await cap('Claude Code · AI', 'A second AI, with no build context, scores Tag. It can\'t mark its own homework.');
-    await tool('Agent(rubric reviewer)', 'started · follows eval/reviewer-brief.md', L(2) && 'A new agent that has not seen the build measures Tag against six criteria, in light and dark, with a real browser.');
-    await think('Reviewing Tag against eval/rubric.md… (about 6 minutes)', L(2) ? 6000 : 3500);
+    await cap('Claude Code · AI', 'A second AI scores the Tag Component. It can\'t mark its own homework.');
+    await tool('Agent(rubric reviewer)', 'started · follows eval/reviewer-brief.md', L(2) && 'A new agent that has not seen the build measures the Tag Component against six criteria, in light and dark, with a real browser.');
+    await think('Reviewing the Tag Component against eval/rubric.md… (about 6 minutes)', L(2) ? 6000 : 3500);
     tick(43);
     await tool('Agent(rubric reviewer)', 'eval/scorecards/Tag.md · round 1 · <i>Pass, 6 of 6</i>');
     await snip('eval/scorecards/Tag.md', ['Checks: lint, token lint and contract check clean', 'Properties: Figma and code match, no invented props', 'States: Default and Hover in all 10 pairs', 'Visual match: 20 variants, 0 colour mismatches', 'Accessibility: lowest text contrast 4.81:1, keyboard works', 'Themes: Light and Dark match Figma'].map(s => `<span class="ok">✓</span> ${s}`).join('\n'), L(2) ? 6000 : 4000);
 
     // ---- Phase 4: Documentation ----
+    await mark('docs');
     await phaseCard(3, 'Claude writes the page from Figma, the code and the review. The designer reads it before anything is published.');
     await tool('Write(docs/pages/Tag.md)', 'documentation source with the pictures and the scorecard', L(2) && 'One neutral source feeds every docs site, so the text is written once.');
     stageAt(3, 1);
     await tool('Bash(npm run docs:dev)', 'Docusaurus preview at <i>localhost:3000</i>');
 
-    await go(2);
-    await cap('Browser · Docusaurus', 'The Tag page, written from the Figma text and the run');
+    await go(2, 'docs');
+    await cap('Docusaurus', 'The Tag Component page, written from the Figma text and the run');
     await nav('localhost:3000/ds-pipeline-poc/docs/tag', 'Tag · Design system docs', '#p-docs', '#3578E5');
     await sleep(2600); scrollTo('#p-docs', 700); await sleep(3600); scrollTo('#p-docs', 1500); await sleep(L(2) ? 3800 : 2600); scrollTo('#p-docs', 0); await sleep(1600);
 
     await go(0);
-    card({ id: 'c8', kind: 'text', title: 'Preview read', body: 'Have you read the three tabs of the Tag page? Tell me in your own words.' });
+    card({ id: 'c8', kind: 'text', title: 'Preview read', body: 'Have you read the three tabs of the Tag Component page? Tell me in your own words.' });
     c = await waitCard();
     await cap('Ruby DS · card', 'No yes button here: the designer answers in their own words');
     await sleep(1400);
@@ -469,10 +590,11 @@
 
     // ---- Phase 5: Records and pull request ----
     await go(1);
+    await mark('pr');
     stageAt(3, 2);
     await phaseCard(4, 'Claude records the run and opens one pull request with everything in it.');
-    await tool('Bash(npm run status)', 'docs/components.md · Tag: Built → <i>Documented</i>', L(2) && 'The status of every component is calculated from the files, never typed by hand.');
-    if (L(3)) await tool('Write(docs/ship-log.md)', 'Tag · 16 / 8 / 10 / 9 / 5 minutes per phase');
+    await tool('Bash(npm run status)', 'docs/components.md · Tag Component: Built → <i>Documented</i>', L(2) && 'The status of every component is calculated from the files, never typed by hand.');
+    if (L(3)) await tool('Write(docs/ship-log.md)', 'Tag Component · 16 / 8 / 10 / 9 / 5 minutes per phase');
     stageAt(4, 1);
     await tool('Bash(git push -u origin ship/tag)', 'bitbucket.org · ds-pipeline-poc · branch ship/tag');
     stageAt(4, 2);
@@ -480,16 +602,17 @@
     tick(48);
 
     // ---- Phase 6: After the merge ----
-    await go(2);
-    await cap('Browser · Bitbucket', 'The pull request runs the checks in the pipeline');
-    $('#bb-content').innerHTML = `<h2>Tag: ship from Figma</h2><div class="meta"><span class="br-chip">ship/tag</span> → <span class="br-chip">main</span> · <span class="lozenge" id="pr-state">Open</span></div>
-      <div class="bb-grid"><div><div class="bb-box"><h3>Description</h3><p style="margin:0 0 10px">Tag from the Ruby DS export: component, Code Connect, stories, contrast fix, documentation page and scorecard (round 1, Pass).</p>
+    await mark('merge');
+    await go(2, 'bb');
+    await cap('Bitbucket', 'The pull request runs the checks in the pipeline');
+    $('#bb-content').innerHTML = `<h2>Tag Component: ship from Figma</h2><div class="meta"><span class="br-chip">ship/tag</span> → <span class="br-chip">main</span> · <span class="lozenge" id="pr-state">Open</span></div>
+      <div class="bb-grid"><div><div class="bb-box"><h3>Description</h3><p style="margin:0 0 10px">The Tag Component from the Ruby DS export: component, Code Connect, stories, contrast fix, documentation page and scorecard (round 1, Pass).</p>
       <ul class="files"><li>src/ui/primitives/Tag/Tag.tsx</li><li>src/ui/primitives/Tag/tag.css</li><li>src/figma/primitives/tag/Tag.figma.ts</li><li>src/stories/primitives/Tag.stories.tsx</li><li>docs/pages/Tag.md</li><li>eval/scorecards/Tag.md</li></ul></div></div>
       <div><div class="bb-box"><h3>Pipeline · Checks and build</h3><div id="pr-steps">${stepsHtml(BUILD)}</div></div><span class="merge off" id="merge">Merge</span></div></div>`;
-    await nav('bitbucket.org/your-workspace/ds-pipeline-poc/pull-requests/1', 'Tag: ship from Figma · Bitbucket', '#p-pr', '#0C66E4');
+    await nav('bitbucket.org/your-workspace/ds-pipeline-poc/pull-requests/1', 'Tag Component: ship from Figma · Bitbucket', '#p-pr', '#0C66E4');
     await runSteps($('#pr-steps ul'), L(2) ? 900 : 500);
     $('#merge').classList.remove('off');
-    await cap('Browser · Bitbucket', 'All checks pass. A developer merges the pull request.');
+    await cap('Bitbucket', 'All checks pass. A developer merges the pull request.');
     await sleep(800);
     await click('#merge'); $('#pr-state').textContent = 'Merged'; $('#pr-state').classList.add('ok');
     stageAt(5, 0);
@@ -499,17 +622,18 @@
     $('#bb-content').innerHTML = `<h2>Pipeline on main</h2><div class="meta">Merge of ship/tag · started just now</div>
       <div class="bb-box"><h3>Checks and build</h3><div id="m1">${stepsHtml(BUILD)}</div></div>
       <div class="bb-box"><h3>Deploy to Bitbucket static site <span class="lozenge">production</span></h3><div id="m2">${stepsHtml(['git clone your-workspace.bitbucket.io', 'cp -R dist/. pages/ds-pipeline-poc/', 'git push origin HEAD'])}</div></div>`;
-    await cap('Browser · Bitbucket Pipelines', 'Main builds Storybook and Docusaurus, then deploys them');
+    await cap('Bitbucket Pipelines', 'Main builds Storybook and Docusaurus, then deploys them');
     await runSteps($('#m1 ul'), L(2) ? 450 : 250);
     stageAt(5, 1);
     await runSteps($('#m2 ul'), L(2) ? 900 : 500);
     await sleep(1000);
     stageAt(5, 2);
-    await cap('Browser · published', 'The Tag page is live on the Bitbucket static site');
+    await cap('Docusaurus · published', 'The Tag Component page is live on the Bitbucket static site');
     await nav(LIVE, 'Tag · Design system docs', '#p-live', '#3578E5');
     await sleep(2400); scrollTo('#p-live', 900); await sleep(3600); scrollTo('#p-live', 0); await sleep(2200);
 
     // ---- End ----
+    await mark('end');
     PHASES.forEach((_, k) => { $('#ph' + k).classList.remove('now'); $('#ph' + k).classList.add('done'); });
     $('#kicker').textContent = COVER.ek; $('#title h1').textContent = COVER.eh; $('#title p').textContent = COVER.ep;
     $('#title').style.visibility = ''; $('#title').classList.remove('off');

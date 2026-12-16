@@ -1,0 +1,34 @@
+{
+  "component": "Tag",
+  "scale": 4,
+  "images": {
+    "3285:14712": {
+      "file": "do-use-a-short-label-of-one-or-two-words.png",
+      "frame": "Do / Use a short label of one or two words"
+    },
+    "3285:14719": {
+      "file": "dont-dont-write-a-sentence-in-a-tag.png",
+      "frame": "Don't / Don't write a sentence in a tag"
+    },
+    "3285:14726": {
+      "file": "do-match-the-scheme-to-the-meaning-of-the-label.png",
+      "frame": "Do / Match the Scheme to the meaning of the label"
+    },
+    "3285:14736": {
+      "file": "dont-dont-use-a-scheme-that-contradicts-the-label.png",
+      "frame": "Don't / Don't use a Scheme that contradicts the label"
+    },
+    "3285:14746": {
+      "file": "do-use-one-variant-across-a-group-of-tags.png",
+      "frame": "Do / Use one Variant across a group of tags"
+    },
+    "3285:14762": {
+      "file": "dont-dont-mix-primary-and-secondary-in-one-group.png",
+      "frame": "Don't / Don't mix Primary and Secondary in one group"
+    },
+    "3285:14781": {
+      "file": "anatomy-tag.png",
+      "frame": "Anatomy / Tag"
+    }
+  }
+}

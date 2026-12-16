@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Explorations: what we built</title><style>
+*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:"Fira Sans","Helvetica Neue",Arial,sans-serif;color:#222}
+.slide{width:1920px;height:1080px;background:#fff;margin:0 auto 40px;padding:48px 72px;position:relative;zoom:var(--z,1);overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;height:80px;border-bottom:2px solid #dcdcdc}
+.logo{width:140px;height:56px;border:2px dashed #ccc;display:grid;place-items:center;color:#888;font-size:14px}
+.kicker{font-size:20px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#555}
+.sec{margin:32px 0 0;font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d71a28}
+h1{margin:8px 0 36px;font-size:56px;font-weight:400}
+.cols{display:grid;grid-template-columns:800px 1fr;column-gap:64px}
+.lab{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d71a28;margin-bottom:20px}
+.item h3{margin:0;font-size:30px;font-weight:600}.item p{margin:4px 0 22px;font-size:23px;line-height:1.35;color:#555}
+.poster{height:430px;border:2px dashed #ccc;background:#111 center/contain no-repeat;position:relative}
+.poster span{position:absolute;left:16px;bottom:12px;background:#fff;padding:2px 10px;font-size:15px;letter-spacing:.12em;color:#555;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.stats b{display:block;font-size:52px;font-weight:400;color:#d71a28}.stats small{font-size:19px;color:#555;line-height:1.3;display:block}
+.open{margin-top:28px;background:#fde7e7;border:2px solid #d71a28;padding:18px 24px;font-size:21px;line-height:1.4}
+.open strong{color:#d71a28;letter-spacing:.1em;font-size:17px;margin-right:12px}
+.ver{position:fixed;top:12px;right:16px;z-index:9;background:#222;color:#fff;border-radius:8px;padding:6px;font:600 14px 'Fira Sans',Arial,sans-serif;display:flex;gap:4px;zoom:1}.ver span{padding:4px 8px;color:#aaa}.ver button{border:0;border-radius:5px;background:transparent;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}.ver button.on{background:#d71a28}</style></head><body>
+<section class="slide"><header><div class="logo">logo</div><div class="kicker">Design system · Agentic infrastructure</div></header>
+<div class="sec">5 · Explorations · Prototyping tool</div><h1>HTML prototyping: clickable and made only from Ruby</h1>
+<div class="cols"><div><div class="lab">What we did</div><div class="item"><h3>From requirements to prototype</h3><p>Paste in a requirements document and get a clickable prototype built only with Ruby parts.</p></div><div class="item"><h3>Four review gates</h3><p>Mapping table, one screen as the model, one screen at a time, motion as a proposal. The designer judges each step.</p></div><div class="item"><h3>Automatic checks</h3><p>Every element must come from the system. Accessibility in light and dark, plus a keyboard walk.</p></div><div class="item"><h3>Review tools</h3><p>Pinned comments, an inspector that links each part to its source and Storybook, and a frame from iPhone to desktop.</p></div><div class="item"><h3>One report</h3><p>Annotated screenshots and the list of what the design system is missing.</p></div></div>
+<div><div class="poster"><video data-clip="prototype" src="clips/standard/prototype.mp4" poster="clips/standard/prototype.jpg" controls muted loop playsinline style="width:100%;height:100%;object-fit:contain;background:#111"></video></div>
+<div class="lab" style="margin-top:28px;margin-bottom:0">What we achieved</div>
+<div class="stats"><div><b>0</b><small>parts from outside the system</small></div><div><b>106</b><small>Ruby parts in 3 prototypes</small></div><div><b>27</b><small>design system gaps spotted before any code</small></div><div><b>3 of 3</b><small>prototypes checked for accessibility, light and dark</small></div></div></div></div></section>
+<section class="slide"><header><div class="logo">logo</div><div class="kicker">Design system · Agentic infrastructure</div></header>
+<div class="sec">5 · Explorations · Ruby DS</div><h1>Ruby DS: one Figma plugin to audit a component and get it ready for code</h1>
+<div class="cols"><div><div class="lab">What we did</div><div class="item"><h3>One plugin, inside Figma</h3><p>The designer stays in Figma. Nothing is copied and pasted.</p></div><div class="item"><h3>Audit</h3><p>It checks a component against the design system and points out what is missing.</p></div><div class="item"><h3>The AI asks, the designer answers</h3><p>When something is unclear, the AI asks. It does not guess.</p></div><div class="item"><h3>Docs for people and AI agents</h3><p>Text and pictures are written from the component, with its tokens.</p></div><div class="item"><h3>A request for developers</h3><p>A Jira spec and a JSON contract, so the code can be checked against what was agreed.</p></div></div>
+<div><div class="poster"><video data-clip="ruby-ds" src="clips/standard/ruby-ds.mp4" poster="clips/standard/ruby-ds.jpg" controls muted loop playsinline style="width:100%;height:100%;object-fit:contain;background:#111"></video></div>
+<div class="lab" style="margin-top:28px;margin-bottom:0">What we achieved</div>
+<div class="stats"><div><b>6</b><small>actions to audit a component</small></div><div><b>10</b><small>components audited</small></div><div><b>93–100%</b><small>audit scores</small></div><div><b>0</b><small>copy and paste steps</small></div></div></div></div></section>
+<section class="slide"><header><div class="logo">logo</div><div class="kicker">Design system · Agentic infrastructure</div></header>
+<div class="sec">5 · Explorations · Claude Skills</div><h1>Claude Skills: from a Figma link to checked code and docs</h1>
+<div class="cols"><div><div class="lab">What we did</div><div class="item"><h3>One link in</h3><p>The designer sends the link to a component.</p></div><div class="item"><h3>Same steps every time</h3><p>Tokens, component, Code Connect, Storybook, checks, docs. Always in that order.</p></div><div class="item"><h3>A person approves each step</h3><p>The skill stops so the designer can judge the result.</p></div><div class="item"><h3>Checked before it ships</h3><p>Automatic checks, then a scored review. Fix, score again.</p></div><div class="item"><h3>Ready to publish</h3><p>Code and docs land in the repository and go live on merge.</p></div></div>
+<div><div class="poster"><video data-clip="skills" src="clips/standard/skills.mp4" poster="clips/standard/skills.jpg" controls muted loop playsinline style="width:100%;height:100%;object-fit:contain;background:#111"></video></div>
+<div class="lab" style="margin-top:28px;margin-bottom:0">What we achieved</div>
+<div class="stats"><div><b>~35 min</b><small>per component</small></div><div><b>10</b><small>components shipped</small></div><div><b>2</b><small>skills in use</small></div><div><b>10 of 10</b><small>components passed the rubric review</small></div></div></div></div></section>
+<section class="slide"><header><div class="logo">logo</div><div class="kicker">Design system · Agentic infrastructure</div></header>
+<div class="sec">5 · Explorations · Storybook</div><h1>Storybook: every component built, tested and compared with Figma</h1>
+<div class="cols"><div><div class="lab">What we did</div><div class="item"><h3>Every component in code</h3><p>You can try each one in the browser, with all its states.</p></div><div class="item"><h3>Compared with Figma</h3><p>What is built is checked against what was designed.</p></div><div class="item"><h3>Brands and modes</h3><p>Two brands, light and dark, from the toolbar.</p></div><div class="item"><h3>Tokens only</h3><p>Colours and sizes come from the design system. Nobody types them in.</p></div><div class="item"><h3>Published on merge</h3><p>Updated automatically and open to everyone.</p></div></div>
+<div><div class="poster" data-video="" style="background-image:url(ship-flow-v3/thumbs/check.jpg)"><span>VIDEO · poster frame</span></div>
+<div class="lab" style="margin-top:28px;margin-bottom:0">What we achieved</div>
+<div class="stats"><div><b>10</b><small>components pass the rubric test</small></div><div><b>4</b><small>themes: 2 brands × 2 modes</small></div><div><b>0</b><small>raw colour values in components</small></div><div><b>1</b><small>link for everyone</small></div></div></div></div></section>
+<section class="slide"><header><div class="logo">logo</div><div class="kicker">Design system · Agentic infrastructure</div></header>
+<div class="sec">5 · Explorations · Documentation site</div><h1>Documentation site: one place for people and AI agents</h1>
+<div class="cols"><div><div class="lab">What we did</div><div class="item"><h3>One page per component</h3><p>When to use it, how it behaves, pictures and tokens.</p></div><div class="item"><h3>Live on merge</h3><p>No manual publishing step.</p></div><div class="item"><h3>Search</h3><p>Find a component or a rule quickly.</p></div><div class="item"><h3>Every change tracked</h3><p>You can see who changed what, and when.</p></div><div class="item"><h3>Readable by AI agents</h3><p>Agents get the same text that people read.</p></div></div>
+<div><div class="poster" data-video="" style="background-image:url(ship-flow-v3/thumbs/docs.jpg)"><span>VIDEO · poster frame</span></div>
+<div class="lab" style="margin-top:28px;margin-bottom:0">What we achieved</div>
+<div class="stats"><div><b>11</b><small>pages, live</small></div><div><b>10</b><small>components documented</small></div><div><b>0</b><small>manual publishing steps</small></div><div><b>100%</b><small>of changes tracked</small></div></div></div></div></section>
+<script>const f=()=>document.querySelectorAll(".slide").forEach(e=>e.style.setProperty("--z",Math.min(1,innerWidth/1920)));f();addEventListener("resize",f);</script></body></html>
